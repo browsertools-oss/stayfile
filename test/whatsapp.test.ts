@@ -7,6 +7,7 @@ import {
   findChatTxt,
   isChatImage,
   csvSafe,
+  toHex,
 } from '../src/lib/whatsapp';
 import { rowsToXlsx } from '../src/lib/xlsx';
 
@@ -196,5 +197,11 @@ describe('rowsToXlsx', () => {
     const ws = wb.Sheets[wb.SheetNames[0]];
     expect((ws.A2 as XLSX.CellObject).t).toBe('s');
     expect((ws.A2 as XLSX.CellObject).v).toBe('=1+1');
+  });
+});
+
+describe('toHex', () => {
+  test('writes two lowercase characters per byte', () => {
+    expect(toHex(new Uint8Array([0, 255, 16]).buffer)).toBe('00ff10');
   });
 });

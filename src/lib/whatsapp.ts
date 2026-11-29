@@ -264,6 +264,12 @@ export function isChatImage(name: string): boolean {
   return /\.(jpe?g|png|webp|gif)$/i.test(name);
 }
 
+/** Lowercase hex for a digest, two characters per byte. */
+export function toHex(buf: ArrayBuffer | Uint8Array): string {
+  const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /** A cell starting with =, + or @ gets a leading apostrophe so a spreadsheet does not run it. */
 export function csvSafe(v: string): string {
   return /^[=+@]/.test(v) ? `'${v}` : v;

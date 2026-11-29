@@ -61,7 +61,7 @@ const telegram = slug.startsWith('telegram-');
   import Papa from 'papaparse';
   import { save, withBom } from '../lib/save';
   import { fileSource, listZip, readEntry, type ByteSource, type ZipEntry } from '../lib/zipread';
-  import { readChat, chatRows, chatTitle, findChatTxt, isChatImage, type Chat } from '../lib/whatsapp';
+  import { readChat, chatRows, chatTitle, findChatTxt, isChatImage, toHex, type Chat } from '../lib/whatsapp';
   import { readTelegramExport, telegramTitle, findTelegramJson } from '../lib/telegram';
   import { savedLine } from '../lib/route';
   import { showDone, hideDone } from '../lib/done';
@@ -85,6 +85,7 @@ const telegram = slug.startsWith('telegram-');
   let fileName = '';
   let tgName = '';
   let sourceFile: File | null = null;
+  let sourceHash = '';
   let rawText = '';
   let chat: Chat | null = null;
   let zipData: { src: ByteSource; entries: ZipEntry[] } | null = null;
@@ -92,6 +93,22 @@ const telegram = slug.startsWith('telegram-');
   let imageUrls: string[] = [];
   // Bumped by every new read or preview build, so an older photo loop stops instead of mixing in.
   let renderToken = 0;
+
+  /** The export file's SHA-256, shown in the print header. */
+  async function hashFile() {
+    sourceHash = '';
+    if (!sourceFile) return;
+    if (sourceFile.size > 500 * 1024 * 1024) {
+      sourceHash = 'SHA-256 not computed for files over 500 MB.';
+      return;
+    }
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', await sourceFile.arrayBuffer());
+      sourceHash = `SHA-256 of ${sourceFile.name}: ${toHex(digest)}`;
+    } catch {
+      sourceHash = '';
+    }
+  }
 
   /** The file name a saved spreadsheet or PDF gets. */
   function title() {
@@ -197,6 +214,13 @@ const telegram = slug.startsWith('telegram-');
     made.className = 'chat-meta';
     made.textContent = `Made on stayfile.app from the ${source === 'telegram' ? 'Telegram' : 'WhatsApp'} export file ${fileName} on ${localDate()}. Stayfile is not affiliated with ${source === 'telegram' ? 'Telegram' : 'WhatsApp'}.`;
     preview.append(made);
+
+    if (sourceHash) {
+      const hash = document.createElement('p');
+      hash.className = 'chat-meta';
+      hash.textContent = sourceHash;
+      preview.append(hash);
+    }
 
     const byBase = new Map<string, ZipEntry>();
     if (zipData) {
@@ -368,6 +392,7 @@ const telegram = slug.startsWith('telegram-');
         showError("No messages found. Is this the result.json from Telegram's Export chat history?");
         return;
       }
+      await hashFile();
       render();
       return;
     }
@@ -377,6 +402,7 @@ const telegram = slug.startsWith('telegram-');
       showError('No messages found. Is this a WhatsApp export file?');
       return;
     }
+    await hashFile();
     render();
   }
 

@@ -265,6 +265,8 @@ describe.skipIf(!ready)('real browser', () => {
           (e) => !(e as HTMLElement).hidden && (e.textContent ?? '').includes('see x.com'),
         );
         expect(shown).toBe(true);
+        const printed = await page.$eval('#chat-print', (e) => e.textContent ?? '');
+        expect(printed).toContain('SHA-256 of result.json:');
         expect(errors).toEqual([]);
       } finally {
         await page.close();
