@@ -6,11 +6,16 @@ interface Props { tool: Tool; slug: string }
 const { tool, slug } = Astro.props;
 const excel = tool === 'chat-xlsx';
 const print = tool === 'chat-pdf';
+const telegram = slug.startsWith('telegram-');
 ---
 
-<section class="tool" data-tool={tool} data-slug={slug}>
+<section class="tool" data-tool={tool} data-slug={slug} data-source={telegram ? 'telegram' : 'whatsapp'}>
   <ul class="files" id="list"></ul>
-  <Drop accept=".txt,.zip,text/plain,application/zip" main="Drop your WhatsApp export here, or <u>choose it</u>" sub="The .zip or .txt from Export chat" />
+  <Drop
+    accept={telegram ? '.json,.zip,application/json,application/zip' : '.txt,.zip,text/plain,application/zip'}
+    main={telegram ? 'Drop your Telegram result.json here, or <u>choose it</u>' : 'Drop your WhatsApp export here, or <u>choose it</u>'}
+    sub={telegram ? 'The result.json from Export chat history, or the export folder zipped' : 'The .zip or .txt from Export chat'}
+  />
 
   <div class="opts" id="opts" hidden>
     <p class="summary" id="summary" aria-live="polite"></p>
@@ -57,10 +62,12 @@ const print = tool === 'chat-pdf';
   import { save, withBom } from '../lib/save';
   import { fileSource, listZip, readEntry, type ByteSource, type ZipEntry } from '../lib/zipread';
   import { readChat, chatRows, chatTitle, findChatTxt, isChatImage, type Chat } from '../lib/whatsapp';
+  import { readTelegramExport, telegramTitle, findTelegramJson } from '../lib/telegram';
   import { savedLine } from '../lib/route';
   import { showDone, hideDone } from '../lib/done';
 
   const root = document.querySelector<HTMLElement>('.tool')!;
+  const source = root.dataset.source === 'telegram' ? 'telegram' : 'whatsapp';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const list = $('list')!;
   const drop = $('drop')!;
@@ -76,6 +83,7 @@ const print = tool === 'chat-pdf';
   const sysPrint = $<HTMLInputElement>('sysPrint');
 
   let fileName = '';
+  let tgName = '';
   let sourceFile: File | null = null;
   let rawText = '';
   let chat: Chat | null = null;
@@ -84,6 +92,11 @@ const print = tool === 'chat-pdf';
   let imageUrls: string[] = [];
   // Bumped by every new read or preview build, so an older photo loop stops instead of mixing in.
   let renderToken = 0;
+
+  /** The file name a saved spreadsheet or PDF gets. */
+  function title() {
+    return source === 'telegram' ? telegramTitle(tgName) : chatTitle(fileName);
+  }
 
   function showError(message: string) {
     chat = null;
@@ -172,7 +185,7 @@ const print = tool === 'chat-pdf';
     preview.replaceChildren();
 
     const h2 = document.createElement('h2');
-    h2.textContent = chatTitle(fileName);
+    h2.textContent = title();
     preview.append(h2);
 
     const meta = document.createElement('p');
@@ -182,7 +195,7 @@ const print = tool === 'chat-pdf';
 
     const made = document.createElement('p');
     made.className = 'chat-meta';
-    made.textContent = `Made on stayfile.app from the WhatsApp export file ${fileName} on ${localDate()}. Stayfile is not affiliated with WhatsApp.`;
+    made.textContent = `Made on stayfile.app from the ${source === 'telegram' ? 'Telegram' : 'WhatsApp'} export file ${fileName} on ${localDate()}. Stayfile is not affiliated with ${source === 'telegram' ? 'Telegram' : 'WhatsApp'}.`;
     preview.append(made);
 
     const byBase = new Map<string, ZipEntry>();
@@ -314,16 +327,24 @@ const print = tool === 'chat-pdf';
       try {
         const src = fileSource(file);
         const entries = await listZip(src);
-        const found = findChatTxt(entries.map((e) => e.name));
+        const found = (source === 'telegram' ? findTelegramJson : findChatTxt)(entries.map((e) => e.name));
         if (!found) {
-          showError('There is no chat text file in that zip. It should hold _chat.txt or a WhatsApp Chat .txt file.');
+          showError(
+            source === 'telegram'
+              ? 'There is no result.json in that zip. Zip the whole export folder, or drop result.json by itself.'
+              : 'There is no chat text file in that zip. It should hold _chat.txt or a WhatsApp Chat .txt file.',
+          );
           return;
         }
         const entry = entries.find((e) => e.name === found)!;
         rawText = new TextDecoder().decode(await readEntry(src, entry));
         zipData = { src, entries };
       } catch {
-        showError('There is no chat text file in that zip. It should hold _chat.txt or a WhatsApp Chat .txt file.');
+        showError(
+          source === 'telegram'
+            ? 'There is no result.json in that zip. Zip the whole export folder, or drop result.json by itself.'
+            : 'There is no chat text file in that zip. It should hold _chat.txt or a WhatsApp Chat .txt file.',
+        );
         return;
       }
     } else {
@@ -333,6 +354,22 @@ const print = tool === 'chat-pdf';
         showError('That file could not be read.');
         return;
       }
+    }
+
+    if (source === 'telegram') {
+      const r = readTelegramExport(rawText);
+      chat = r.chat;
+      tgName = r.name;
+      if (r.full) {
+        showError('This is a full Telegram data export. In Telegram Desktop, open the chat you want and use Export chat history instead.');
+        return;
+      }
+      if (!chat.messages.length) {
+        showError("No messages found. Is this the result.json from Telegram's Export chat history?");
+        return;
+      }
+      render();
+      return;
     }
 
     chat = readChat(rawText, order ? { order } : undefined);
@@ -350,6 +387,7 @@ const print = tool === 'chat-pdf';
   });
 
   orderSel?.addEventListener('change', () => {
+    if (source === 'telegram') return;
     order = orderSel.value === 'mdy' ? 'mdy' : 'dmy';
     if (!rawText) return;
     chat = readChat(rawText, { order });
@@ -367,7 +405,7 @@ const print = tool === 'chat-pdf';
       const { rowsToXlsx } = await import('../lib/xlsx');
       const rows = chatRows(chat, { system: system?.checked ?? false });
       const bytes = rowsToXlsx(rows, 'Chat', [11, 9, 22, 80, 36]);
-      const name = `${chatTitle(fileName)}.xlsx`;
+      const name = `${title()}.xlsx`;
       const type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
       const again = () => save(bytes, name, type);
       again();
@@ -382,7 +420,7 @@ const print = tool === 'chat-pdf';
     if (!chat) return;
     const rows = chatRows(chat, { system: system?.checked ?? false, csv: true });
     const csv = Papa.unparse(rows, { newline: '\r\n' });
-    const name = `${chatTitle(fileName)}.csv`;
+    const name = `${title()}.csv`;
     const blob = new Blob([withBom(csv)], { type: 'text/csv' });
     const again = () => save(blob, name, 'text/csv');
     again();

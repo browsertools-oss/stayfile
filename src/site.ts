@@ -3802,6 +3802,52 @@ export const PAGES: ToolPage[] = [
       PRIVATE,
     ],
   },
+  {
+    slug: 'telegram-chat-to-excel',
+    tool: 'chat-xlsx',
+    group: 'Chat exports',
+    card: 'Telegram chat to Excel',
+    blurb: 'Every message of a Telegram export as a row',
+    title: 'Telegram chat export (result.json) to Excel or CSV',
+    h1: 'Turn a Telegram chat export into a spreadsheet',
+    lede: "Drop the result.json that Telegram Desktop's Export chat history saves and get one row per message with date, time, sender, message and attachment, as Excel or CSV. The file is read on your device and never uploaded, and Stayfile is not affiliated with Telegram.",
+    description: "Turn the result.json from Telegram Desktop's chat export into Excel or CSV, one row per message: date, time, sender, text, attachment. Nothing is uploaded.",
+    more: {
+      h2: 'How the result.json is read',
+      paras: [
+        "The date and time come from the export's own date field. The date is written year, month, day so a spreadsheet sorts it in order, and the time is in 24 hour form with seconds.",
+        'Telegram stores a message that holds a link, bold text or a mention in pieces. The pieces are joined into plain text, so the formatting is dropped but the link text stays. The sender is the name in the export, and it is empty when the account was deleted.',
+        'The attachment column holds the path inside the export, such as photos/photo_1@20-11-2026_14-05-09.jpg. When media was left out of the export, the row says which kind was not included instead. Stickers show as Sticker and their emoji.',
+        'Service lines, such as the group being created, people being added or a message being pinned, are left out unless you tick the box. Reply links, reactions and edit times are not in the columns.',
+        'Only a single chat export is read, not the full account export from Settings. There is no message limit on this page; a very long chat is limited by the memory of your device.',
+      ],
+    },
+    steps: [
+      'In Telegram Desktop, open the chat, use the three-dot menu and choose Export chat history.',
+      'Pick Machine-readable JSON as the format.',
+      'Drop result.json, or the export folder zipped.',
+      'Save as Excel or CSV.',
+    ],
+    faq: [
+      {
+        q: 'Where do I get result.json?',
+        a: 'Telegram Desktop on a computer. Open the chat, use the three-dot menu, choose Export chat history, and pick Machine-readable JSON as the format. The phone apps have no export.',
+      },
+      {
+        q: 'Can I use the HTML export?',
+        a: 'No. This page reads the JSON format. Export the chat again and pick Machine-readable JSON.',
+      },
+      {
+        q: 'Why does a message start with an apostrophe in the CSV?',
+        a: 'A message that starts with =, + or @ gets one in front in the CSV, so a spreadsheet does not run it as a formula. The Excel file keeps the text as it is.',
+      },
+      {
+        q: 'Is this made by Telegram?',
+        a: "No. Stayfile is not affiliated with Telegram. The page reads the result.json file that Telegram Desktop's Export chat history saves on your computer.",
+      },
+      PRIVATE,
+    ],
+  },
 ];
 
 export const GROUPS: Group[] = ['PDF', 'Images', 'Spreadsheets and data', 'Fitness files', 'Chat exports'];
