@@ -1,5 +1,10 @@
 import { describe, test, expect } from 'vitest';
-import { readTelegram } from '../src/lib/telegram';
+import {
+  readTelegram,
+  readTelegramExport,
+  telegramTitle,
+  findTelegramJson,
+} from '../src/lib/telegram';
 import { chatRows } from '../src/lib/whatsapp';
 
 const json = (messages: unknown[]) => JSON.stringify({ messages });
@@ -39,9 +44,9 @@ describe('readTelegram', () => {
 
   test('a service line is a system message with an empty sender', () => {
     const c = readTelegram(
-      json([{ type: 'service', date: '2026-11-20T14:05:09', actor: 'Anna', action: 'created group "Trip"' }]),
+      json([{ type: 'service', date: '2026-11-20T14:05:09', actor: 'Anna', action: 'create_group' }]),
     );
-    expect(c.messages[0]).toMatchObject({ kind: 'system', sender: '', text: 'created group "Trip"' });
+    expect(c.messages[0]).toMatchObject({ kind: 'system', sender: '', text: 'Anna created the group' });
     expect(c.senders).toEqual([]);
   });
 
@@ -81,5 +86,103 @@ describe('readTelegram', () => {
     const c = readTelegram('not json');
     expect(c.messages).toEqual([]);
     expect(c.senders).toEqual([]);
+  });
+
+  test('service actions become plain sentences with the actor in front', () => {
+    const c = readTelegram(
+      json([
+        { type: 'service', action: 'invite_members', actor: 'Anna', members: ['Ben', 'Cara'] },
+        { type: 'service', action: 'pin_message', actor: 'Ben' },
+        { type: 'service', action: 'boost_apply' },
+        { type: 'service', action: 'boost_apply', actor: 'Cara' },
+      ]),
+    );
+    expect(c.messages[0]).toMatchObject({ text: 'Anna added Ben, Cara', kind: 'system' });
+    expect(c.messages[1]).toMatchObject({ text: 'Ben pinned a message', kind: 'system' });
+    expect(c.messages[2]).toMatchObject({ text: 'boost apply', kind: 'system' });
+    expect(c.messages[3]).toMatchObject({ text: 'Cara boost apply', kind: 'system' });
+  });
+
+  test('an omitted photo is marked and gets a plain note', () => {
+    const c = readTelegram(
+      json([
+        {
+          type: 'message',
+          from: 'Anna',
+          text: '',
+          photo: '(File not included. Change data exporting settings to download.)',
+        },
+      ]),
+    );
+    expect(c.messages[0]).toMatchObject({
+      kind: 'omitted',
+      attachment: '',
+      text: 'photo not included in the export',
+    });
+  });
+
+  test('an omitted file names the media type when there is one', () => {
+    const c = readTelegram(
+      json([
+        {
+          type: 'message',
+          from: 'Anna',
+          text: '',
+          media_type: 'voice_message',
+          file: '(File exceeds maximum size. Change data exporting settings to download.)',
+        },
+      ]),
+    );
+    expect(c.messages[0]).toMatchObject({
+      kind: 'omitted',
+      attachment: '',
+      text: 'voice message not included in the export',
+    });
+  });
+
+  test('a sticker with an emoji and no text is labelled', () => {
+    const c = readTelegram(json([{ type: 'message', from: 'Anna', text: '', sticker_emoji: '😀' }]));
+    expect(c.messages[0].text).toBe('Sticker 😀');
+  });
+});
+
+describe('readTelegramExport', () => {
+  test('a single chat export carries its name and is not full', () => {
+    const r = readTelegramExport(
+      JSON.stringify({ name: 'Family', messages: [{ type: 'message', text: 'Hi', from: 'Anna' }] }),
+    );
+    expect(r.name).toBe('Family');
+    expect(r.full).toBe(false);
+    expect(r.chat.messages).toHaveLength(1);
+  });
+
+  test('a full account export is flagged and read as empty', () => {
+    const r = readTelegramExport(
+      JSON.stringify({ about: '', chats: { list: [{ name: 'X', messages: [] }] } }),
+    );
+    expect(r.full).toBe(true);
+    expect(r.chat.messages).toHaveLength(0);
+  });
+});
+
+describe('telegramTitle', () => {
+  test('replaces characters a file name cannot hold', () => {
+    expect(telegramTitle('Ann/Bob')).toBe('Telegram chat with Ann-Bob');
+  });
+
+  test('an empty name falls back', () => {
+    expect(telegramTitle('')).toBe('Telegram chat');
+  });
+});
+
+describe('findTelegramJson', () => {
+  test('finds result.json among zip entries', () => {
+    expect(
+      findTelegramJson(['ChatExport_2026-11-29/photos/a.jpg', 'ChatExport_2026-11-29/result.json']),
+    ).toBe('ChatExport_2026-11-29/result.json');
+  });
+
+  test('returns undefined when there is none', () => {
+    expect(findTelegramJson(['a.txt'])).toBeUndefined();
   });
 });
