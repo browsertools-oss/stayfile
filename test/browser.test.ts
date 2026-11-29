@@ -221,6 +221,7 @@ describe.skipIf(!ready)('real browser', () => {
     async () => {
       const { page, errors } = await openWith('/csv-to-excel/', [join(dir, 'sample.csv')]);
       try {
+        await waitForFiles(page, 1);
         await clickRun(page, 'Download');
         expect(errors).toEqual([]);
       } finally {
