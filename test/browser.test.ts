@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
 
 const CHROME = '/usr/bin/google-chrome';
 const DIST = resolve('dist');
@@ -62,6 +63,16 @@ describe.skipIf(!ready)('real browser', () => {
 
     dir = mkdtempSync(join(tmpdir(), 'stayfile-'));
     writeFileSync(join(dir, 'chat.txt'), '[20/11/2026, 14:05:09] Anna: Hello\n[20/11/2026, 14:06:00] Ben: Hi there\n');
+    writeFileSync(join(dir, 'sample.csv'), 'name,zip\nAda,02134\nBob,07030\n');
+    const pdf = await PDFDocument.create();
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    for (const line of ['Page one', 'Page two', 'Page three']) {
+      const sheet = pdf.addPage([300, 400]);
+      sheet.drawText(line, { x: 40, y: 340, size: 24, font });
+    }
+    const pdfBytes = await pdf.save();
+    writeFileSync(join(dir, 'first.pdf'), pdfBytes);
+    writeFileSync(join(dir, 'second.pdf'), pdfBytes);
     writeFileSync(
       join(dir, 'result.json'),
       JSON.stringify({
@@ -165,6 +176,94 @@ describe.skipIf(!ready)('real browser', () => {
         expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
         const summary = await page.$eval('#summary', (e) => e.textContent ?? '');
         expect(summary).toContain('2 messages');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  /** Wait until the page has listed n files; the action button can be live before parsing ends. */
+  async function waitForFiles(page: Page, n: number) {
+    await page.waitForFunction(
+      (count) => document.querySelectorAll('#list li').length >= count,
+      { timeout: 20000 },
+      n,
+    );
+  }
+
+  async function clickRun(page: Page, label: string) {
+    const clicked = await page.evaluate((wanted) => {
+      const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-run], #go')];
+      const btn =
+        buttons.find((b) => (b.textContent ?? '').includes(wanted)) ?? buttons.find((b) => b.id === 'go');
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, label);
+    expect(clicked).toBe(true);
+    await page.waitForFunction(
+      () => {
+        const d = document.getElementById('done');
+        const e = document.getElementById('err');
+        return (d && !d.hidden) || (e && !e.hidden);
+      },
+      { timeout: 60000 },
+    );
+    const errText = await page.$eval('#err', (e) => ((e as HTMLElement).hidden ? '' : (e.textContent ?? '')));
+    expect(errText).toBe('');
+    expect(await page.$eval('#done', (e) => !(e as HTMLElement).hidden)).toBe(true);
+  }
+
+  test(
+    '/csv-to-excel/ converts a CSV to a workbook',
+    async () => {
+      const { page, errors } = await openWith('/csv-to-excel/', [join(dir, 'sample.csv')]);
+      try {
+        await clickRun(page, 'Download');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test(
+    '/merge-pdf/ merges two PDFs',
+    async () => {
+      const { page, errors } = await openWith('/merge-pdf/', [join(dir, 'first.pdf'), join(dir, 'second.pdf')]);
+      try {
+        await waitForFiles(page, 2);
+        await clickRun(page, 'Merge PDFs');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-pdf/index.html')))(
+    '/telegram-chat-to-pdf/ builds the printable chat',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-pdf/', [join(dir, 'result.json')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('print') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const shown = await page.$eval(
+          '#chat-print',
+          (e) => !(e as HTMLElement).hidden && (e.textContent ?? '').includes('see x.com'),
+        );
+        expect(shown).toBe(true);
         expect(errors).toEqual([]);
       } finally {
         await page.close();
