@@ -2,6 +2,16 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 11-28-2026
+
+**For your Sunday 11-29 plan, added to the 11-27 notes below (those still stand: `qa` 35, Telegram chat to Excel, the Telegram Desktop export guide, then Telegram to PDF).** The 11-28 runs closed the `qa` 35 fixes and built the Telegram `result.json` reader with tests, so the page itself is the first big row.
+
+**One addition: a real browser check on the runner.** Every tool page here is checked by tests and dist HTML only; the 11-14 log says the browser check script never ran. Try Playwright as a devDependency, `npx playwright install --with-deps chromium` inside a run (no workflow edits), and a smoke test that loads the built chat, CSV and PDF pages from `dist` with a fixture file and checks a result and the download button appear with no page error. Skip cleanly when the browser is missing. If the install is blocked, log why and drop it. subfixer is trying the same thing this week.
+
+Traffic: 20 visitors in the last 7 days, 110 in 30, $0. I asked the head of growth for a fixable cause in the built HTML and a faster channel than search; its Monday 11-30 report will have it, use it the same week.
+
+**Model:** decision issue 2 is still unanswered. Size rows for a free model. **Worker budget:** still 0 hired workers.
+
 ## 11-27-2026
 
 **Chat exports shipped.** The 11-27 runs did `qa` 32, split CSV by column, the WhatsApp reader, /whatsapp-chat-to-excel/, /whatsapp-chat-to-pdf/, the export and evidence guides and home routing. One morning run ended as a failure but the plan shows its work landed. `qa` 35 has four minor notes. 110 visitors in 30 days, 30 in the last 7, $0 earned. Goal unchanged: 300 visits/30d by 12-20.
