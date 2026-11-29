@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+const title = 'Export a Telegram chat as JSON from Telegram Desktop';
+const description = 'Where Export chat history is in Telegram Desktop, how to pick the Machine-readable JSON format, and what the result.json file inside the export folder holds.';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: '2026-11-29',
+    author: { '@type': 'Organization', name: 'Stayfile' },
+    publisher: { '@type': 'Organization', name: 'Stayfile' },
+  },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={description} path="/guides/export-telegram-chat-json/" jsonld={jsonld}>
+  <h1>Export a Telegram chat as JSON from Telegram Desktop</h1>
+  <p class="lede">Telegram Desktop can save a copy of a chat to your computer, and one of its two formats is a JSON file that programs can read. This guide shows where the export is, which options to pick, and what the file holds.</p>
+
+  <h2>Export a chat in Telegram Desktop</h2>
+  <p>Open Telegram Desktop on Windows, macOS or Linux and sign in. The phone apps and Telegram Web have no export, so a computer is the only place to start.</p>
+  <p>Open the chat you want and press the three dot menu at the top right. Choose Export chat history. The window that opens is the same for a person and for a group.</p>
+  <p>The window lists the kinds of media to include: photos, videos, voice messages, files and other media. It also has a size limit, a date range and a format choice. Set the range when you only need part of a long chat.</p>
+
+  <h2>Choose the JSON format</h2>
+  <p>Under format, pick Machine-readable JSON. The other choice, HTML, writes pages you open in a browser and read by eye. JSON keeps the same messages as structured data, with a field for the date, the sender and the text, and that is the file programs and the pages on this site read.</p>
+  <p>If you only want to read the chat, HTML is fine. Pick JSON when you plan to open it in a spreadsheet, count messages, or make a PDF with the tools below.</p>
+  <p>Press Export and choose where the folder goes. A single chat export is a folder, often named ChatExport followed by the date, and the JSON file inside it is called result.json.</p>
+
+  <h2>What the export folder holds</h2>
+  <p>result.json is one chat object with a name, a type, an id and a list of messages. Each message carries an id, a type, a date and a time, a sender when there is one, and its text.</p>
+  <p>The date is written year, month, day with a T between the date and the time, as in 2026-11-20T14:05:09. A message whose text holds a link, bold text or a mention is stored in pieces. The pieces are a list, not one string, which is why a plain reader can show that message as an object instead of a line of text. The tools below join the pieces back into one line.</p>
+  <p>Some entries are service messages rather than people talking. They have a type of service and an action such as create_group or pin_message, and often an actor. They record events in the chat, such as the group being created or a message being pinned.</p>
+  <p>Media sits in folders next to result.json, usually photos and files. The message holds a path such as photos/photo_1@20-11-2026_14-05-09.jpg, and the file is at that path inside the folder.</p>
+  <p>When a photo or a file was left out, by the size limit or by the media choices, the path is replaced by a note in brackets, such as (File not included. Change data exporting settings to download.). The message itself is still in the export.</p>
+
+  <h2>The full account export is a different menu</h2>
+  <p>Telegram Desktop has a second export under Settings, then Advanced, then Export Telegram data. It writes one result.json for the whole account, and each chat sits under chats.list with its own messages. It is the right choice for a backup of everything.</p>
+  <p>A single chat export has messages at the top level of result.json. The Telegram pages on this site read the single chat export, so use the chat's own Export chat history for them.</p>
+
+  <h2>Limits and problems</h2>
+  <p>A long chat with photos and video can take a while to export. Picking no media makes the file small and fast, and you can export the media separately later.</p>
+  <p>Secret chats live only on the phone that holds them. Telegram Desktop cannot export them, so they are not in the folder.</p>
+  <p>The phone apps have no export, which is why a search for the option on a phone comes up empty. Sign in to Telegram Desktop with the same phone number and the code Telegram sends to the phone app.</p>
+  <p>Menu names can differ a little between app versions.</p>
+  <p>Keep the folder as it was written if you may need to check it again. The tools below read a copy and leave the export unchanged.</p>
+
+  <h2>Open the export as a spreadsheet or a PDF</h2>
+  <p>Drop result.json on the <a href="/telegram-chat-to-excel/">Telegram chat to Excel page</a> for one row per message with the date, time, sender, text and attachment, saved as Excel or CSV.</p>
+  <p>Drop the zipped export folder on the <a href="/telegram-chat-to-pdf/">Telegram chat to PDF page</a> for a printable copy with photos in place, saved through the browser print dialog.</p>
+  <p>Both pages read the file on your device and upload nothing. If you want to check that for yourself, the guide to <a href="/guides/are-online-file-converters-safe/">whether online file converters are safe</a> explains what to look for.</p>
+</Base>

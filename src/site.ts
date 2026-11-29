@@ -3806,6 +3806,7 @@ export const PAGES: ToolPage[] = [
     slug: 'telegram-chat-to-excel',
     tool: 'chat-xlsx',
     group: 'Chat exports',
+    guide: 'export-telegram-chat-json',
     card: 'Telegram chat to Excel',
     blurb: 'Every message of a Telegram export as a row',
     title: 'Telegram chat export (result.json) to Excel or CSV',
@@ -3852,6 +3853,7 @@ export const PAGES: ToolPage[] = [
     slug: 'telegram-chat-to-pdf',
     tool: 'chat-pdf',
     group: 'Chat exports',
+    guide: 'export-telegram-chat-json',
     card: 'Telegram chat to PDF',
     blurb: 'A printable copy of a Telegram chat, photos included',
     title: 'Save a Telegram chat as a PDF, photos included',
@@ -4178,5 +4180,11 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     topic: 'Chat exports',
     title: 'Count WhatsApp messages per person in Excel',
     blurb: 'Turn the export into a table, then use a pivot table to count messages per person and per month.',
+  },
+  {
+    slug: 'export-telegram-chat-json',
+    topic: 'Chat exports',
+    title: 'Export a Telegram chat as JSON from Telegram Desktop',
+    blurb: 'Where Export chat history is, how to pick the Machine-readable JSON format, and what result.json holds.',
   },
 ];
