@@ -40,7 +40,12 @@ describe('route.ts next-step maps', () => {
 
 describe('Chat exports page copy', () => {
   // The page spec asks each chat page for a more section of 150 to 300 words.
-  for (const slug of ['whatsapp-chat-to-excel', 'whatsapp-chat-to-pdf', 'telegram-chat-to-excel']) {
+  for (const slug of [
+    'whatsapp-chat-to-excel',
+    'whatsapp-chat-to-pdf',
+    'telegram-chat-to-excel',
+    'telegram-chat-to-pdf',
+  ]) {
     test(`${slug} more section is 150 to 300 words`, () => {
       const page = PAGES.find((p) => p.slug === slug)!;
       expect(page.more, `${slug} has no more section`).toBeTruthy();

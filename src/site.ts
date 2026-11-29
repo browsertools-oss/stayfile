@@ -3848,6 +3848,51 @@ export const PAGES: ToolPage[] = [
       PRIVATE,
     ],
   },
+  {
+    slug: 'telegram-chat-to-pdf',
+    tool: 'chat-pdf',
+    group: 'Chat exports',
+    card: 'Telegram chat to PDF',
+    blurb: 'A printable copy of a Telegram chat, photos included',
+    title: 'Save a Telegram chat as a PDF, photos included',
+    h1: 'Save a Telegram chat as a PDF',
+    lede: 'Drop the Telegram export and get a clean, dated page of the chat with each sender, time and message, photos in place, ready to print or save as a PDF. The chat and its photos are read on your device and never uploaded, and Stayfile is not affiliated with Telegram.',
+    description: 'Turn a Telegram chat export into a printable page with senders, times, messages and photos, then save it as a PDF from your browser. Nothing is uploaded.',
+    more: {
+      h2: 'What the Telegram PDF shows, and the limits',
+      paras: [
+        'The top of the printed page names the chat, the number of messages, the first and last date, and the day the PDF was made. It also names the export file and says Stayfile is not affiliated with Telegram.',
+        'Each message shows the time, the sender in bold and the text with its line breaks, with a date heading whenever the day changes. Photos from the export are shown in place, up to 300 of them, each up to 20 MB. Any photos after that, and every video, voice message and file, are listed by name, so the page still shows that something was sent.',
+        'With result.json alone, every photo is listed by name, because the image files live in the export folder next to it. Drop the zipped folder to see the photos. Service lines, such as people joining or a message being pinned, are hidden unless you tick the box.',
+        "The PDF comes from the browser's print dialog. That keeps every language and emoji right and keeps the text searchable. On a phone the print option is in the browser share or menu button, and the print window has Save as PDF as one of the printers.",
+      ],
+    },
+    steps: [
+      'In Telegram Desktop, use Export chat history with photos ticked and Machine-readable JSON.',
+      'Zip the export folder (Windows: right-click the folder, Send to, Compressed folder; Mac: right-click, Compress).',
+      'Drop the .zip, or result.json alone for text only.',
+      'Press Print or save as PDF and pick Save as PDF as the printer.',
+    ],
+    faq: [
+      {
+        q: 'Why are my photos only names?',
+        a: 'The photos live in the export folder next to result.json, not inside it. Zip the whole export folder, tick photos when you export, and drop the zip instead.',
+      },
+      {
+        q: 'Why is there no download button?',
+        a: "The browser's Save as PDF keeps every language and emoji right, and the text stays searchable. A file made by the page itself could not.",
+      },
+      {
+        q: 'Can I print a chat from my phone?',
+        a: 'The page works in a phone browser, but the export has to come from Telegram Desktop on a computer. Move the zip to the phone, drop it here, then use Print in the browser menu and pick Save as PDF.',
+      },
+      {
+        q: 'Is this made by Telegram?',
+        a: "No. Stayfile is not affiliated with Telegram. The page reads the result.json file that Telegram Desktop's Export chat history saves on your computer.",
+      },
+      PRIVATE,
+    ],
+  },
 ];
 
 export const GROUPS: Group[] = ['PDF', 'Images', 'Spreadsheets and data', 'Fitness files', 'Chat exports'];
