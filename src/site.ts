@@ -3754,6 +3754,14 @@ export const PAGES: ToolPage[] = [
         a: 'A message that starts with =, + or @ gets one in front in the CSV, so a spreadsheet does not run it as a formula. The Excel file keeps the text as it is.',
       },
       {
+        q: 'Does it work with Android and iPhone exports?',
+        a: "Yes. Both phones write the file in their own way, with brackets or a dash, 12 or 24 hour clocks and the date in the order of the phone's region. The page reads all of these.",
+      },
+      {
+        q: 'Can I count messages per person?',
+        a: 'Yes. Save as Excel and use a pivot table on the sender column. The guide to counting WhatsApp messages per person in Excel shows each step.',
+      },
+      {
         q: 'Is this made by WhatsApp?',
         a: "No. Stayfile is not affiliated with WhatsApp or Meta. The page reads the export file that WhatsApp's Export chat option saves on your phone.",
       },
@@ -3794,6 +3802,14 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Are voice notes and videos in the PDF?',
         a: 'No. They are listed by name. Photos up to 300 are shown in place.',
+      },
+      {
+        q: 'Is there a watermark or a message limit?',
+        a: 'No watermark is added, and the page sets no message limit. A very long chat is limited only by the memory of your device.',
+      },
+      {
+        q: 'Is the PDF too big to send?',
+        a: 'A chat with many photos makes a large PDF. The guide to making a PDF small enough to email shows what to do.',
       },
       {
         q: 'Is this made by WhatsApp?',
