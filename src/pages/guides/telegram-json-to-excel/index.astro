@@ -25,7 +25,7 @@ const jsonld = [
   <p>Some entries are service messages. They have a type of service and an action such as create_group, and they record an event rather than a message someone typed.</p>
 
   <h2>Open it in Excel</h2>
-  <p>In Excel, use Data, then Get Data, then From File, then From JSON, and pick result.json. Excel shows a preview and asks which parts to load. It reads the file in Power Query, its data preparation tool.</p>
+  <p>In Excel, use Data, then Get Data, then From File, then From JSON, and pick result.json. Excel shows a preview and asks which parts to load. It reads the file in Power Query, its data preparation tool. Google Sheets has no built-in way to open a .json file, so this route is Excel's.</p>
   <p>The chat arrives as a record, a single row of fields. One field is the messages list. Use the table commands in Power Query to turn the record into a table, then expand the messages column so each entry becomes a row.</p>
   <p>Then expand the columns you need, such as date, sender and text. A date field looks like 2026-11-20T14:05:09, with a T between the day and the time. Split it into a date column and a time column if you want to sort or filter by day.</p>
   <p>Load the result to a sheet when the columns are right. Excel keeps the steps you took, so the same file can be refreshed later.</p>
@@ -44,6 +44,6 @@ const jsonld = [
   <p>The steps are the same as for a WhatsApp export. The guide to <a href="/guides/whatsapp-messages-per-person-excel/">counting WhatsApp messages per person in Excel</a> walks through the pivot table in more detail.</p>
 
   <h2>Filter by date</h2>
-  <p>The date column holds only the day, so Excel's filter works on it as a date. The date sorts in order because it is written year, month, day. Use the column filter to pick a range, or sort the column to bring the oldest or newest messages to the top.</p>
+  <p>The date column holds only the day, written year, month, day, so it sorts in order. Use the column filter to hide the days you do not need, or sort the column to bring the oldest or newest messages to the top.</p>
   <p>If you only need part of a long chat, set a date range in Telegram Desktop's export window and drop that export instead. The file is smaller and the table already covers the period you need.</p>
 </Base>
