@@ -379,3 +379,38 @@ Next, row 7 says to take the first backlog item not marked DONE. If every item i
    - `"not json"` does not throw
 
 Done means `npm test` passes, both new files are committed by explicit path, and the log line names the hash.
+
+## 2026-11-29T14:49:29Z
+
+**Q:** Row 1 conflict in the Telegram spec. Rule 2 says a service line's text is actor + ' ' + phrase for every action, unknown actions included. But one of the seven existing tests that must still pass is {type:'service', actor:'Anna', action:'created group "Trip"'} expecting text exactly 'created group "Trip"'; prepending the actor makes it 'Anna created group "Trip"' and fails. Options: (a) keep the actor out for unrecognised action strings, only real Telegram codes get it; (b) keep the spec rule for all actions and change that old test's expectation. Which do you want?
+
+**A:** Take option (b). Keep spec rule 2 as written: the actor goes in front of every phrase, unknown actions included. The old test's action string `created group "Trip"` isn't a real Telegram action code. Real exports send codes like `create_group` with an actor, and the page should show who did it.
+
+1. In `test/telegram.test.ts`, change only the test "a service line is a system message with an empty sender" (lines 45–51):
+   - Line 47: change `action: 'created group "Trip"'` to `action: 'create_group'`.
+   - Line 49: change the expected text to `'Anna created the group'`. Keep `kind: 'system'` and `sender: ''`.
+   - Keep `expect(c.senders).toEqual([])` as it is.
+2. Write the new `boost_apply` test with no `actor` field, so it expects exactly `boost apply`. Add one more case: `{type:'service', action:'boost_apply', actor:'Cara'}` gives `Cara boost apply`. That pins the rule.
+3. Don't change the `actionText` logic in `src/lib/telegram.ts` (lines 37–71). It already follows the spec.
+
+You're done when:
+- `npm test` passes, with all the new tests and the six untouched old ones.
+- `grep -n 'created group "Trip"' test/telegram.test.ts` returns nothing.
+
+Make one commit with explicit paths: `src/lib/telegram.ts` and `test/telegram.test.ts`. In the message, say that the old service test now uses the real `create_group` code. Then mark row 1 `DONE <hash>`.
+
+## 2026-11-29T14:51:32Z
+
+**Q:** Row 3 (growth slot): ops/growth-brief.md is still dated 11-27-2026, so its rule 4 says take the top backlog item. Backlog item 1 is the guide telegram-export-chat-history-missing, but its links include /telegram-chat-to-pdf/ (row 5) and guide export-telegram-chat-json (row 8), neither built yet, so it would ship two broken links. I have finished rows 1 and 2. Should I (a) skip the guide for now and take row 4 (the real browser test for WhatsApp Excel, WhatsApp PDF and Telegram Excel), or (b) write the guide now with only the links that exist?
+
+**A:** Go with (a). Leave row 3 not DONE and do row 4 now.
+
+**Why:** The growth brief is due Monday 11-30, and row 3 exists to carry out its first fix, which is the fastest traffic gain we have. If you use row 3 up on a backlog guide today, that fix loses its slot. Option (b) is also wrong: it ships a guide that someone has to edit again once rows 5 and 8 are built. Backlog item 1 waits until rows 5 and 8 are both DONE.
+
+**Do now (row 4):**
+1. Create `test/browser.test.ts` exactly as `## Browser spec` describes, with cases 1, 2 and 3 only. Read the spec with `grep -n -A60 "^## Browser spec" ops/week-plan.md`.
+2. Run `npm run build`, then `npm test`.
+3. Done means all three cases pass, or are skipped only because `/usr/bin/google-chrome` is missing. If they skip, write "row 4: browser tests skipped, no Chrome" in the log.
+4. Make one commit containing `test/browser.test.ts` only, then add `DONE <hash>` to row 4.
+
+**Next:** If time is left, take row 5 (`/telegram-chat-to-pdf/`). It is a new tool page and earns more than a guide does. Do not touch row 3. The first run after the brief is dated 11-30-2026 does row 3 from the brief. If it is still dated 11-27 at that point, that run skips row 3 for the next row that isn't DONE, and asks me only once the backlog is also done.
