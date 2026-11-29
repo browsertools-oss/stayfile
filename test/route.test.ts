@@ -66,6 +66,16 @@ describe('suggestTools', () => {
     expect(suggestTools([f('run.fit')])[0].label).toBe('Turn into GPX');
     expect(slugs(suggestTools([f('a.fit'), f('b.fit')]))).toEqual(['fit-to-gpx', 'fit-to-csv']);
   });
+  test('a Telegram result.json suggests the two Telegram pages', () => {
+    expect(kindOf(f('result.json'))).toBe('json');
+    expect(slugs(suggestTools([f('result.json')]))).toEqual([
+      'telegram-chat-to-excel',
+      'telegram-chat-to-pdf',
+      'json-to-csv',
+    ]);
+    expect(slugs(suggestTools([f('ChatExport_2026-11-29/result.json')]))[0]).toBe('telegram-chat-to-excel');
+    expect(slugs(suggestTools([f('data.json')]))[0]).toBe('json-to-csv');
+  });
   test('WhatsApp exports suggest the two chat pages', () => {
     expect(kindOf(f('WhatsApp Chat with Anna.zip'))).toBe('chat');
     expect(kindOf(f('_chat.txt'))).toBe('chat');

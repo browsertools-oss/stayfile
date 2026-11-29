@@ -77,6 +77,12 @@ export function suggestTools(files: Named[]): Route[] {
   if (kinds.has('ics')) return [{ slug: 'ics-to-csv', label: 'List the events in a spreadsheet' }];
   if (kinds.has('vcf')) return [{ slug: 'vcf-to-csv', label: 'List the contacts in a spreadsheet' }];
   if (kinds.has('csv')) return [{ slug: 'csv-to-excel', label: 'Turn it into an Excel file' }, { slug: 'csv-to-json', label: 'Convert to JSON' }, { slug: 'csv-to-markdown', label: 'Make a Markdown table' }, { slug: 'split-csv', label: 'Split it into smaller files' }];
+  if (kinds.has('json') && files.every((f) => (f.name.toLowerCase().split('/').pop() ?? '') === 'result.json'))
+    return [
+      { slug: 'telegram-chat-to-excel', label: 'Turn into a spreadsheet' },
+      { slug: 'telegram-chat-to-pdf', label: 'Make a printable PDF' },
+      { slug: 'json-to-csv', label: 'Convert to CSV' },
+    ];
   if (kinds.has('json')) return [{ slug: 'json-to-csv', label: 'Convert to CSV' }, { slug: 'json-to-excel', label: 'Turn it into an Excel file' }, { slug: 'json-to-markdown', label: 'Make a Markdown table' }];
   if (kinds.has('yaml')) return [{ slug: 'yaml-to-json', label: 'Convert to JSON' }, { slug: 'yaml-to-csv', label: 'Convert to CSV' }, { slug: 'yaml-to-excel', label: 'Turn it into an Excel file' }];
   if (kinds.has('xlsx')) return [{ slug: 'excel-to-csv', label: 'Convert to CSV' }, { slug: 'excel-to-json', label: 'Convert to JSON' }, { slug: 'excel-to-markdown', label: 'Make a Markdown table' }];
