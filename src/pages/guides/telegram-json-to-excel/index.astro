@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+const title = 'Open a Telegram chat export in Excel, one row per message';
+const description = 'What result.json holds, how to open it in Excel with Power Query, why some messages arrive as lists, and the one drop way to get one row per message.';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: '2026-11-29',
+    author: { '@type': 'Organization', name: 'Stayfile' },
+    publisher: { '@type': 'Organization', name: 'Stayfile' },
+  },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={description} path="/guides/telegram-json-to-excel/" jsonld={jsonld}>
+  <h1>Open a Telegram chat export in Excel, one row per message</h1>
+  <p class="lede">A Telegram export is a JSON file, and Excel can open it, but the chat does not arrive as a table. This guide shows what the file looks like, how to open it in Excel, and the shorter way to get one row per message.</p>
+
+  <h2>What result.json looks like</h2>
+  <p>The export's result.json is one object for the chat. It has a name, a type, an id and a messages list, and the messages list holds one entry per message. A single chat export keeps the messages at the top level of the file. The full account export from Telegram Desktop keeps each chat under chats.list instead, so check which file you have first. The guide to <a href="/guides/export-telegram-chat-json/">exporting a Telegram chat as JSON</a> shows where the file comes from.</p>
+  <p>Each entry has an id, a type, a date and a time in one field, a sender when there is one, and the text. Nothing in the file is arranged in rows and columns. It is a nested structure, which is why a spreadsheet does not open it as a table by itself. When media was left out of the export, the attachment field holds a note in brackets instead of a path.</p>
+  <p>Some entries are service messages. They have a type of service and an action such as create_group, and they record an event rather than a message someone typed.</p>
+
+  <h2>Open it in Excel</h2>
+  <p>In Excel, use Data, then Get Data, then From File, then From JSON, and pick result.json. Excel shows a preview and asks which parts to load. It reads the file in Power Query, its data preparation tool.</p>
+  <p>The chat arrives as a record, a single row of fields. One field is the messages list. Use the table commands in Power Query to turn the record into a table, then expand the messages column so each entry becomes a row.</p>
+  <p>Then expand the columns you need, such as date, sender and text. A date field looks like 2026-11-20T14:05:09, with a T between the day and the time. Split it into a date column and a time column if you want to sort or filter by day.</p>
+  <p>Load the result to a sheet when the columns are right. Excel keeps the steps you took, so the same file can be refreshed later.</p>
+
+  <h2>Why some messages arrive as lists</h2>
+  <p>Telegram does not store every message as one piece of text. A message with a link, bold text or a mention is a list of pieces, and each piece is a string or an object with its own text. Power Query sees that list as a nested value.</p>
+  <p>Expanding the text column can leave those messages as records or lists instead of plain text. You can expand again to reach the text, but a message with several pieces gives several values, and joining them back into one line takes more steps.</p>
+  <p>A message without formatting comes through as a single string, so only some rows have the problem. That mix is the awkward part when you build the query by hand. A message from a deleted account has no sender name, so its sender cell stays empty.</p>
+
+  <h2>The one drop way</h2>
+  <p>The <a href="/telegram-chat-to-excel/">Telegram chat to Excel page</a> does the same job in one step. Drop result.json and it joins the text pieces into one line, splits the date and the time, and writes one row per message with the date, time, sender, text and attachment.</p>
+  <p>Service lines are left out unless you tick the box. Save as Excel for a workbook, or as CSV for another program. The file is read on your device and is not uploaded.</p>
+
+  <h2>Count messages per person</h2>
+  <p>With the table in Excel, select it and insert a pivot table. Put the sender column in Rows and the same column in Values, and Excel counts the messages for each person. Add a month column if you want counts by month.</p>
+  <p>The steps are the same as for a WhatsApp export. The guide to <a href="/guides/whatsapp-messages-per-person-excel/">counting WhatsApp messages per person in Excel</a> walks through the pivot table in more detail.</p>
+
+  <h2>Filter by date</h2>
+  <p>The date column holds only the day, so Excel's filter works on it as a date. The date sorts in order because it is written year, month, day. Use the column filter to pick a range, or sort the column to bring the oldest or newest messages to the top.</p>
+  <p>If you only need part of a long chat, set a date range in Telegram Desktop's export window and drop that export instead. The file is smaller and the table already covers the period you need.</p>
+</Base>

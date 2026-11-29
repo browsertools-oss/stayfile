@@ -3822,7 +3822,7 @@ export const PAGES: ToolPage[] = [
     slug: 'telegram-chat-to-excel',
     tool: 'chat-xlsx',
     group: 'Chat exports',
-    guide: 'export-telegram-chat-json',
+    guide: ['export-telegram-chat-json', 'telegram-json-to-excel'],
     card: 'Telegram chat to Excel',
     blurb: 'Every message of a Telegram export as a row',
     title: 'Telegram chat export (result.json) to Excel or CSV',
@@ -4202,5 +4202,11 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     topic: 'Chat exports',
     title: 'Export a Telegram chat as JSON from Telegram Desktop',
     blurb: 'Where Export chat history is, how to pick the Machine-readable JSON format, and what result.json holds.',
+  },
+  {
+    slug: 'telegram-json-to-excel',
+    topic: 'Chat exports',
+    title: 'Open a Telegram chat export in Excel, one row per message',
+    blurb: 'What result.json holds, how Power Query opens it, why some messages arrive as lists, and the one drop way to a table.',
   },
 ];
