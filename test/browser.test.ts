@@ -1,0 +1,175 @@
+import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import { createServer, type Server } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { join, extname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+
+const CHROME = '/usr/bin/google-chrome';
+const DIST = resolve('dist');
+const ready = existsSync(CHROME) && existsSync(join(DIST, 'index.html'));
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.wasm': 'application/wasm',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.xml': 'text/xml',
+  '.txt': 'text/plain',
+  '.woff2': 'font/woff2',
+};
+
+describe.skipIf(!ready)('real browser', () => {
+  let server: Server;
+  let browser: Browser;
+  let base = '';
+  let dir = '';
+
+  beforeAll(async () => {
+    server = createServer(async (req, res) => {
+      try {
+        const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+        let file = join(DIST, p);
+        if (p.endsWith('/')) file = join(file, 'index.html');
+        else if (!extname(p) && existsSync(file + '.html')) file = file + '.html';
+        const body = await readFile(file);
+        res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
+        res.end(body);
+      } catch {
+        res.writeHead(404);
+        res.end('not found');
+      }
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const address = server.address();
+    const port = typeof address === 'object' && address ? address.port : 0;
+    base = `http://127.0.0.1:${port}`;
+    browser = await puppeteer.launch({
+      executablePath: CHROME,
+      headless: true,
+      args: ['--no-sandbox', '--disable-dev-shm-usage'],
+    });
+
+    dir = mkdtempSync(join(tmpdir(), 'stayfile-'));
+    writeFileSync(join(dir, 'chat.txt'), '[20/11/2026, 14:05:09] Anna: Hello\n[20/11/2026, 14:06:00] Ben: Hi there\n');
+    writeFileSync(
+      join(dir, 'result.json'),
+      JSON.stringify({
+        name: 'Family',
+        messages: [
+          {
+            id: 1,
+            type: 'message',
+            date: '2026-11-20T14:05:09',
+            from: 'Anna',
+            text: ['see ', { type: 'link', text: 'x.com' }],
+          },
+          { id: 2, type: 'message', date: '2026-11-20T14:06:00', from: 'Ben', text: 'ok' },
+        ],
+      }),
+    );
+  }, 60000);
+
+  afterAll(async () => {
+    await browser?.close();
+    await new Promise((r) => server?.close(r));
+  });
+
+  async function openWith(slug: string, files: string[]): Promise<{ page: Page; errors: string[] }> {
+    const page = await browser.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
+    await page.goto(base + slug, { waitUntil: 'load' });
+    const input = await page.$('#file');
+    await input!.uploadFile(...files);
+    return { page, errors };
+  }
+
+  test(
+    '/whatsapp-chat-to-excel/ reads a chat text file',
+    async () => {
+      const { page, errors } = await openWith('/whatsapp-chat-to-excel/', [join(dir, 'chat.txt')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('xlsx') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const summary = await page.$eval('#summary', (e) => e.textContent ?? '');
+        expect(summary).toContain('2 messages');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test(
+    '/whatsapp-chat-to-pdf/ builds the printable chat',
+    async () => {
+      const { page, errors } = await openWith('/whatsapp-chat-to-pdf/', [join(dir, 'chat.txt')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('print') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const shown = await page.$eval(
+          '#chat-print',
+          (e) => !(e as HTMLElement).hidden && (e.textContent ?? '').includes('Hi there'),
+        );
+        expect(shown).toBe(true);
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-excel/index.html')))(
+    '/telegram-chat-to-excel/ reads a result.json',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-excel/', [join(dir, 'result.json')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('xlsx') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const summary = await page.$eval('#summary', (e) => e.textContent ?? '');
+        expect(summary).toContain('2 messages');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+});
