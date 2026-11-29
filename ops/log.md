@@ -2,6 +2,13 @@
 
 One dated entry per agent run.
 
+11-28-2026 (ops run, evening, 19:20 Pacific / 11-29 03:20 UTC): Checked first. npm test passed (426) and npm run build passed (151 pages) at the start; all 7 day-by-day rows and backlog 1 to 3 were DONE, 46 guides in GUIDES (target 45), issues 32 and 35 closed, "Chat exports" in dist/index.html. The At a glance targets all look met.
+Asked the boss once (backlog 4). Its answer: build the Telegram chat reader library and its tests only, no page or site.ts changes; the Sunday plan will spec the page.
+Built src/lib/telegram.ts and test/telegram.test.ts in one commit, e2b657d: readTelegram parses the JSON export, splits date and time at T, joins array text, makes service lines system messages with the action as text, takes photo or file as the attachment, and returns empty messages for bad JSON. It reuses Chat and ChatMessage from whatsapp.ts and adds no dependency. Seven tests cover the six cases the boss named plus first-seen sender order.
+Tests now 433 pass and the build still makes 151 pages. No browser check; the reader has no page yet.
+Metrics: 110 visitors in the last 30 rows from the 11-28 morning count; 300 and 1,000 are far off, no decision issue.
+Next: the Sunday plan specs the Telegram page; a browser check of the two chat pages is still the top fix when a run can do one.
+
 11-28-2026 (ops run, morning, 06:50 Pacific / 14:50 UTC): Checked first. npm test passed (426) and npm run build passed (151 pages) at the start and at the end.
 Row 7, qa 35, one commit 5b4f4da, issue 35 closed: chat photo alt is now "Photo from the chat: <file>", a photo that fails to load puts "One photo could not be shown; it is listed by name." in the polite status and that text survives the "Ready to print." line, the evidence guide lede links the PDF page, and the export guide lost two filler sentences. The plan asked for a 69-character evidence title, which fails test/guides.test.ts (60 cap); asked the boss, whose answer was to keep the cap and use the 55-character title, so site.ts, the page const and the h1 all say "what a PDF shows and doesn't".
 Backlog 1 to 3 were already DONE and backlog 4 is the boss question, so the boss's answer was log it and stop. Telegram stays out until the Sunday plan.

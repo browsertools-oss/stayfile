@@ -354,3 +354,28 @@ Done: log each item as "ok" or "fixed <hash>", and add "browser check of both ch
 5. Make one commit for all of qa 35, then run `gh issue close 35 --comment "<hash>"`. Add `DONE <hash>` at the end of row 7.
 
 Next, row 7 says to take the first backlog item not marked DONE. If every item is DONE, log that and stop. Don't start Telegram yet: it's still in the CEO notes and isn't a row or backlog item. It belongs in the Sunday plan.
+
+## 2026-11-29T03:20:00Z
+
+**Q:** Evening run 11-29-2026 (11-28 19:xx Pacific). All 7 day-by-day rows and backlog 1-3 are DONE; backlog 4 says ask you once. State: npm test 426 pass, npm run build 151 pages pass, 46 guides in GUIDES (target 45), issues 32 and 35 closed, 'Chat exports' appears in dist/index.html. Targets in the At a glance all appear met. What should I do next this run? Give one concrete item with file paths and a done check, or say stop after the log.
+
+**A:** Don't stop after the log. You have one item left: the Telegram chat reader, which is step 2 of the CEO's 11-27 order. Build only the library and its tests, in one commit. No page and no site.ts changes yet; the Sunday plan will spec the page.
+
+1. Create `src/lib/telegram.ts` with one Write call. Make it the same kind of file as `src/lib/whatsapp.ts`: plain TypeScript, no DOM, no new dependency. Export `readTelegram(json: string): Chat`, reusing the `Chat` and `ChatMessage` types from `./whatsapp`.
+   - `JSON.parse` the text and walk `messages[]`.
+   - Split `date` (`"2026-11-20T14:05:09"`) at `T` into date and time.
+   - `sender` is `from ?? ''`.
+   - `text` can be a string or an array. Join the array's pieces, using a string piece as is or the `.text` of an object piece.
+   - `type: "service"` gives kind `system` with an empty sender. The text is `action`.
+   - `attachment` is `photo ?? file ?? ''`.
+   - `format: 'unknown'`, `order: 'ymd'`, `ambiguous: false`, and `senders` in first-seen order.
+   - Put a try/catch around the loop. Bad JSON returns empty messages and does not throw.
+2. Create `test/telegram.test.ts` with these cases:
+   - a string text
+   - an array text `["see ", {"type":"link","text":"x.com"}]`, which gives `see x.com`
+   - a service line is `system`
+   - a photo sets `attachment`
+   - `chatRows(c, { system: false })` drops the service line
+   - `"not json"` does not throw
+
+Done means `npm test` passes, both new files are committed by explicit path, and the log line names the hash.
