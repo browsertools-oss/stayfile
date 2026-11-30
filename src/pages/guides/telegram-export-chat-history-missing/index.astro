@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+const title = 'Telegram Export chat history missing? Where to find it';
+const description = 'Telegram\'s Export chat history is only in the desktop app, not the phone apps or the web. Where to find it, and what the file holds.';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: '2026-11-29',
+    author: { '@type': 'Organization', name: 'Stayfile' },
+    publisher: { '@type': 'Organization', name: 'Stayfile' },
+  },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={description} path="/guides/telegram-export-chat-history-missing/" jsonld={jsonld}>
+  <h1>Telegram Export chat history missing? Where to find it</h1>
+  <p class="lede">If you cannot find Export chat history on your phone, the option is not there to find. Telegram offers a chat export only in its desktop app. This guide shows where the option lives, how to reach it from a computer, and what the exported folder holds once you have it.</p>
+
+  <h2>The export is only in Telegram Desktop</h2>
+  <p>Telegram Desktop is the app for Windows, macOS and Linux. It is the only Telegram app with Export chat history. The Android app, the iPhone app and Telegram Web do not have the option at all, so searching their menus will not turn it up. That is the usual reason the feature looks missing.</p>
+  <p>If Telegram lives only on your phone, install Telegram Desktop on a computer and sign in to the same account. The chat loads there with the same messages, and the export runs from that copy of the conversation. The phone stays signed in while you do this.</p>
+
+  <h2>Sign in to Telegram Desktop with your phone number</h2>
+  <p>Open Telegram Desktop and enter the phone number that your Telegram account uses. Telegram sends a login code to the Telegram app on that phone rather than by text message in most cases. Open the message from Telegram on the phone and type the code into the desktop app.</p>
+  <p>After sign in, the desktop app shows the same chat list as the phone. A search box at the top of the window finds a chat by name, which helps when the list is long.</p>
+
+  <h2>Open the chat menu and choose Export chat history</h2>
+  <p>Open the chat you want to save. The three dot menu sits at the top right of the chat window. Choose Export chat history from that menu.</p>
+  <p>The export window then lists what to include: photos, videos, voice messages, files and other media. It also offers a size limit for files, a format of HTML or Machine-readable JSON, and a date range. Leave the range empty to export the whole chat, or set dates when you need one month or one year.</p>
+  <p>A single chat export is written to a folder, often named ChatExport with the date. Inside are result.json and folders such as photos and files. result.json is one object for the chat, holding the chat name, its type and a messages list. Choose Machine-readable JSON when you plan to open the file in a spreadsheet or in the pages below. The HTML format makes pages for reading in a browser instead.</p>
+  <p>A long chat with photos and video makes a large folder and takes longer to write. Exporting without media keeps the file small and quick, and each message that had a photo or a file then carries a short note in brackets saying it was not included.</p>
+
+  <h2>Secret chats cannot be exported from a computer</h2>
+  <p>A secret chat lives only on the phone that started it, so Telegram Desktop cannot open or export it. If the chat you need is a secret chat, the export option is not missing; there is no copy on the computer to export.</p>
+  <p>Ordinary chats and groups do not have this limit. They sync to every signed in device, which is why the export works from the desktop app for those.</p>
+
+  <h2>The full account export is in a different menu</h2>
+  <p>Settings holds a wider export. In Telegram Desktop, open Settings, then Advanced, then Export Telegram data. That export covers the whole account, with chats, contacts and settings in one folder. Its result.json is arranged differently from a single chat export: the chats sit under a chats list, each with its own messages, instead of at the top of the file.</p>
+  <p>For one conversation, Export chat history is the shorter route and the one this guide describes. For a copy of everything, use the account export and expect a larger folder when it includes media.</p>
+
+  <h2>Read the export as a spreadsheet or a PDF</h2>
+  <p>Once the folder is on the computer, result.json holds the chat in a form a program can read but a person cannot easily read. To turn it into a table, drop result.json, or the export folder zipped, on the <a href="/telegram-chat-to-excel/">Telegram chat to Excel page</a>. It writes one row per message with the date, time, sender, message and attachment, and saves the table as Excel or CSV.</p>
+  <p>To read the chat with its photos in place, tick photos in the export window, zip the folder, and drop the zip on the <a href="/telegram-chat-to-pdf/">Telegram chat to PDF page</a>. The page sets the conversation out in order and uses the browser print dialog to save a PDF. Dropped as result.json alone, the page can still make the PDF, and every photo is listed by name instead of shown.</p>
+  <p>If you want the detail of each option in the export window first, the guide to <a href="/guides/export-telegram-chat-json/">exporting a Telegram chat as JSON from Telegram Desktop</a> covers the settings and the folder. Both pages read the file on your device and do not upload it, and neither needs an account.</p>
+</Base>

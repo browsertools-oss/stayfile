@@ -4209,4 +4209,10 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     title: 'Open a Telegram chat export in Excel, one row per message',
     blurb: 'What result.json holds, how Power Query opens it, why some messages arrive as lists, and the one drop way to a table.',
   },
+  {
+    slug: 'telegram-export-chat-history-missing',
+    topic: 'Chat exports',
+    title: 'Telegram Export chat history missing? Where to find it',
+    blurb: 'The export is only in the desktop app, not the phone apps or the web. Where to find it and what the file holds.',
+  },
 ];
