@@ -38,7 +38,7 @@ const jsonld = [
 
   <h2>The full account export is a different menu</h2>
   <p>Telegram Desktop has a second export under Settings, then Advanced, then Export Telegram data. It writes one result.json for the whole account, and each chat sits under chats.list with its own messages. It is the right choice for a backup of everything.</p>
-  <p>A single chat export has messages at the top level of result.json. The Telegram pages on this site read the single chat export, so use the chat's own Export chat history for them.</p>
+  <p>A single chat export has messages at the top level of result.json, while the full account export keeps each chat under a chats list. The Telegram pages on this site read both kinds of file. Drop a full account export and the page asks which chat to open.</p>
 
   <h2>Limits and problems</h2>
   <p>A long chat with photos and video can take a while to export. Picking no media makes the file small and fast, and you can export the media separately later.</p>

@@ -3836,7 +3836,7 @@ export const PAGES: ToolPage[] = [
         'Telegram stores a message that holds a link, bold text or a mention in pieces. The pieces are joined into plain text, so the formatting is dropped but the link text stays. The sender is the name in the export, and it is empty when the account was deleted.',
         'The attachment column holds the path inside the export, such as photos/photo_1@20-11-2026_14-05-09.jpg. When media was left out of the export, the message column says which kind was not included instead. Stickers show as Sticker and their emoji.',
         'Service lines, such as the group being created, people being added or a message being pinned, are left out unless you tick the box. Reply links, reactions and edit times are not in the columns.',
-        'Only a single chat export is read, not the full account export from Settings. There is no message limit on this page; a very long chat is limited by the memory of your device.',
+        'Both the single chat export from Export chat history and the full account export from Settings are read. With a full account export, pick the chat you want from the list that appears. There is no message limit on this page; a very long chat is limited by the memory of your device.',
       ],
     },
     steps: [
@@ -3881,7 +3881,7 @@ export const PAGES: ToolPage[] = [
       paras: [
         'The top of the printed page names the chat, the number of messages, the first and last date, and the day the PDF was made. It also names the export file and says Stayfile is not affiliated with Telegram.',
         'Each message shows the time, the sender in bold and the text with its line breaks, with a date heading whenever the day changes. Photos from the export are shown in place, up to 300 of them, each up to 20 MB. Any photos after that, and every video, voice message and file, are listed by name, so the page still shows that something was sent.',
-        'With result.json alone, every photo is listed by name, because the image files live in the export folder next to it. Drop the zipped folder to see the photos. Service lines, such as people joining or a message being pinned, are hidden unless you tick the box.',
+        'With result.json alone, every photo is listed by name, because the image files live in the export folder next to it. Drop the zipped folder to see the photos. Both a single chat export and the full account export work; a full account export asks you to pick a chat first. Service lines, such as people joining or a message being pinned, are hidden unless you tick the box.',
         "The PDF comes from the browser's print dialog. That keeps every language and emoji right and keeps the text searchable. On a phone the print option is in the browser share or menu button, and the print window has Save as PDF as one of the printers.",
       ],
     },

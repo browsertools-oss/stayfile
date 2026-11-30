@@ -17,6 +17,12 @@ const telegram = slug.startsWith('telegram-');
     sub={telegram ? 'The result.json from Export chat history, or the export folder zipped' : 'The .zip or .txt from Export chat'}
   />
 
+  <div class="opts" id="pickWrap" hidden>
+    <label>Which chat?
+      <select id="chatPick"></select>
+    </label>
+  </div>
+
   <div class="opts" id="opts" hidden>
     <p class="summary" id="summary" aria-live="polite"></p>
     <p id="ambig" hidden><label>Dates in this file are
@@ -72,6 +78,7 @@ const telegram = slug.startsWith('telegram-');
   const list = $('list')!;
   const drop = $('drop')!;
   const opts = $('opts')!, actions = $('actions')!, status = $('status')!;
+  const pickWrap = $('pickWrap'), chatPick = $<HTMLSelectElement>('chatPick');
   const err = $('err')!, doneEl = $('done')!;
   const summary = $('summary');
   const ambig = $('ambig'), orderSel = $<HTMLSelectElement>('order');
@@ -115,6 +122,35 @@ const telegram = slug.startsWith('telegram-');
     return source === 'telegram' ? telegramTitle(tgName) : chatTitle(fileName);
   }
 
+  /** The chat list of a full account export, with a picker above the page. */
+  function showChatPicker(chats: { name: string; count: number }[]) {
+    chat = null;
+    renderToken++;
+    if (btnXlsx) btnXlsx.disabled = true;
+    if (btnCsv) btnCsv.disabled = true;
+    if (btnPrint) btnPrint.disabled = true;
+    opts.hidden = true;
+    actions.hidden = true;
+    if (summary) summary.textContent = '';
+    if (preview) {
+      preview.replaceChildren();
+      preview.hidden = true;
+    }
+    status.textContent = '';
+    err.hidden = true;
+    if (!pickWrap || !chatPick) return;
+    chatPick.replaceChildren();
+    chats.forEach((c, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      const n = c.count.toLocaleString();
+      o.textContent = `${c.name || 'Unnamed chat'} (${n} ${c.count === 1 ? 'message' : 'messages'})`;
+      chatPick.append(o);
+    });
+    chatPick.value = '0';
+    pickWrap.hidden = false;
+  }
+
   function showError(message: string) {
     chat = null;
     renderToken++;
@@ -123,6 +159,7 @@ const telegram = slug.startsWith('telegram-');
     if (btnPrint) btnPrint.disabled = true;
     opts.hidden = true;
     actions.hidden = true;
+    if (pickWrap) pickWrap.hidden = true;
     if (summary) summary.textContent = '';
     for (const url of imageUrls) URL.revokeObjectURL(url);
     imageUrls = [];
@@ -332,6 +369,7 @@ const telegram = slug.startsWith('telegram-');
     hideDone(doneEl);
     status.textContent = 'Reading the export...';
     if (summary) summary.textContent = '';
+    if (pickWrap) pickWrap.hidden = true;
     for (const url of imageUrls) URL.revokeObjectURL(url);
     imageUrls = [];
     if (preview) {
@@ -382,12 +420,17 @@ const telegram = slug.startsWith('telegram-');
 
     if (source === 'telegram') {
       const r = readTelegramExport(rawText);
-      chat = r.chat;
-      tgName = r.name;
-      if (r.full) {
-        showError('This is a full Telegram data export. In Telegram Desktop, open the chat you want and use Export chat history instead.');
+      if (r.full && r.chats.length) {
+        await hashFile();
+        showChatPicker(r.chats);
         return;
       }
+      if (r.full) {
+        showError('This Telegram export holds no chats to pick from.');
+        return;
+      }
+      chat = r.chat;
+      tgName = r.name;
       if (!chat.messages.length) {
         showError("No messages found. Is this the result.json from Telegram's Export chat history?");
         return;
@@ -410,6 +453,25 @@ const telegram = slug.startsWith('telegram-');
     const picked = [...(e as CustomEvent<File[]>).detail];
     if (!picked.length) return;
     void readFile(picked[0]);
+  });
+
+  chatPick?.addEventListener('change', () => {
+    if (!rawText) return;
+    const index = Number(chatPick.value);
+    if (!Number.isInteger(index) || index < 0) return;
+    const r = readTelegramExport(rawText, index);
+    chat = r.chat;
+    tgName = r.name;
+    if (!chat.messages.length) {
+      chat = null;
+      opts.hidden = true;
+      actions.hidden = true;
+      if (summary) summary.textContent = '';
+      err.textContent = 'That chat has no messages in this export.';
+      err.hidden = false;
+      return;
+    }
+    render();
   });
 
   orderSel?.addEventListener('change', () => {
