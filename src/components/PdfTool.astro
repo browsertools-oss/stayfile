@@ -97,8 +97,8 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
     )}
     <div class="actions">
       {runs.length
-        ? runs.map((r, i) => <button type="button" class={i === 0 ? 'primary' : 'secondary'} data-run={r.v}>{r.l}</button>)
-        : <button type="button" class="primary" id="go" data-run="">{action}</button>}
+        ? runs.map((r, i) => <button type="button" class={i === 0 ? 'primary' : 'secondary'} data-run={r.v} disabled>{r.l}</button>)
+        : <button type="button" class="primary" id="go" data-run="" disabled>{action}</button>}
       <button type="button" class="link" id="reset">Start over</button>
       <span class="status" id="status" aria-live="polite"></span>
     </div>
@@ -292,6 +292,7 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
 
   runBtns.forEach((b) => b.addEventListener('click', () => run(b.dataset.run!)));
   async function run(pressed: string) {
+    if (!items.length) return;
     choice = pressed;
     clear();
     hideDone($('done'));

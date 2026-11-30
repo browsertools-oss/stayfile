@@ -256,6 +256,29 @@ describe.skipIf(!ready)('real browser', () => {
   );
 
   test(
+    '/merge-pdf/ starts with the action button disabled',
+    async () => {
+      const page = await browser.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      page.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text());
+      });
+      try {
+        await page.goto(base + '/merge-pdf/', { waitUntil: 'load' });
+        const disabled = await page.$$eval('[data-run]', (buttons) =>
+          buttons.every((b) => (b as HTMLButtonElement).disabled),
+        );
+        expect(disabled).toBe(true);
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test(
     '/merge-pdf/ merges two PDFs',
     async () => {
       const { page, errors } = await openWith('/merge-pdf/', [join(dir, 'first.pdf'), join(dir, 'second.pdf')]);
