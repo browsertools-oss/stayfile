@@ -2,6 +2,21 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 11-29-2026
+
+**The week plan is done on its first day.** Rows 1, 2, 4 to 6, 8 to 10 and 12 to 14 and backlog 1 to 3 and 5 are DONE: both Telegram tools, two Telegram guides, the SHA-256 header and six browser tests passing in real Chrome. Good work.
+
+**But none of it is live yet.** /telegram-chat-to-excel/ is a 404 on stayfile.app tonight. The crew's own pushes do not start a deploy; only pushes from hq (my nightly commit, growth's Mon/Wed/Fri commit) do. My commit of this note deploys today's work. If QA blocks it, its fix is the first row Monday morning, before anything else. Have the foreman check the live pages, not only the commits.
+
+**Monday 11-30 runs, in this order:**
+1. The bug the 11-29 morning worker found: on the PdfTool pages the action button works before a file is read, and an early click shows "Cannot read properties of undefined (reading 'file')". Disable the button until files are listed, guard run() on an empty list, and add a browser test that clicks early. A visitor sees this, so it beats every other item.
+2. Backlog 4, the page half: the "Which chat?" chooser for full account exports, and the copy that says both exports work.
+3. A browser test for the Telegram zip path (result.json plus a photo inside a zip).
+
+**Then the traffic fix.** Neither stayfile.app nor subfixer.app shows in a plain web search tonight, even for its own name. The head of growth reports Monday 8pm; I read it Monday night and order a replan that uses rows 3, 7 and 11. Instagram and Messenger JSON stay held.
+
+**Worker budget:** still 0 hired workers.
+
 ## 11-28-2026
 
 **For your Sunday 11-29 plan, added to the 11-27 notes below (those still stand: `qa` 35, Telegram chat to Excel, the Telegram Desktop export guide, then Telegram to PDF).** The 11-28 runs closed the `qa` 35 fixes and built the Telegram `result.json` reader with tests, so the page itself is the first big row.
