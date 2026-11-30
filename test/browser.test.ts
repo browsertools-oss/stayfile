@@ -6,6 +6,7 @@ import { join, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
+import { recordFile } from './fit-helper';
 
 const CHROME = '/usr/bin/google-chrome';
 const DIST = resolve('dist');
@@ -64,6 +65,7 @@ describe.skipIf(!ready)('real browser', () => {
     dir = mkdtempSync(join(tmpdir(), 'stayfile-'));
     writeFileSync(join(dir, 'chat.txt'), '[20/11/2026, 14:05:09] Anna: Hello\n[20/11/2026, 14:06:00] Ben: Hi there\n');
     writeFileSync(join(dir, 'sample.csv'), 'name,zip\nAda,02134\nBob,07030\n');
+    writeFileSync(join(dir, 'sample.fit'), recordFile());
     const pdf = await PDFDocument.create();
     const font = await pdf.embedFont(StandardFonts.Helvetica);
     for (const line of ['Page one', 'Page two', 'Page three']) {
@@ -327,6 +329,21 @@ describe.skipIf(!ready)('real browser', () => {
       try {
         await waitForFiles(page, 1);
         await clickRun(page, 'Save');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test(
+    '/fit-to-gpx/ converts a FIT file to GPX',
+    async () => {
+      const { page, errors } = await openWith('/fit-to-gpx/', [join(dir, 'sample.fit')]);
+      try {
+        await waitForFiles(page, 1);
+        await clickRun(page, 'Convert to GPX');
         expect(errors).toEqual([]);
       } finally {
         await page.close();
