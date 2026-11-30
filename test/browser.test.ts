@@ -114,6 +114,33 @@ describe.skipIf(!ready)('real browser', () => {
         ],
       }),
     );
+    writeFileSync(
+      join(dir, 'account-export.json'),
+      JSON.stringify({
+        about: '',
+        chats: {
+          list: [
+            {
+              name: 'Alpha',
+              type: 'personal_chat',
+              messages: [
+                { id: 1, type: 'message', date: '2026-11-20T10:00:00', from: 'Anna', text: 'one' },
+                { id: 2, type: 'message', date: '2026-11-20T10:01:00', from: 'Ben', text: 'two' },
+              ],
+            },
+            {
+              name: 'Beta',
+              type: 'personal_chat',
+              messages: [
+                { id: 1, type: 'message', date: '2026-11-21T10:00:00', from: 'Cara', text: 'a' },
+                { id: 2, type: 'message', date: '2026-11-21T10:01:00', from: 'Dan', text: 'b' },
+                { id: 3, type: 'message', date: '2026-11-21T10:02:00', from: 'Cara', text: 'c' },
+              ],
+            },
+          ],
+        },
+      }),
+    );
     // A single-pixel JPEG, enough for the photo preview to load.
     const jpeg = Buffer.from(
       '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AKp//2Q==',
@@ -228,6 +255,42 @@ describe.skipIf(!ready)('real browser', () => {
         expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
         const summary = await page.$eval('#summary', (e) => e.textContent ?? '');
         expect(summary).toContain('2 messages');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-excel/index.html')))(
+    '/telegram-chat-to-excel/ asks which chat a full account export holds',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-excel/', [join(dir, 'account-export.json')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const w = document.getElementById('pickWrap');
+            const e = document.getElementById('err');
+            return (w && !w.hidden) || (e && !e.hidden);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        expect(await page.$eval('#pickWrap', (e) => !(e as HTMLElement).hidden)).toBe(true);
+        const options = await page.$$eval('#chatPick option', (os) =>
+          os.map((o) => (o.textContent ?? '').trim()),
+        );
+        expect(options).toEqual(['Alpha (2 messages)', 'Beta (3 messages)']);
+        await page.select('#chatPick', '1');
+        await page.waitForFunction(
+          () => {
+            const s = document.getElementById('summary');
+            const b = document.getElementById('xlsx') as HTMLButtonElement | null;
+            return !!s && (s.textContent ?? '').includes('3 messages') && !!b && !b.disabled;
+          },
+          { timeout: 20000 },
+        );
         expect(errors).toEqual([]);
       } finally {
         await page.close();
