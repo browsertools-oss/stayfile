@@ -31,7 +31,7 @@ const jsonld = [
 
   <h2>What the export folder holds</h2>
   <p>result.json is one chat object with a name, a type, an id and a list of messages. Each message carries an id, a type, a date and a time, a sender when there is one, and its text.</p>
-  <p>The date is written year, month, day with a T between the date and the time, as in 2026-11-20T14:05:09. A message whose text holds a link, bold text or a mention is stored in pieces. The pieces are a list, not one string, which is why a plain reader can show that message as an object instead of a line of text. The tools below join the pieces back into one line.</p>
+  <p>The date is written year, month, day with a T between the date and the time, as in 2026-11-20T14:05:09. A message whose text holds a link, bold text or a mention is stored in pieces. The pieces are a list, not one string, which is why a plain JSON reader shows such a message as a list instead of one line of text. The tools below join the pieces back into one line.</p>
   <p>Some entries are service messages rather than people talking. They have a type of service and an action such as create_group or pin_message, and often an actor. They record events in the chat, such as the group being created or a message being pinned.</p>
   <p>Media sits in folders next to result.json, usually photos and files. The message holds a path such as photos/photo_1@20-11-2026_14-05-09.jpg, and the file is at that path inside the folder.</p>
   <p>When a photo or a file was left out, by the size limit or by the media choices, the path is replaced by a note in brackets, such as (File not included. Change data exporting settings to download.). The message itself is still in the export.</p>

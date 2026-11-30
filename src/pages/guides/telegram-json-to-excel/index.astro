@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../site';
 const title = 'Open a Telegram chat export in Excel, one row per message';
-const description = 'What result.json holds, how to open it in Excel with Power Query, why some messages arrive as lists, and the one drop way to get one row per message.';
+const description = 'What result.json holds, how to open it in Excel with Power Query, why some messages arrive as lists, and the one-step way to get one row per message.';
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -35,7 +35,7 @@ const jsonld = [
   <p>Expanding the text column can leave those messages as records or lists instead of plain text. You can expand again to reach the text, but a message with several pieces gives several values, and joining them back into one line takes more steps.</p>
   <p>A message without formatting comes through as a single string, so only some rows have the problem. That mix is the awkward part when you build the query by hand. A message from a deleted account has no sender name, so its sender cell stays empty.</p>
 
-  <h2>The one drop way</h2>
+  <h2>The one-step way</h2>
   <p>The <a href="/telegram-chat-to-excel/">Telegram chat to Excel page</a> does the same job in one step. Drop result.json and it joins the text pieces into one line, splits the date and the time, and writes one row per message with the date, time, sender, text and attachment.</p>
   <p>Service lines are left out unless you tick the box. Save as Excel for a workbook, or as CSV for another program. The file is read on your device and is not uploaded.</p>
 

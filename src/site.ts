@@ -3905,6 +3905,10 @@ export const PAGES: ToolPage[] = [
         a: 'The page works in a phone browser, but the export has to come from Telegram Desktop on a computer. Move the zip to the phone, drop it here, then use Print in the browser menu and pick Save as PDF.',
       },
       {
+        q: 'What is the SHA-256 line in the preview?',
+        a: 'It is a fingerprint of the file you dropped, the zip or the result.json, worked out on your device. The same file always gives the same value, so it shows the file has not changed since. It does not show the chat is genuine. Files over 500 MB are not fingerprinted.',
+      },
+      {
         q: 'Is this made by Telegram?',
         a: "No. Stayfile is not affiliated with Telegram. The page reads the result.json file that Telegram Desktop's Export chat history saves on your computer.",
       },
@@ -4207,7 +4211,7 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     slug: 'telegram-json-to-excel',
     topic: 'Chat exports',
     title: 'Open a Telegram chat export in Excel, one row per message',
-    blurb: 'What result.json holds, how Power Query opens it, why some messages arrive as lists, and the one drop way to a table.',
+    blurb: 'What result.json holds, how Power Query opens it, why some messages arrive as lists, and the one-step way to a table.',
   },
   {
     slug: 'telegram-export-chat-history-missing',
