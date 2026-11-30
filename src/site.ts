@@ -259,7 +259,7 @@ export const PAGES: ToolPage[] = [
       h2: 'What rotation actually changes',
       paras: [
         'The page content is not redrawn. Only the rotation setting stored on each page changes, added to whatever the page already had, wrapped around 360. A page stored at 90 degrees that you turn 90 again ends up at 180, the way you would expect.',
-        'Because nothing is re-rendered, text stays selectable, images keep their resolution and the file gains no new pages or layers. The PDF is simply resaved with the new flags.',
+        'Because nothing is re-rendered, text stays selectable, images keep their resolution and the file gains no new pages or layers. The PDF is saved again with the new flags.',
         'The page box is not swapped either. A turned portrait page keeps its original width and height in the file, and the rotation flag tells the reader to show it sideways. Rotation is measured in right angles only, so pages can never end up at an odd angle, and pages you do not list are passed through unchanged.',
       ],
     },
