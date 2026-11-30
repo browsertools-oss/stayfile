@@ -71,26 +71,16 @@ function actionText(raw: RawMessage): string {
   return actor ? `${actor} ${phrase}` : phrase;
 }
 
-/** Read a single-chat export into messages, the chat name and whether this was a full account export. */
-export function readTelegramExport(json: string): { chat: Chat; name: string; full: boolean } {
-  let data: {
-    name?: unknown;
-    messages?: unknown;
-    chats?: { list?: unknown };
-  };
-  try {
-    const parsed = JSON.parse(json) as unknown;
-    if (!parsed || typeof parsed !== 'object') return { chat: empty(), name: '', full: false };
-    data = parsed as typeof data;
-  } catch {
-    return { chat: empty(), name: '', full: false };
-  }
-  const name = typeof data.name === 'string' ? data.name : '';
-  const list = Array.isArray(data.messages) ? (data.messages as RawMessage[]) : null;
-  if (!list && Array.isArray(data.chats?.list)) return { chat: empty(), name: '', full: true };
+interface RawChat {
+  name?: unknown;
+  messages?: unknown;
+}
 
+/** Read one chat object's messages and senders. */
+function readChat(data: RawChat): Chat {
+  const list = Array.isArray(data.messages) ? (data.messages as RawMessage[]) : [];
   const messages: ChatMessage[] = [];
-  for (const raw of list ?? []) {
+  for (const raw of list) {
     if (!raw || typeof raw !== 'object') continue;
     const stamp = typeof raw.date === 'string' ? raw.date : '';
     const t = stamp.indexOf('T');
@@ -133,7 +123,59 @@ export function readTelegramExport(json: string): { chat: Chat; name: string; fu
 
   const senders: string[] = [];
   for (const m of messages) if (m.sender && !senders.includes(m.sender)) senders.push(m.sender);
-  return { chat: { ...empty(), messages, senders }, name, full: false };
+  return { ...empty(), messages, senders };
+}
+
+/**
+ * Read a Telegram export: a single chat, or the chat list of a full account
+ * export. For a full export, pick chooses the chat to read.
+ */
+export function readTelegramExport(
+  json: string,
+  pick = -1,
+): { chat: Chat; name: string; full: boolean; chats: { name: string; count: number }[] } {
+  let data: {
+    name?: unknown;
+    messages?: unknown;
+    chats?: { list?: unknown };
+  };
+  try {
+    const parsed = JSON.parse(json) as unknown;
+    if (!parsed || typeof parsed !== 'object') return { chat: empty(), name: '', full: false, chats: [] };
+    data = parsed as typeof data;
+  } catch {
+    return { chat: empty(), name: '', full: false, chats: [] };
+  }
+  if (Array.isArray(data.messages)) {
+    return {
+      chat: readChat(data),
+      name: typeof data.name === 'string' ? data.name : '',
+      full: false,
+      chats: [],
+    };
+  }
+  const list = data.chats?.list;
+  if (Array.isArray(list)) {
+    const chats = list.map((entry) => {
+      const chat = (entry && typeof entry === 'object' ? entry : {}) as RawChat;
+      return {
+        name: typeof chat.name === 'string' ? chat.name : '',
+        count: Array.isArray(chat.messages) ? chat.messages.length : 0,
+      };
+    });
+    if (pick >= 0 && pick < list.length) {
+      const entry = list[pick];
+      const raw = (entry && typeof entry === 'object' ? entry : {}) as RawChat;
+      return {
+        chat: readChat(raw),
+        name: typeof raw.name === 'string' ? raw.name : '',
+        full: true,
+        chats,
+      };
+    }
+    return { chat: empty(), name: '', full: true, chats };
+  }
+  return { chat: empty(), name: '', full: false, chats: [] };
 }
 
 export function readTelegram(json: string): Chat {

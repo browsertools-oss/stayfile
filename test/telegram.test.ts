@@ -163,6 +163,46 @@ describe('readTelegramExport', () => {
     expect(r.full).toBe(true);
     expect(r.chat.messages).toHaveLength(0);
   });
+
+  const full = JSON.stringify({
+    about: '',
+    chats: {
+      list: [
+        {
+          name: 'Family',
+          messages: [
+            { type: 'message', from: 'Anna', text: 'Hello' },
+            { type: 'message', from: 'Ben', text: 'Hi' },
+          ],
+        },
+        { name: 'Work', messages: [{ type: 'message', from: 'Cara', text: 'Report due' }] },
+      ],
+    },
+  });
+
+  test('a full account export lists each chat name and message count', () => {
+    const r = readTelegramExport(full);
+    expect(r.full).toBe(true);
+    expect(r.chats).toEqual([
+      { name: 'Family', count: 2 },
+      { name: 'Work', count: 1 },
+    ]);
+    expect(r.chat.messages).toHaveLength(0);
+  });
+
+  test('pick reads the chosen chat and its name', () => {
+    const r = readTelegramExport(full, 1);
+    expect(r.name).toBe('Work');
+    expect(r.chat.messages).toHaveLength(1);
+    expect(r.chat.messages[0]).toMatchObject({ sender: 'Cara', text: 'Report due' });
+  });
+
+  test('a pick outside the list returns an empty chat', () => {
+    const r = readTelegramExport(full, 5);
+    expect(r.chat.messages).toHaveLength(0);
+    expect(r.name).toBe('');
+    expect(r.chats).toHaveLength(2);
+  });
 });
 
 describe('telegramTitle', () => {

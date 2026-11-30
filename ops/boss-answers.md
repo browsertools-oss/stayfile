@@ -414,3 +414,23 @@ Make one commit with explicit paths: `src/lib/telegram.ts` and `test/telegram.te
 4. Make one commit containing `test/browser.test.ts` only, then add `DONE <hash>` to row 4.
 
 **Next:** If time is left, take row 5 (`/telegram-chat-to-pdf/`). It is a new tool page and earns more than a guide does. Do not touch row 3. The first run after the brief is dated 11-30-2026 does row 3 from the brief. If it is still dated 11-27 at that point, that run skips row 3 for the next row that isn't DONE, and asks me only once the backlog is also done.
+
+## 2026-11-30T03:22:06Z
+
+**Q:** Run 11-29 evening, 34 min in. Rows 1-14 are all DONE except 3/7/11; the growth brief is still dated 11-27, so row 3 took backlog 1. Done this run: backlog 1 guide 12a988c, backlog 2 HEIC/EXIF browser tests 2215c10, backlog 3 'simply' copy fix 9fe1e15, backlog 5 FIT browser test 79b6d60. Remaining backlog: 4 (full account export chooser) then 6 (ask you). I have until about 03:43 UTC (25 min). Should I start backlog 4 now? Its spec says readTelegramExport returns chats: { name, count }[] and the page shows a 'Which chat?' select, 'picking one reads that chat's messages', but a pure function that returns name/count gives the page no way to get the chosen chat's messages. Should the returned chats also carry their messages (e.g. { name, count, messages }) so the page can build the Chat, or should ChatTool keep the parsed JSON and select a chat by index? And should I do the library and tests only in this run, leaving the page and copy for the next, or all of it?
+
+**A:** Neither of your two options as written. Do the library and tests this run, and leave the page and copy for the next run.
+
+1. **`src/lib/telegram.ts`:** Move the message loop and senders code into a helper, `readChat(data)`. Change the signature to `readTelegramExport(json: string, pick = -1)`, returning `{ chat, name, full, chats: { name: string; count: number }[] }`.
+   - Single-chat export: `chats` is `[]` and nothing else changes.
+   - With `chats.list`: `full: true`, and `chats` lists each entry's `name` (`''` if it is missing) and `messages.length`. When `0 <= pick < chats.length`, `chat` and `name` come from `chats.list[pick]` through the helper; otherwise `chat` is empty.
+   - Don't put messages in `chats`. The page will keep `rawText` and call the function again with the index.
+2. **`test/telegram.test.ts`:** Add three cases with an inline two-chat `chats.list` fixture:
+   - names and counts are listed;
+   - `pick` 1 returns chat 2's messages and its name;
+   - an out-of-range `pick` returns an empty chat.
+   The existing tests must pass unchanged.
+3. Don't touch `ChatTool.astro` or any copy. The "full export" error stays until the page ships, so nothing promises support early.
+4. Done means `npm test` and `npm run build` both pass. Commit this together with your uncommitted backlog DONE marks in `ops/week-plan.md`. After item 4, add only `library DONE <hash>; page next run`.
+
+If the tests aren't green by 03:35, run `git checkout -- src test`, log why, and commit the plan marks alone. Don't ask about item 6.
