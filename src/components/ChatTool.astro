@@ -303,7 +303,8 @@ const telegram = slug.startsWith('telegram-');
       }
 
       if (m.attachment) {
-        const entry = byBase.get(m.attachment);
+        const attachName = m.attachment.split(/[\\/]/).pop() ?? m.attachment;
+        const entry = byBase.get(attachName);
         if (zipData && isChatImage(m.attachment) && entry && entry.size <= MAX_BYTES && imageCount < MAX_IMAGES) {
           imageJobs.push({ el: msg, entry });
           imageCount++;

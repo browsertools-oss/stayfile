@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+import { zipSync, strToU8 } from 'fflate';
 import { PDFDocument, StandardFonts } from '@cantoo/pdf-lib';
 import { recordFile } from './fit-helper';
 
@@ -111,6 +112,33 @@ describe.skipIf(!ready)('real browser', () => {
           },
           { id: 2, type: 'message', date: '2026-11-20T14:06:00', from: 'Ben', text: 'ok' },
         ],
+      }),
+    );
+    // A single-pixel JPEG, enough for the photo preview to load.
+    const jpeg = Buffer.from(
+      '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AKp//2Q==',
+      'base64',
+    );
+    writeFileSync(
+      join(dir, 'photo-export.zip'),
+      zipSync({
+        'ChatExport/result.json': strToU8(
+          JSON.stringify({
+            name: 'Family',
+            type: 'personal_chat',
+            messages: [
+              {
+                id: 1,
+                type: 'message',
+                date: '2026-11-20T14:05:09',
+                from: 'Anna',
+                text: 'look',
+                photo: 'photos/photo_1.jpg',
+              },
+            ],
+          }),
+        ),
+        'ChatExport/photos/photo_1.jpg': new Uint8Array(jpeg),
       }),
     );
   }, 60000);
@@ -314,6 +342,32 @@ describe.skipIf(!ready)('real browser', () => {
         expect(shown).toBe(true);
         const printed = await page.$eval('#chat-print', (e) => e.textContent ?? '');
         expect(printed).toContain('SHA-256 of result.json:');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-pdf/index.html')))(
+    '/telegram-chat-to-pdf/ shows a photo from the zipped export folder',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-pdf/', [join(dir, 'photo-export.zip')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('print') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const photo = await page.$eval('#chat-print', (e) =>
+          [...e.querySelectorAll('img')].some((img) => (img.alt ?? '').includes('photo_1.jpg')),
+        );
+        expect(photo).toBe(true);
         expect(errors).toEqual([]);
       } finally {
         await page.close();
