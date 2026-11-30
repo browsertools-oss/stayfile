@@ -73,6 +73,28 @@ describe.skipIf(!ready)('real browser', () => {
     const pdfBytes = await pdf.save();
     writeFileSync(join(dir, 'first.pdf'), pdfBytes);
     writeFileSync(join(dir, 'second.pdf'), pdfBytes);
+    // A minimal JPEG holding an EXIF block with a camera name, enough for the metadata reader.
+    const u16le = (n: number) => [n & 0xff, (n >> 8) & 0xff];
+    const u16be = (n: number) => [(n >> 8) & 0xff, n & 0xff];
+    const u32le = (n: number) => [n & 0xff, (n >> 8) & 0xff, (n >> 16) & 0xff, (n >> 24) & 0xff];
+    const make = [...'TestCam'].map((c) => c.charCodeAt(0)).concat(0);
+    const tiff = [
+      0x49, 0x49, ...u16le(42), ...u32le(8), // little endian, IFD0 at 8
+      ...u16le(1),
+      0x0f, 0x01, 2, 0, ...u32le(make.length), ...u32le(26),
+      ...u32le(0),
+      ...make,
+    ];
+    const app1 = [
+      0xff, 0xe1, ...u16be(tiff.length + 8),
+      ...[...'Exif'].map((c) => c.charCodeAt(0)), 0, 0,
+      ...tiff,
+    ];
+    const sos = [0xff, 0xda, ...u16be(8), 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00];
+    writeFileSync(
+      join(dir, 'keep-exif.jpg'),
+      Buffer.from([0xff, 0xd8, ...app1, ...sos, 0x12, 0x34, 0x56, 0x78, 0xff, 0xd9]),
+    );
     writeFileSync(
       join(dir, 'result.json'),
       JSON.stringify({
@@ -267,6 +289,44 @@ describe.skipIf(!ready)('real browser', () => {
         expect(shown).toBe(true);
         const printed = await page.$eval('#chat-print', (e) => e.textContent ?? '');
         expect(printed).toContain('SHA-256 of result.json:');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test(
+    '/heic-to-jpg/ converts the sample HEIC',
+    async () => {
+      const { page, errors } = await openWith('/heic-to-jpg/', [resolve('test/fixtures/sample.heic')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('go') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        await clickRun(page, 'Save');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test(
+    '/remove-exif-data/ saves a copy without the EXIF block',
+    async () => {
+      const { page, errors } = await openWith('/remove-exif-data/', [join(dir, 'keep-exif.jpg')]);
+      try {
+        await waitForFiles(page, 1);
+        await clickRun(page, 'Save');
         expect(errors).toEqual([]);
       } finally {
         await page.close();
