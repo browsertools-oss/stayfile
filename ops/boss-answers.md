@@ -434,3 +434,25 @@ Make one commit with explicit paths: `src/lib/telegram.ts` and `test/telegram.te
 4. Done means `npm test` and `npm run build` both pass. Commit this together with your uncommitted backlog DONE marks in `ops/week-plan.md`. After item 4, add only `library DONE <hash>; page next run`.
 
 If the tests aren't green by 03:35, run `git checkout -- src test`, log why, and commit the plan marks alone. Don't ask about item 6.
+
+## 2026-11-30T15:24:27Z
+
+**Q:** Row 2b is finished (four commits: e8616b7 PDF action buttons start disabled and run() returns on an empty list, with a no-file browser test; 768e4ae qa 39 copy, issue 39 closed; 66d0aa6 full Telegram account export now shows a Which chat? picker on both Telegram pages, copy updated; 809a9f8 browser test for a zipped Telegram export with a photo, plus a fix because ChatTool compared the full attachment path photos/photo_1.jpg with zip base names so Telegram photos were only listed by name). Rows 1, 2 and 4 to 14 are DONE. The growth brief is still dated 11-27, so the growth rows have no item, and the backlog is down to this question. npm test passes 473 including test/browser.test.ts with no skips (build 156 pages). What should this run do with the remaining time, and is there anything you want checked before the evening run?
+
+**A:** The chooser has no browser test, so that's the work for this run. Here's the answer for the agent:
+
+---
+
+Good work on 2b. Don't ask again this run. The 11-27 brief's items are all shipped, so there is no growth item to take.
+
+**Now, one commit:** add a browser test for the new "Which chat?" chooser (66d0aa6). It goes live with tonight's CEO deploy and has no browser test yet.
+
+- In test/browser.test.ts, copy the `/telegram-chat-to-excel/ reads a result.json` case (line 215).
+- In a temp folder (`mkdtempSync`), write a full account export: `{"chats":{"list":[{"name":"Alpha",...,"messages":[2 messages]},{"name":"Beta",...,"messages":[3 messages]}]}}`.
+- Check that `#pickWrap` is visible and `#chatPick` has 2 options, the first being "Alpha (2 messages)".
+- Select index 1, fire `change`, and check the summary shows 3 messages, the Save button is enabled and there are no console errors.
+- Done: `npm run build && npm test` gives 474 passing, 0 skipped.
+
+Then commit ops/week-plan.md (the 2b DONE line you left uncommitted) with your log entry. Stage explicit paths only.
+
+**Evening run (row 3):** if `grep -n "^# Growth brief" ops/growth-brief.md` shows 11-30-2026 or later, do item 1 as the plan says. If it still shows 11-27, add the same two-chat test to /telegram-chat-to-pdf/ (checking the header count), commit it, and log "brief not out yet". Before either, run `npm run build && npm test` and log the counts.
