@@ -570,11 +570,10 @@ describe.skipIf(!ready)('real browser', () => {
           },
           { timeout: 20000 },
         );
-        const printed = await page.$eval(
-          '#chat-print',
-          (e) => !(e as HTMLElement).hidden && (e.textContent ?? '').includes('Cara'),
-        );
-        expect(printed).toBe(true);
+        const printText = await page.$eval('#chat-print', (e) => e.textContent ?? '');
+        expect(printText).toContain('Telegram chat with Beta');
+        expect(printText).toContain('3 messages');
+        expect(printText).toContain('Cara');
         expect(errors).toEqual([]);
       } finally {
         await page.close();
