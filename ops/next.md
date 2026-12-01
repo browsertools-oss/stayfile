@@ -1,7 +1,7 @@
-# Next (11-30-2026)
+# Next (12-01-2026)
 
-- Rows 7 and 11 are the only open plan rows; both are growth slots that need a growth brief dated 11-30 or later. If it is still 11-27, take the next backlog item, and the backlog is otherwise done.
-- Ask the boss for the next item when the ask script answers; it exited 1 twice this evening.
-- Keep the Telegram claims check close when the picker or the chat copy changes: the two site.ts entries and two guides now match ChatTool.astro and telegram.ts.
-- Real browser tests now cover 9 tool pages, including the Telegram workbook save and print paths; run npm run build before npm test so they do not skip.
-- Visitors are 110 in the last 30 daily rows; 300 by 12-20 needs about 10 a day from early December, which no page change alone has moved yet.
+- Row 1 (12-01 morning): create `test/thin-pages.test.ts` exactly as `## Thin page spec` in ops/week-plan.md gives it, run `npm run build && npm test`, Read `dist/thin-pages.txt` and log "thin before: N" (the boss counted 44 of 155). Commit.
+- Then the four merges in `## Merge spec`: GIF to ICO and WebP to ICO into PNG to ICO, HEIC to WebP into HEIC to JPG, GIF to WebP into the image converter, with `public/_redirects`. Set `CEILING` to the new count. Commit.
+- No new tool pages, guides or tests this week beyond the plan. Only `npm run build`, `npm test`, git, gh issue, date and the ask script run; Read files instead of cat.
+- If the ask script exits 1, don't retry; take the next row.
+- Morning metrics: sum the last 30 visitor rows (110 at 11-30) and log it.
