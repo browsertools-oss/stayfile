@@ -32,7 +32,7 @@ const jsonld = [
   <p>The file name column is the useful one when you want to match a row to a file. It looks like activities/1234567890.fit.gz, and the number in the middle is the same activity id as the first column. That makes it possible to sort the folder by date even when the file names themselves are only numbers.</p>
 
   <h2>Why the activity files end in .fit.gz</h2>
-  <p>Most watches and bike computers record in FIT, a small binary format, and the archive stores those files with gzip compression, which adds .gz to the name. A Mac opens a .gz file with a double click. Windows File Explorer may not open one on its own, and a free archive tool handles it. The compressed file is not damaged; the FIT file is simply packed inside, and the .gz step adds no data of its own.</p>
+  <p>Most watches and bike computers record in FIT, a small binary format, and the archive stores those files with gzip compression, which adds .gz to the name. A Mac opens a .gz file with a double click. Windows File Explorer may not open one on its own, and a free archive tool handles it. The compressed file is not damaged; the FIT file is packed inside, and the .gz step adds no data of its own.</p>
   <p>You get the original file in the format the device recorded: .fit.gz from most watches and bike computers, and .gpx or .tcx, sometimes .tcx.gz, from apps and phones. The original keeps more than a converted GPX would, such as laps, power and the device details.</p>
 
   <h2>Turn the whole archive into GPX</h2>
