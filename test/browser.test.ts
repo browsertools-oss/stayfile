@@ -115,6 +115,24 @@ describe.skipIf(!ready)('real browser', () => {
       }),
     );
     writeFileSync(
+      join(dir, 'claims.json'),
+      JSON.stringify({
+        name: 'Family',
+        messages: [
+          { id: 1, type: 'message', date: '2026-11-20T14:05:09', from: 'Anna', text: 'Hello' },
+          { id: 2, type: 'service', date: '2026-11-20T14:06:00', action: 'pin_message', actor: 'Ben' },
+          {
+            id: 3,
+            type: 'message',
+            date: '2026-11-20T14:07:00',
+            from: 'Cara',
+            text: '',
+            photo: '(File not included. Change data exporting settings to download.)',
+          },
+        ],
+      }),
+    );
+    writeFileSync(
       join(dir, 'account-export.json'),
       JSON.stringify({
         about: '',
@@ -455,6 +473,37 @@ describe.skipIf(!ready)('real browser', () => {
           [...e.querySelectorAll('img')].some((img) => (img.alt ?? '').includes('photo_1.jpg')),
         );
         expect(photo).toBe(true);
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-pdf/index.html')))(
+    '/telegram-chat-to-pdf/ hides service lines until asked and names missing media',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-pdf/', [join(dir, 'claims.json')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('print') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const printed = await page.$eval('#chat-print', (e) => e.textContent ?? '');
+        expect(printed).toContain('Hello');
+        expect(printed).toContain('photo not included in the export');
+        expect(printed).not.toContain('pinned a message');
+        await page.click('#sysPrint');
+        await page.waitForFunction(
+          () => (document.getElementById('chat-print')?.textContent ?? '').includes('pinned a message'),
+          { timeout: 20000 },
+        );
         expect(errors).toEqual([]);
       } finally {
         await page.close();
