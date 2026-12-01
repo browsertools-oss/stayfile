@@ -363,6 +363,8 @@ describe.skipIf(!ready)('real browser', () => {
         );
         const status = await page.$eval('#status', (e) => e.textContent ?? '');
         expect(status).toContain('.xlsx');
+        const doneText = await page.$eval('#done', (e) => e.textContent ?? '');
+        expect(doneText).toContain('Make a printable PDF');
         expect(errors).toEqual([]);
       } finally {
         await page.close();
