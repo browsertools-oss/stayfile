@@ -3834,7 +3834,7 @@ export const PAGES: ToolPage[] = [
       paras: [
         "The date and time come from the export's own date field. The date is written year, month, day so a spreadsheet sorts it in order, and the time is in 24 hour form with seconds.",
         'Telegram stores a message that holds a link, bold text or a mention in pieces. The pieces are joined into plain text, so the formatting is dropped but the link text stays. The sender is the name in the export, and it is empty when the account was deleted.',
-        'The attachment column holds the path inside the export, such as photos/photo_1@20-11-2026_14-05-09.jpg. When media was left out of the export, the message column says which kind was not included instead. Stickers show as Sticker and their emoji.',
+        'The attachment column holds the path inside the export, such as photos/photo_1@20-11-2026_14-05-09.jpg. When media was left out of the export and the message has no text of its own, the message column says which kind was not included. Stickers show as Sticker and their emoji.',
         'Service lines, such as the group being created, people being added or a message being pinned, are left out unless you tick the box. Reply links, reactions and edit times are not in the columns.',
         'Both the single chat export from Export chat history and the full account export from Settings are read. With a full account export, pick the chat you want from the list that appears. There is no message limit on this page; a very long chat is limited by the memory of your device.',
       ],
