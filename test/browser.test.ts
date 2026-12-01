@@ -439,6 +439,47 @@ describe.skipIf(!ready)('real browser', () => {
     60000,
   );
 
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-pdf/index.html')))(
+    '/telegram-chat-to-pdf/ asks which chat a full account export holds',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-pdf/', [join(dir, 'account-export.json')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const w = document.getElementById('pickWrap');
+            const e = document.getElementById('err');
+            return (w && !w.hidden) || (e && !e.hidden);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        expect(await page.$eval('#pickWrap', (e) => !(e as HTMLElement).hidden)).toBe(true);
+        const options = await page.$$eval('#chatPick option', (os) =>
+          os.map((o) => (o.textContent ?? '').trim()),
+        );
+        expect(options).toEqual(['Alpha (2 messages)', 'Beta (3 messages)']);
+        await page.select('#chatPick', '1');
+        await page.waitForFunction(
+          () => {
+            const s = document.getElementById('summary');
+            const b = document.getElementById('print') as HTMLButtonElement | null;
+            return !!s && (s.textContent ?? '').includes('3 messages') && !!b && !b.disabled;
+          },
+          { timeout: 20000 },
+        );
+        const printed = await page.$eval(
+          '#chat-print',
+          (e) => !(e as HTMLElement).hidden && (e.textContent ?? '').includes('Cara'),
+        );
+        expect(printed).toBe(true);
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
   test(
     '/heic-to-jpg/ converts the sample HEIC',
     async () => {
