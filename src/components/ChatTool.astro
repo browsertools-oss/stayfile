@@ -188,7 +188,7 @@ const telegram = slug.startsWith('telegram-');
       const people = `${p.toLocaleString()} ${p === 1 ? 'person' : 'people'}`;
       const first = chat.messages[0].date;
       const last = chat.messages[chat.messages.length - 1].date;
-      summary.textContent = `${n} messages from ${people}, ${first} to ${last}.`;
+      summary.textContent = `${n} ${chat.messages.length === 1 ? 'message' : 'messages'} from ${people}, ${first} to ${last}.`;
     }
     if (ambig && orderSel) {
       ambig.hidden = !chat.ambiguous;
@@ -244,7 +244,7 @@ const telegram = slug.startsWith('telegram-');
 
     const meta = document.createElement('p');
     meta.className = 'chat-meta';
-    meta.textContent = `${messages.length.toLocaleString()} messages, ${messages[0].date} to ${messages[messages.length - 1].date}`;
+    meta.textContent = `${messages.length.toLocaleString()} ${messages.length === 1 ? 'message' : 'messages'}, ${messages[0].date} to ${messages[messages.length - 1].date}`;
     preview.append(meta);
 
     const made = document.createElement('p');

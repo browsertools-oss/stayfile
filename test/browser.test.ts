@@ -299,6 +299,30 @@ describe.skipIf(!ready)('real browser', () => {
     60000,
   );
 
+  test.skipIf(!existsSync(join(DIST, 'telegram-chat-to-excel/index.html')))(
+    '/telegram-chat-to-excel/ reads result.json from a zipped export',
+    async () => {
+      const { page, errors } = await openWith('/telegram-chat-to-excel/', [join(dir, 'photo-export.zip')]);
+      try {
+        await page.waitForFunction(
+          () => {
+            const e = document.getElementById('err');
+            const b = document.getElementById('xlsx') as HTMLButtonElement | null;
+            return (e && !e.hidden) || (b && !b.disabled);
+          },
+          { timeout: 20000 },
+        );
+        expect(await page.$eval('#err', (e) => (e as HTMLElement).hidden)).toBe(true);
+        const summary = await page.$eval('#summary', (e) => e.textContent ?? '');
+        expect(summary).toContain('1 message from 1 person');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
   /** Wait until the page has listed n files; the action button can be live before parsing ends. */
   async function waitForFiles(page: Page, n: number) {
     await page.waitForFunction(
