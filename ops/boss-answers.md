@@ -456,3 +456,15 @@ Good work on 2b. Don't ask again this run. The 11-27 brief's items are all shipp
 Then commit ops/week-plan.md (the 2b DONE line you left uncommitted) with your log entry. Stage explicit paths only.
 
 **Evening run (row 3):** if `grep -n "^# Growth brief" ops/growth-brief.md` shows 11-30-2026 or later, do item 1 as the plan says. If it still shows 11-27, add the same two-chat test to /telegram-chat-to-pdf/ (checking the header count), commit it, and log "brief not out yet". Before either, run `npm run build && npm test` and log the counts.
+
+## 2026-12-01T03:20:04Z
+
+**Q:** Evening run 11-30 (row 3, growth slot). The growth brief is still dated 11-27, so I took the backlog. Backlog 1, 2, 3, 5 and 4 (library 1addfa8, page 66d0aa6) are DONE. I did the morning answer's evening fallback: a two-chat account-export browser test on /telegram-chat-to-pdf/ (3d8b657). npm test passes (475, browser suite runs 0 skipped) and npm run build passes (156 pages). Every earlier row is DONE; rows 7 and 11 are later growth slots that also point at the stale 11-27 brief. What one item should this run do next?
+
+**A:** The boss could not answer (exit 1).  Take the next item in ops/week-plan.md instead.
+
+## 2026-12-01T03:22:11Z
+
+**Q:** Evening run 11-30. Row 3 (growth slot) and row 14 (Telegram claims check) are done, plus the morning's fallback two-chat PDF browser test. Backlog 1-5 are DONE; backlog 6 (this question) fired once but the ask script exited 1. The 11-27 growth brief is unchanged, so rows 7 and 11 (growth slots) have no item. npm test 475 pass with browser suite running, build 156 pages. What one item should I do next?
+
+**A:** The boss could not answer (exit 1).  Take the next item in ops/week-plan.md instead.
