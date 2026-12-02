@@ -17,7 +17,7 @@ const telegram = slug.startsWith('telegram-');
     sub={telegram ? 'The result.json from Export chat history, or the export folder zipped' : 'The .zip or .txt from Export chat'}
   />
 
-  <div class="opts" id="pickWrap" hidden>
+  <div class="opts" id="pickWrap" aria-live="polite" hidden>
     <label>Which chat?
       <select id="chatPick"></select>
     </label>
@@ -424,6 +424,7 @@ const telegram = slug.startsWith('telegram-');
       if (r.full && r.chats.length) {
         await hashFile();
         showChatPicker(r.chats);
+        openPicked(0);
         return;
       }
       if (r.full) {
@@ -456,10 +457,7 @@ const telegram = slug.startsWith('telegram-');
     void readFile(picked[0]);
   });
 
-  chatPick?.addEventListener('change', () => {
-    if (!rawText) return;
-    const index = Number(chatPick.value);
-    if (!Number.isInteger(index) || index < 0) return;
+  function openPicked(index: number) {
     const r = readTelegramExport(rawText, index);
     chat = r.chat;
     tgName = r.name;
@@ -473,6 +471,13 @@ const telegram = slug.startsWith('telegram-');
       return;
     }
     render();
+  }
+
+  chatPick?.addEventListener('change', () => {
+    if (!rawText) return;
+    const index = Number(chatPick.value);
+    if (!Number.isInteger(index) || index < 0) return;
+    openPicked(index);
   });
 
   orderSel?.addEventListener('change', () => {
