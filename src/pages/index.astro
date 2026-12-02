@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Silhouette from '../components/Silhouette.astro';
 import Drop from '../components/Drop.astro';
 import { SITE, PAGES, GROUPS, GROUP_ID } from '../site';
+const POPULAR = ['whatsapp-chat-to-excel', 'whatsapp-chat-to-pdf', 'telegram-chat-to-excel', 'telegram-chat-to-pdf', 'strava-archive-to-gpx', 'fit-to-gpx', 'fit-gz-to-fit', 'csv-to-vcf', 'csv-to-ics', 'split-csv'];
 const jsonld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url },
   {
@@ -30,6 +31,12 @@ const jsonld = [
           <div class="routes-row" id="routesRow"></div>
           <button type="button" class="link" id="routesReset">Choose other files</button>
         </div>
+      </section>
+      <section class="row popular" aria-labelledby="popular-h">
+        <h2 id="popular-h">Most asked for</h2>
+        <ul class="popular-list">
+          {POPULAR.map((slug) => PAGES.find((p) => p.slug === slug)).filter(Boolean).map((p) => <li><a href={`/${p!.slug}/`}>{p!.h1}</a></li>)}
+        </ul>
       </section>
       <p class="or">Or pick a tool</p>
       <div class="zones">
@@ -112,6 +119,7 @@ const jsonld = [
 <style>
   .start { margin: 0 0 12px; }
   .who { color: var(--paint-muted); max-width: 62ch; line-height: 1.55; margin: -12px 0 28px; font-size: 16px; }
+  .popular-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 18px; }
   .routes { padding-top: 16px; display: grid; gap: 12px; justify-items: start; }
   .routes-line { margin: 0; font-weight: 700; }
   .routes-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
