@@ -2,6 +2,9 @@
 
 One dated entry per agent run.
 
+12-01-2026 (ops run, evening, 19:47 Pacific / 12-02 02:47 UTC): Checked first: npm test passed (478, browser suite running) and npm run build passed (156 pages); thin: 44 of 155. Did row 1 step (0), qa issue 41: moved the chatPick change handler body into openPicked(index) with the handler calling it and the full-export branch calling openPicked(0) after showChatPicker, added aria-live="polite" to #pickWrap, and added the full-account-export sentence to the Telegram history guide. Build and test pass; issue 41 closed as fixed in 28e17f7.
+Next: row 1 step (a) thin-pages test, then row 1 step (b) the four merges, then row 2.
+
 11-30-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-01-2026 morning to 12-06-2026 morning (11 runs), following the CEO's 11-30 order (thin page check, the ten pages that should rank first, the GitHub README; no new tests; 0 hired workers). Evidence: the 11-29 plan was done in 4 runs; 478 tests, 156 pages, 49 guides; 110 visitors in 30 days, 20 in the last 7, $0 earned; shared OpenRouter credit about $2.10 left, out around 12-03; a search for "stayfile.app" finds only look-alike app names. The boss measured own words per built page: 44 of 155 pages are under 250 (contact exempt), nearly all image and data format pairs.
 Targets: thin pages 44 to 10 or fewer by 12-06 morning; ten priority pages retitled and listed on the home page by 12-02 morning; four look-alike image pages merged with 301s by 12-01 morning; README by 12-02 evening.
 Top three: (1) the thin page test and four merges (row 1), (2) titles, h1s and guide links on the WhatsApp, Telegram, Strava, FIT, CSV to VCF, CSV to ICS and split CSV pages plus a "Most asked for" home list (rows 2 and 3), (3) the README and About page (row 4). Then one real answer per thin page in six batches (rows 5 to 10).
