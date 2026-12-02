@@ -1015,42 +1015,6 @@ export const PAGES: ToolPage[] = [
     ],
   },
   {
-    slug: 'heic-to-webp',
-    tool: 'img-convert',
-    group: 'Images',
-    card: 'HEIC to WebP',
-    blurb: 'WebP files from iPhone photos',
-    preset: { out: 'image/webp', accept: 'image/heic,image/heif,.heic,.heif' },
-    title: 'HEIC to WebP converter for iPhone photos',
-    h1: 'Convert HEIC to WebP',
-    lede: 'Turn iPhone HEIC photos into WebP, which keeps files small and opens in every current browser.',
-    description: 'Convert iPhone HEIC photos to WebP in your browser, one at a time or in a batch. Your photos are never uploaded.',
-    more: {
-      h2: 'What you get from the WebP',
-      paras: [
-        'The HEIC is decoded first: Safari reads it directly, and other browsers fetch a small decoder on first use. The photo is drawn onto a canvas at its own size and re-encoded as a WebP, so the file you get is built from the pixels rather than converted in place.',
-        'Date, location and camera details do not carry over, and burst or live-photo files give up only their primary frame. Ten-bit HEIC colour is flattened to 8-bit, which is invisible in normal photos.',
-        'Every current browser displays WebP, which makes it the natural target for a website. If you need maximum compatibility with older apps and upload forms instead, HEIC to JPG is the safer choice; WebP wins on size at the same visible quality.',
-      ],
-    },
-    steps: ['Drop in your .heic files.', 'WebP is already selected. Move the quality slider if you want smaller files.', 'Click Convert, then save each photo or all of them as a zip.'],
-    faq: [
-      {
-        q: 'Will older apps open WebP?',
-        a: 'Current browsers and newer apps can. Some older programs and upload forms still reject WebP. If one does, convert to JPG with the HEIC to JPG page instead.',
-      },
-      {
-        q: 'Does the WebP keep the location and camera details?',
-        a: 'No. The WebP is drawn fresh from the pixels, so the date, location and camera details are left out.',
-      },
-      {
-        q: 'Why does the first photo take longer?',
-        a: "Most browsers can't read HEIC on their own, so the page downloads a decoder the first time you convert. Safari reads HEIC itself and skips this step.",
-      },
-      PRIVATE,
-    ],
-  },
-  {
     slug: 'avif-to-jpg',
     guide: 'open-avif-images',
     tool: 'img-convert',
@@ -1374,6 +1338,10 @@ export const PAGES: ToolPage[] = [
         q: 'Where does the .ico file go on my site?',
         a: 'Save it as favicon.ico in the root folder of your site. Browsers that look for /favicon.ico will use it. A link tag that points at the file works too.',
       },
+      {
+        q: 'Can I use a GIF, JPG or WebP instead of a PNG?',
+        a: 'Yes. The page takes JPG, GIF, WebP, AVIF, BMP and ICO too. An animated GIF gives its first frame, and transparency in a PNG, GIF or WebP is kept.',
+      },
       PRIVATE,
     ],
   },
@@ -1437,38 +1405,6 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Where does the .ico file go on my site?',
         a: 'Save it as favicon.ico in the root folder of your site. Browsers that look for /favicon.ico will use it. A link tag that points at the file works too.',
-      },
-      PRIVATE,
-    ],
-  },
-  {
-    slug: 'webp-to-ico',
-    tool: 'img-ico',
-    group: 'Images',
-    card: 'WebP to ICO',
-    blurb: 'Make a .ico favicon file from a WebP',
-    preset: { accept: 'image/webp,.webp' },
-    title: 'WebP to ICO converter: make a .ico favicon from a WebP',
-    h1: 'Convert WebP to ICO',
-    lede: 'Turn a WebP into a .ico file, the format browsers and desktops use for favicons and shortcuts. The file holds 16, 32 and 48 px versions of the image.',
-    description: 'Convert a WebP to a .ico favicon file in your browser. The file holds 16, 32 and 48 px sizes. Your image stays on your device.',
-    more: {
-      h2: 'How the ICO is built from a WebP',
-      paras: [
-        'The WebP is decoded by the browser, drawn at its intrinsic size and then scaled into 16, 32 and 48 pixel pictures at high smoothing quality. All three are packed into one .ico file as 32-bit PNG frames, which current Windows and every current browser read. Each app picks the entry that matches the space it has, from a 16 pixel tab icon to a 48 pixel desktop shortcut.',
-        'If the WebP is not square, the image is centered on a square canvas and padded with transparency instead of being stretched, so a wide logo keeps its proportions. The alpha channel is kept, so a transparent background stays transparent in the .ico file.',
-        'Each of the three sizes is drawn from the decoded WebP at high smoothing rather than scaled from one of the others, so the 16 pixel icon keeps its own edge detail. The saved file takes the source name, so logo.webp becomes logo.ico, and the .ico holds only these three sizes. No metadata from the WebP is written into it.',
-      ],
-    },
-    steps: ['Drop in your WebP files.', 'Nothing to set. The three sizes are made from your image.', 'Click Save to download the .ico file, or all of them as a zip.'],
-    faq: [
-      {
-        q: 'What sizes end up in the file?',
-        a: '16 by 16, 32 by 32 and 48 by 48 pixels. Each app picks the size it needs. If the WebP is not square, the image is centered on a square canvas instead of being stretched.',
-      },
-      {
-        q: 'Will the transparency survive?',
-        a: 'Yes. WebP holds an alpha channel and ICO files store 32 bit color with alpha, so a transparent background stays transparent.',
       },
       PRIVATE,
     ],
@@ -1693,70 +1629,6 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: 'Is the JPG smaller than the GIF?',
-        a: 'For photos, usually. For flat graphics with few colors the GIF can come out smaller, so check the result before you replace the original.',
-      },
-      PRIVATE,
-    ],
-  },
-  {
-    slug: 'gif-to-ico',
-    tool: 'img-ico',
-    group: 'Images',
-    card: 'GIF to ICO',
-    blurb: 'Make a .ico favicon file from a GIF',
-    preset: { accept: 'image/gif,.gif' },
-    title: 'GIF to ICO converter: make a .ico favicon from a GIF',
-    h1: 'Convert GIF to ICO',
-    lede: 'Turn a GIF into a .ico file, the format browsers use for favicons. The first frame of an animated GIF is kept, and the file holds 16, 32 and 48 px versions of the image.',
-    description: 'Convert a GIF to a .ico favicon file in your browser. Only the first frame of an animated GIF is used. Transparency is kept. Your file is never uploaded.',
-    more: {
-      h2: 'How the ICO takes the first frame',
-      paras: [
-        'The GIF is decoded by the browser and only its first frame is used. That frame is drawn at its intrinsic size, then scaled into 16, 32 and 48 pixel pictures at high smoothing quality. All three are packed into one .ico file as 32-bit PNG frames, which current Windows and every current browser read.',
-        'A GIF uses a 256-color palette, so the decoded frame has at most 256 distinct colors. The ICO stores each size as a full 32-bit PNG, so the palette limit does not expand but the file can hold transparency cleanly. If the GIF is not square, the image is centered on a square canvas and padded with transparency instead of being stretched.',
-        'The GIF\'s palette is not carried into the icon: each PNG frame is written at 32 bits, so the icon can hold more colours than the GIF source did. The saved file takes the source name and ends in .ico, and no metadata from the GIF is written into it.',
-      ],
-    },
-    steps: ['Drop in your GIF files.', 'Nothing to set. The three sizes are made from your image.', 'Click Save to download the .ico file, or all of them as a zip.'],
-    faq: [
-      {
-        q: 'What happens to the animation?',
-        a: 'It is dropped. A favicon is one still picture, so the .ico holds the first frame of the GIF. To keep the animation, use the GIF file itself.',
-      },
-      {
-        q: 'What sizes end up in the file?',
-        a: '16 by 16, 32 by 32 and 48 by 48 pixels. If the GIF is not square, the image is centered on a transparent square instead of being stretched.',
-      },
-      PRIVATE,
-    ],
-  },
-  {
-    slug: 'gif-to-webp',
-    tool: 'img-convert',
-    group: 'Images',
-    card: 'GIF to WebP',
-    blurb: 'Save a GIF as a WebP image',
-    preset: { out: 'image/webp', accept: 'image/gif,.gif' },
-    title: 'GIF to WebP converter: save a GIF as WebP online',
-    h1: 'Convert GIF to WebP',
-    lede: 'Save a GIF as a WebP image. Only the first frame of an animated GIF is kept, because WebP on this page holds a single picture. Transparency is kept.',
-    description: 'Convert GIF images to WebP in your browser. The first frame is kept and transparency is kept. Your files are never uploaded.',
-    more: {
-      h2: 'What the WebP conversion does to the file',
-      paras: [
-        'The GIF is decoded by the browser and only its first frame is used. That frame is drawn onto a canvas and encoded as WebP at the quality you set, 85 by default. A GIF uses a 256-color palette, so the decoded frame has at most 256 distinct colors; the WebP can look softer on photos but is usually smaller.',
-        'Transparency is kept. WebP supports an alpha channel, so a GIF with a transparent background stays transparent. In browsers whose canvas cannot write WebP (Safari), the page uses its own WebP encoder (jSquash) with the same quality value, so the output is WebP either way.',
-        'Animated GIFs keep only their first frame. The quality slider starts at 85 and applies to the WebP encode, so a GIF that begins with a blank frame gives a blank WebP. The animation timing and the other frames are dropped, the saved file takes the source name and ends in .webp, and no metadata from the GIF is carried over.',
-      ],
-    },
-    steps: ['Drop in your .gif files.', 'WebP is already selected. Move the quality slider if you want smaller files.', 'Click Convert, then save each image or all of them as a zip.'],
-    faq: [
-      {
-        q: 'What happens to the animation?',
-        a: 'It is dropped. The WebP is the first frame of the GIF, since WebP stores one picture here. To keep the animation, use the GIF file itself.',
-      },
-      {
-        q: 'Is the WebP smaller than the GIF?',
         a: 'For photos, usually. For flat graphics with few colors the GIF can come out smaller, so check the result before you replace the original.',
       },
       PRIVATE,

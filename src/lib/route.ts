@@ -170,9 +170,9 @@ export function nextTools(slug: string): Route[] {
   // A single-page PDF to JPG or PNG saves one image, so the same image next steps apply.
   const IMAGE_OUTPUT = new Set([
     'convert-image', 'compress-image', 'resize-image', 'compress-jpg', 'compress-png', 'resize-jpg', 'resize-png',
-    'png-to-jpg', 'jpg-to-png', 'webp-to-jpg', 'heic-to-jpg', 'heic-to-png', 'heic-to-webp',
+    'png-to-jpg', 'jpg-to-png', 'webp-to-jpg', 'heic-to-jpg', 'heic-to-png',
     'avif-to-jpg', 'avif-to-png', 'jpg-to-avif', 'svg-to-png', 'svg-to-jpg', 'svg-to-webp', 'png-to-avif', 'webp-to-avif', 'avif-to-webp',
-    'gif-to-png', 'gif-to-jpg', 'webp-to-png', 'png-to-webp', 'jpg-to-webp', 'gif-to-webp',
+    'gif-to-png', 'gif-to-jpg', 'webp-to-png', 'png-to-webp', 'jpg-to-webp',
     'ico-to-png', 'bmp-to-jpg', 'bmp-to-png', 'ico-to-jpg', 'ico-to-webp',
   ]);
   if (slug === 'pdf-to-jpg' || slug === 'pdf-to-png') {

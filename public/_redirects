@@ -1,0 +1,8 @@
+/gif-to-ico /png-to-ico/ 301
+/gif-to-ico/ /png-to-ico/ 301
+/webp-to-ico /png-to-ico/ 301
+/webp-to-ico/ /png-to-ico/ 301
+/heic-to-webp /heic-to-jpg/ 301
+/heic-to-webp/ /heic-to-jpg/ 301
+/gif-to-webp /convert-image/ 301
+/gif-to-webp/ /convert-image/ 301
