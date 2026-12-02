@@ -17,10 +17,12 @@ const telegram = slug.startsWith('telegram-');
     sub={telegram ? 'The result.json from Export chat history, or the export folder zipped' : 'The .zip or .txt from Export chat'}
   />
 
-  <div class="opts" id="pickWrap" aria-live="polite" hidden>
-    <label>Which chat?
-      <select id="chatPick"></select>
-    </label>
+  <div aria-live="polite">
+    <div class="opts" id="pickWrap" hidden>
+      <label>Which chat?
+        <select id="chatPick"></select>
+      </label>
+    </div>
   </div>
 
   <div class="opts" id="opts" hidden>
