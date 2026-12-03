@@ -551,7 +551,7 @@ Run 7 checks, each by a command or a Read, and fixes what fails:
 
 ## Backlog (in order, for runs that finish early)
 
-1. Small promo tile: `extension/store/promo.html` at 440x280 (icon, "Save image as PNG, JPG or WebP", green background) and a third test in test/extension-assets.test.ts writing `extension/store/promo-440x280.png` when missing. Add it to STORE.md section 10.
+1. Small promo tile: `extension/store/promo.html` at 440x280 (icon, "Save image as PNG, JPG or WebP", green background) and a third test in test/extension-assets.test.ts writing `extension/store/promo-440x280.png` when missing. Add it to STORE.md section 10. DONE b289115
 2. Growth brief item 2, one page per commit, in this order: avif-to-png, json-to-excel, excel-to-json, gif-to-jpg, webp-to-pdf, ico-to-png. For each, the FAQ the brief names for that page (`grep -n -A6 "/avif-to-png/" ops/growth-brief.md`), only if the code agrees, written for that page only. Skip gif-to-pdf's "every frame" option: that is a feature, not copy, and waits for a plan.
 3. Growth brief item 2, the HEIC guide: make sure the first screen of src/pages/guides/iphone-heic-photos-to-jpg/index.astro links `/heic-to-jpg/` with the words "convert HEIC to JPG". Growth brief item 4: the json-to-excel and excel-to-json pages each link the other ("the other direction") if they don't yet.
 4. Pro spec step 3 if run 6 didn't reach it.

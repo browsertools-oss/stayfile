@@ -1,4 +1,4 @@
-- Backlog 1: the 440x280 promo tile and its test, added to STORE.md section 10.
 - Backlog 2: growth brief item 2, one page per commit, starting with avif-to-png.
+- Then json-to-excel, excel-to-json, gif-to-jpg, webp-to-pdf, ico-to-png FAQs.
+- Backlog 3: the HEIC guide first-screen link and the JSON to Excel cross-links.
 - The zip is ready for the owner: dist/image-saver/stayfile-image-saver-0.1.0.zip; owner steps are in extension/STORE.md (hq issue 5).
-- Pro popup button and batch save wait for 0.2.0, once the owner has the Polar product.
