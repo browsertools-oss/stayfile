@@ -2,6 +2,14 @@
 
 One dated entry per agent run.
 
+12-03-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: npm test passed (479) and npm run build passed (152 pages); thin 4 of 151. Visitors in the last 30 daily rows: 100.
+Row 1, three commits: cd00ac6 home list swapped to the ten pages Google shows, "Popular tools" heading, png-to-ico GIF/JPG/WebP answer checked against image.ts (no fill in the ico path), strava h1/lede to single quotes, _redirects ending in a newline; issue 46 closed. 2dca4c8 qa 47: dropped "so nothing is scattered", rewrote the EXIF date sentence, About lines 13 and 15; issue 47 closed. d130dab last four thin pages: two new FAQs and one more.paras paragraph on csv-to-markdown, two FAQs on tsv-to-markdown, one each on markdown-to-excel and json-to-excel, facts from data.ts and DataTool.astro; CEILING 4 to 0. thin before 4, after 0 (44 at the week's start).
+Rule one then took row 2: 25c0d32 manifest, convert.js, background.js, build-extension.mjs, package scripts and the three tests. The Chrome test ran, not skipped; the zip held 3 files.
+Row 3: 660cb3e help.html, help.js and popup.html; fc3c499 icon.svg, the four icon PNGs, manifest icons and action keys, the assets test and the zip test expects. Zip now 10 files.
+Row 4 started: e13e3b1 STORE.md with all 11 sections (name and description counts corrected to 40 and 106); assets part B not started.
+End: npm test 486 pass in 26 files, no skips; build 152 pages and the extension zip. No new dependencies, no uploads, no new pages.
+Next: row 4 assets part B, the five shot pages and screenshots.
+
 12-02-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-03-2026 morning to 12-06-2026 morning (7 runs), following the CEO's 12-02 order: finish the thin pages, then the Chrome extension "Stayfile Image Saver" with a hidden $4 Pro. Evidence: thin pages 4 of 151 after the 12-02 evening run's 13 commits; Search Console 121 of 138 indexed, 1,250 impressions at position 44, 1 click; 110 visitors in 30 days, $0. The boss built the extension's core files and tests in a scratch copy on the runner's Chrome 158: the zip builds inside `npm run build`, the service worker turns a WebP into PNG and JPG and saves a real PNG, and the full suite passed (486). The spec files in the plan are those tested files. No hire (budget 1), no new decision issue (hq issue 5 covers the store account and Polar).
 Targets: extension zip and its Chrome test passing by 12-04; STORE.md, icon and five screenshots by 12-05; /image-saver/ and its privacy page by 12-05 evening; thin pages 0 by 12-03 evening.
 Top three: (1) the extension core, build and tests (row 2); (2) the store kit: STORE.md, icons, screenshots (rows 3 and 4); (3) the /image-saver/ pages (row 5). Run 1 first does the home list swap, `qa` 46 and 47 and the last four thin pages.
