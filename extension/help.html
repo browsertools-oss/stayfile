@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stayfile Image Saver</title>
+<style>
+  body { margin: 0; padding: 32px 20px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #222; line-height: 1.55; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { color: #1d6a3b; font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 14px; }
+  button { background: #1d6a3b; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #17552f; }
+  a { color: #1d6a3b; }
+  footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 14px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="permission" hidden>
+    <h1>Allow the extension to read images</h1>
+    <p>Most pictures are stored on a different server than the page you are on. To read one, Chrome needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. You can remove it at any time in Chrome's extension settings.</p>
+    <p><button type="button" id="allow">Allow access</button></p>
+  </div>
+  <div id="failed" hidden>
+    <h1>This image could not be saved</h1>
+    <p>Some sites block other programs from reading their images, and some pictures are not plain image files (SVG drawings, for example). You can save the picture normally with Chrome's own Save image as, then convert it on stayfile.app, where it is also converted on your computer.</p>
+    <p><a href="https://stayfile.app/convert-image/">stayfile.app image converter</a></p>
+  </div>
+  <footer><a href="https://stayfile.app/image-saver/">How Stayfile Image Saver works</a></footer>
+</main>
+<script src="help.js" defer></script>
+</body>
+</html>
