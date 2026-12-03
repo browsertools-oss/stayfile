@@ -880,6 +880,10 @@ export const PAGES: ToolPage[] = [
         q: 'Should I convert screenshots to JPG?',
         a: 'Usually not. Text and flat color can look smudgy in JPG. WebP keeps them crisp and is still small.',
       },
+      {
+        q: 'Can I choose a different background colour instead of white?',
+        a: 'No. Transparent pixels are filled with white, and the quality slider only changes how the JPG is compressed. For a different backdrop, put the PNG on the colour you want in an image editor first, then convert that picture.',
+      },
       PRIVATE,
     ],
   },
@@ -1170,6 +1174,10 @@ export const PAGES: ToolPage[] = [
         q: 'Does the AVIF keep the transparency?',
         a: 'Yes. AVIF stores an alpha channel, so transparent areas stay transparent.',
       },
+      {
+        q: 'Is the AVIF smaller than the PNG?',
+        a: 'Often much smaller for photos, but not always for screenshots. Flat colour and sharp text give AVIF little to throw away, and the file can end up larger or visibly softer. Compare the saved size and look before you delete the PNG.',
+      },
       PRIVATE,
     ],
   },
@@ -1201,6 +1209,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Is AVIF always smaller than WebP?',
         a: 'Often a bit smaller for photos, but not always. The two formats make similar trade-offs, so compare the sizes before replacing the original.',
+      },
+      {
+        q: 'Does the AVIF keep the animation?',
+        a: 'No. The animation is reduced to its opening frame. The page decodes the file as one picture and writes that still image as AVIF, so the motion is gone. Hold on to the original file if you need the movement.',
       },
       PRIVATE,
     ],
@@ -1655,6 +1667,10 @@ export const PAGES: ToolPage[] = [
         q: 'Does PNG keep the colors exactly?',
         a: 'PNG keeps every pixel of the frame exactly. A GIF has at most 256 colors, and PNG keeps those colors as they are, so the picture does not change. The file size can go either way.',
       },
+      {
+        q: "Is the GIF's transparency kept in the PNG?",
+        a: 'Yes. A GIF marks transparent pixels in its palette, and the decoded frame carries that as real transparency, which the PNG stores. The see-through areas stay clear instead of turning white.',
+      },
       PRIVATE,
     ],
   },
@@ -1686,6 +1702,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Is the JPG smaller than the GIF?',
         a: 'For photos, usually. For flat graphics with few colors the GIF can come out smaller, so check the result before you replace the original.',
+      },
+      {
+        q: 'Which frame of an animated GIF is saved?',
+        a: 'The first one. The browser gives the page a single still of the GIF, taken from the start of the loop, and the JPG is made from that. The other frames are not read at all.',
       },
       PRIVATE,
     ],
@@ -1758,6 +1778,10 @@ export const PAGES: ToolPage[] = [
         q: 'Will every program open WebP?',
         a: 'Current browsers and most modern apps can. Some older programs and upload forms cannot, so keep the PNG if you are not sure.',
       },
+      {
+        q: 'Does the transparent background survive?',
+        a: 'Yes. WebP carries an alpha channel, so a logo or icon with a see-through background stays that way, and the quality slider does not remove it. Check the result over the colour it will sit on, since partly transparent edges blend with what is behind.',
+      },
       PRIVATE,
     ],
   },
@@ -1790,6 +1814,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Does WebP keep transparency?',
         a: 'Yes. Transparent PNGs stay transparent when converted to WebP.',
+      },
+      {
+        q: 'Will every app and upload form accept WebP?',
+        a: 'Not all. Current browsers show it, but some upload forms and older desktop programs still reject the file. If one refuses it, convert back to JPG or PNG. Keep the original JPG until the site has accepted the WebP.',
       },
       PRIVATE,
     ],
