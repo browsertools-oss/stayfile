@@ -43,4 +43,14 @@ describe.skipIf(!existsSync(CHROME))('extension images', () => {
       await page.close();
     }
   }, 120000);
+
+  test('promo tile', async () => {
+    const file = join(EXT, 'store', 'promo-440x280.png');
+    if (existsSync(file)) return;
+    const page = await browser.newPage();
+    await page.setViewport({ width: 440, height: 280 });
+    await page.goto(pathToFileURL(join(EXT, 'store', 'promo.html')).href);
+    await page.screenshot({ path: file });
+    await page.close();
+  }, 60000);
 });

@@ -83,7 +83,7 @@ Tick none of the data types. Certify all three statements: the data is not sold 
 
 - Store icon: extension/icons/128.png
 - Screenshots: extension/store/screenshot-1.png to screenshot-5.png, in that order
-- Small promo tile: extension/store/promo-440x280.png (backlog 1, if made)
+- Small promo tile: extension/store/promo-440x280.png
 
 ## Pro (not in 0.1.0)
 
