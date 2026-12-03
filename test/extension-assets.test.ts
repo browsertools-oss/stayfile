@@ -31,4 +31,16 @@ describe.skipIf(!existsSync(CHROME))('extension images', () => {
       await page.close();
     }
   }, 60000);
+
+  test('store screenshots', async () => {
+    for (let i = 1; i <= 5; i++) {
+      const file = join(EXT, 'store', `screenshot-${i}.png`);
+      if (existsSync(file)) continue;
+      const page = await browser.newPage();
+      await page.setViewport({ width: 1280, height: 800 });
+      await page.goto(pathToFileURL(join(EXT, 'store', `shot-${i}.html`)).href);
+      await page.screenshot({ path: file });
+      await page.close();
+    }
+  }, 120000);
 });

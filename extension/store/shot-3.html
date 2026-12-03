@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Asks only for what it needs</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; height: 800px; background: #eef5ec; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #222; }
+  .wrap { padding: 56px 64px; }
+  h1 { font-size: 40px; line-height: 1.2; color: #1d6a3b; margin: 0 0 48px; }
+  .list { background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.1); overflow: hidden; }
+  .item { display: flex; gap: 28px; padding: 26px 32px; border-top: 1px solid #e2e8df; align-items: baseline; }
+  .item:first-child { border-top: 0; }
+  .perm { width: 260px; flex: none; font-size: 25px; font-weight: 700; color: #1d6a3b; }
+  .why { font-size: 21px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Asks only for what it needs.</h1>
+  <div class="list">
+    <div class="item"><div class="perm">Context menus</div><div class="why">Adds Save image as to the right-click menu on images. This menu is the extension's only way in.</div></div>
+    <div class="item"><div class="perm">Downloads</div><div class="why">Saves the converted image to your Downloads folder.</div></div>
+    <div class="item"><div class="perm">Site access, asked on first use</div><div class="why">Reads the image you clicked, which often sits on another server than the page. You can remove it at any time.</div></div>
+  </div>
+</div>
+</body>
+</html>

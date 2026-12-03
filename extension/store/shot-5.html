@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Works with the images sites serve today</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; height: 800px; background: #eef5ec; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #222; }
+  .wrap { padding: 56px 64px; }
+  h1 { font-size: 40px; line-height: 1.2; color: #1d6a3b; margin: 0 0 72px; }
+  .row { display: flex; align-items: center; justify-content: center; gap: 56px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 150px); gap: 20px; }
+  .tile { height: 104px; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.09); display: flex; align-items: center; justify-content: center; font-size: 25px; font-weight: 700; color: #4a5a45; }
+  .tile.out { background: #1d6a3b; color: #eef5ec; }
+  .out-col { display: grid; gap: 20px; }
+  .arrow { font-size: 64px; color: #1d6a3b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Works with the images sites serve today.</h1>
+  <div class="row">
+    <div class="tiles">
+      <div class="tile">WebP</div><div class="tile">AVIF</div>
+      <div class="tile">PNG</div><div class="tile">JPG</div>
+      <div class="tile">GIF</div><div class="tile">BMP</div>
+    </div>
+    <div class="arrow">&#8594;</div>
+    <div class="out-col">
+      <div class="tile out" style="width:150px">PNG</div>
+      <div class="tile out" style="width:150px">JPG</div>
+      <div class="tile out" style="width:150px">WebP</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
