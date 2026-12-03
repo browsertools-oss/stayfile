@@ -2650,6 +2650,22 @@ export const PAGES: ToolPage[] = [
         q: 'What happens to lists inside a record?',
         a: 'They are written into a single cell as JSON text, for example ["red","blue"], so nothing is lost.',
       },
+      {
+        q: 'What if some records have fields the others do not?',
+        a: 'You still get one table. The page collects every field name it finds and makes a column for each, so a record that skips one has a blank in that spot. The result is rectangular, which is what a spreadsheet or a pivot table needs.',
+      },
+      {
+        q: 'Can I drop columns before saving?',
+        a: 'No. Every field becomes a column. If the output is wider than you need, delete the extra columns in the spreadsheet, or remove those fields from the JSON before you convert. The preview shows the columns first, so you can see what you will get.',
+      },
+      {
+        q: 'Does it keep the order of the records?',
+        a: 'Yes. Rows follow the order of the array, or the order of the lines in a JSON Lines file. Columns follow the order in which the field names first appear, so the first record usually sets the left-hand columns.',
+      },
+      {
+        q: 'Can I convert a file with one JSON object per line?',
+        a: 'Yes. That shape, common in logs and API dumps, gives one row per line, and each object can have its own fields. It is often easier than wrapping the objects in an array by hand.',
+      },
       PRIVATE,
     ],
   },
