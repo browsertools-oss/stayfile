@@ -77,7 +77,7 @@ Every row: start with `npm run build && npm test` and note the counts in the log
 | 4 | 12-04-2026 | evening | `## Store spec`: write extension/STORE.md. DONE e13e3b1 Then `## Assets spec` part B: five shot pages and the screenshots. Done: STORE.md has every field, extension/store/screenshot-1.png to -5.png exist at 1280x800. Two commits. DONE e13e3b1, 1b811d4 |
 | 5 | 12-05-2026 | morning | `## Page spec`: src/pages/image-saver/index.astro and src/pages/image-saver/privacy/index.astro, the footer link, and the links from four converter pages. Done: both pages built, both 260 or more own words, `CEILING` unchanged or lower, the link check in the spec passes. One commit per page. DONE 661d40c, b8a84c9 |
 | 6 | 12-05-2026 | evening | `## Pro spec` steps 1 and 2: extension/pro.js with the license key check and test/extension-pro.test.ts. Then step 3 (collect and zip every image) if time is left; it may finish in run 7. Pro stays off; manifest permissions unchanged. One commit per step. DONE 04c3e78, 15321fc |
-| 7 | 12-06-2026 | morning | `## Readiness spec`: the checklist, fix what fails, then log the zip path and what the owner must do. One commit. Then the backlog. |
+| 7 | 12-06-2026 | morning | `## Readiness spec`: the checklist, fix what fails, then log the zip path and what the owner must do. One commit. Then the backlog. DONE 1a43cbf |
 
 ## Rules
 
