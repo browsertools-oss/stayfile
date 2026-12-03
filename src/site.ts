@@ -2023,7 +2023,7 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: 'Can I resize a batch of mixed images together?',
-        a: 'Yes. Drop in JPG, PNG and WebP files together, and each one gets the same width, height or percentage. The page works through them one at a time and shows the new dimensions of each. Several files come back as one zip download, so nothing is scattered.',
+        a: 'Yes. Drop in JPG, PNG and WebP files together, and each one gets the same width, height or percentage. The page works through them one at a time and shows the new dimensions of each. Several files come back as one zip download.',
       },
       PRIVATE,
     ],
@@ -2072,7 +2072,7 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: "What happens to the photo's rotation and EXIF data?",
-        a: 'The browser turns the picture the right way up when it reads the rotation tag, so the saved copy is already upright. The rest of the EXIF block is not carried over: the new file has no camera model, date taken or GPS position. That makes the resized photo safer to share, but the date and camera details are gone from it.',
+        a: 'The browser turns the picture the right way up when it reads the rotation tag, so the saved copy is already upright. The rest of the EXIF block is not carried over: the new file has no camera model, date taken or GPS position. The date and camera details are gone from the new file too.',
       },
       PRIVATE,
     ],
