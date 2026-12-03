@@ -1,0 +1,34 @@
+// Makes the extension icons and store screenshots in Chrome, only when the file is missing.
+import { describe, test, beforeAll, afterAll } from 'vitest';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import puppeteer, { type Browser } from 'puppeteer-core';
+
+const CHROME = '/usr/bin/google-chrome';
+const EXT = resolve('extension');
+
+describe.skipIf(!existsSync(CHROME))('extension images', () => {
+  let browser: Browser;
+  beforeAll(async () => {
+    browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  }, 60000);
+  afterAll(async () => { await browser?.close(); });
+
+  test('icons', async () => {
+    const svg = readFileSync(join(EXT, 'store', 'icon.svg'), 'utf8');
+    mkdirSync(join(EXT, 'icons'), { recursive: true });
+    for (const size of [16, 32, 48, 128]) {
+      const file = join(EXT, 'icons', `${size}.png`);
+      if (existsSync(file)) continue;
+      // The store asks for 96 px of artwork inside the 128 px icon.
+      const art = size === 128 ? 96 : size;
+      const pad = (size - art) / 2;
+      const page = await browser.newPage();
+      await page.setViewport({ width: size, height: size });
+      await page.setContent(`<html><body style="margin:0;background:transparent"><div style="padding:${pad}px;width:${art}px;height:${art}px">${svg.replace('<svg ', `<svg width="${art}" height="${art}" `)}</div></body></html>`);
+      await page.screenshot({ path: file, omitBackground: true, clip: { x: 0, y: 0, width: size, height: size } });
+      await page.close();
+    }
+  }, 60000);
+});

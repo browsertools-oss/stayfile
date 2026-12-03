@@ -12,6 +12,8 @@ describe.skipIf(!existsSync('dist/index.html'))('extension zip', () => {
     expect(names).toContain('background.js');
     expect(names).toContain('convert.js');
     expect(names.some((n) => n.endsWith('.md') || n.startsWith('store/'))).toBe(false);
+    expect(names).toContain('icons/128.png');
+    expect(names).toContain('help.html');
     expect(manifest.description.length).toBeLessThanOrEqual(132);
     expect(manifest.name.length).toBeLessThanOrEqual(75);
   });
