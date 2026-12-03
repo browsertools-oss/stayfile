@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Save Image as PNG, JPG or WebP: Stayfile",
+  "short_name": "Stayfile Image Saver",
+  "version": "0.1.0",
+  "description": "Right-click any image and save it as PNG, JPG or WebP. Converted on your computer: no upload, no tracking.",
+  "homepage_url": "https://stayfile.app/image-saver/",
+  "permissions": ["contextMenus", "downloads"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" }
+}
