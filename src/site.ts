@@ -631,6 +631,10 @@ export const PAGES: ToolPage[] = [
         q: 'Can I mix WebP and JPG files in one PDF?',
         a: 'Yes. Drop them all in at once. Each image becomes one page, in the order shown in the list.',
       },
+      {
+        q: 'What page size does the PDF use?',
+        a: 'By default the page matches the image, so it has the same width and height as the WebP and no white border. Pick A4 or Letter if you need a standard sheet: the image is fitted inside with margins and never enlarged, and a wide picture turns the page landscape. The margins can be set to none, small, medium or large.',
+      },
       PRIVATE,
     ],
   },
@@ -664,6 +668,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Do the photos lose quality?',
         a: 'They are redrawn as JPG inside the PDF, at high quality. For an exact copy of a photo, convert it to PNG first and use the PNG to PDF page.',
+      },
+      {
+        q: 'Can I put several iPhone photos into one PDF?',
+        a: 'Yes. Drop in as many HEIC photos as you like and each becomes its own page, in the order shown in the list. You can add JPG or PNG files to the same PDF. On A4 or Letter, a photo that does not match the sheet is fitted inside it with white space around the edges.',
       },
       PRIVATE,
     ],
@@ -933,6 +941,10 @@ export const PAGES: ToolPage[] = [
         q: 'Why do websites use WebP?',
         a: 'WebP files are smaller than JPG at the same quality, so pages load faster. The catch is that some older apps and upload forms still reject them.',
       },
+      {
+        q: "Does the JPG keep the WebP's transparency?",
+        a: 'No. JPG has no alpha channel, so see-through pixels become white. A logo cut out on a transparent background will gain a solid white box. Use the WebP to PNG page when the background has to stay clear.',
+      },
       PRIVATE,
     ],
   },
@@ -978,6 +990,10 @@ export const PAGES: ToolPage[] = [
         q: 'Why does the first photo take longer?',
         a: "Most browsers can't read HEIC on their own, so the page downloads a decoder the first time you convert. Safari reads HEIC itself and skips this step.",
       },
+      {
+        q: "Why won't Windows open my iPhone photos?",
+        a: 'Windows often needs an extra image extension before its Photos app can read HEIC, so until that is installed the file shows a blank tile or an error. The iPhone HEIC guide on this site covers the routes on the phone and on the PC. Converting the photos to JPG here gives you files that open in any Windows app with nothing extra to install.',
+      },
       PRIVATE,
     ],
   },
@@ -1014,6 +1030,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Why does the first photo take longer?',
         a: "Most browsers can't read HEIC on their own, so the page downloads a decoder the first time you convert. Safari reads HEIC itself and skips this step.",
+      },
+      {
+        q: 'Is a PNG much bigger than a JPG for an iPhone photo?',
+        a: 'Usually much bigger. PNG keeps every pixel exactly, with no lossy step, and a camera photo has enough fine detail to make that a large file. Use PNG when an app demands it or you plan to edit and save again. For sending or posting, the HEIC to JPG page gives a far smaller file.',
       },
       PRIVATE,
     ],
@@ -1699,6 +1719,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Does converting lose quality?',
         a: 'The pixels are copied as they are, so the picture does not change in the conversion. Detail that a lossy WebP already dropped does not come back.',
+      },
+      {
+        q: 'What happens to an animated WebP?',
+        a: 'Only the first frame is saved. The page has the browser decode the file as one picture, then draws that frame into a still PNG, so the movement is not carried over. Keep the original WebP if the animation matters.',
       },
       PRIVATE,
     ],
