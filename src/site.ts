@@ -2701,6 +2701,10 @@ export const PAGES: ToolPage[] = [
         q: 'What happens to lists inside a record?',
         a: 'They are written into a single cell as JSON text, for example ["red","blue"], so nothing is lost.',
       },
+      {
+        q: 'When is TSV better than CSV?',
+        a: 'When values contain commas. A TSV file separates columns with tabs, so an address like 12 Market Street, Leeds stays in one cell without quotes around it. Pasting the copied table into a spreadsheet also keeps the columns lined up, which helps when the data has commas in every row.',
+      },
       PRIVATE,
     ],
   },
@@ -2882,6 +2886,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Are numbers and dates kept?',
         a: 'A date formatted as 2026-11-06 comes out as that text, plain numbers stay plain numbers, and strings that start with a zero stay text.',
+      },
+      {
+        q: 'Why is a number in my sheet quoted in the YAML?',
+        a: 'The page types each column as a whole. If one value in a column must stay text, such as a zip code that starts with zero, every value in that column stays text so the column never mixes formats. That is why a plain number in the same column comes out with quotes around it.',
       },
       PRIVATE,
     ],
