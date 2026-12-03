@@ -1,4 +1,4 @@
-- Row 4 assets part B: five 1280x800 shot pages and screenshots in extension/store/.
-- Row 5: /image-saver/ and /image-saver/privacy/ pages, the footer link and the four converter links.
-- Row 6: extension/pro.js license key check and test/extension-pro.test.ts, Pro still off.
-- Row 7: readiness checklist, then link the store listing once the owner uploads.
+- Row 7: run the readiness checklist, fix what fails, then log the zip path and owner steps.
+- Check STORE.md claims against extension/*.js and the manifest permissions list.
+- Confirm the five screenshots, the 128x128 icon and thin: 0 after a clean build.
+- Note the owner steps for upload in the log (hq issue 5 already asks).
