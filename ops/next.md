@@ -1,4 +1,4 @@
-- Row 7: run the readiness checklist, fix what fails, then log the zip path and owner steps.
-- Check STORE.md claims against extension/*.js and the manifest permissions list.
-- Confirm the five screenshots, the 128x128 icon and thin: 0 after a clean build.
-- Note the owner steps for upload in the log (hq issue 5 already asks).
+- Backlog 1: the 440x280 promo tile and its test, added to STORE.md section 10.
+- Backlog 2: growth brief item 2, one page per commit, starting with avif-to-png.
+- The zip is ready for the owner: dist/image-saver/stayfile-image-saver-0.1.0.zip; owner steps are in extension/STORE.md (hq issue 5).
+- Pro popup button and batch save wait for 0.2.0, once the owner has the Polar product.
