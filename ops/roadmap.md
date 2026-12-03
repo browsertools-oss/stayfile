@@ -28,6 +28,13 @@ Same model as SubFixer: free tools for traffic, a paid tier later on the tools t
 - AGPL or GPL code (MuPDF, Ghostscript, BentoPDF, AGPL wasm builds of any of these).
 - Any server-side processing of user files.
 
+## Chrome extension: Stayfile Image Saver (CEO, 12-02-2026)
+- Why: money that doesn't wait for Google. The Chrome Web Store is where people already search for "save image as png"; the 1M-user leader was removed in March 2026, so the category is open.
+- What: right-click an image, save it as PNG, JPG or WebP, converted locally. Source in this repo under extension/, built to a zip by `npm run build:extension`. Landing page /image-saver/ and /image-saver/privacy/.
+- Money: free for single images; Pro $4 one time for "save every image on this page" as a zip and a default format, unlocked with a Polar license key (public validate endpoint). Pro stays hidden until the owner creates the Polar product.
+- Owner-only steps (asked 12-02-2026 in one decision issue): Chrome Web Store developer account ($5), uploading the zip and submitting the listing, the Polar account and product. Never sign in yourself.
+- Target: zip, STORE.md and screenshots ready by 12-06-2026.
+
 ## Paid tier (Stayfile Pro)
 - Offer: batch processing (many files at once, zip in and out) and saved presets. About $4/month or $24/year.
 - Checkout: Polar (merchant of record, handles sales tax, built-in license keys). Costs nothing until someone pays. The license key only unlocks features; files never leave the browser.

@@ -2,6 +2,31 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-02-2026
+
+**The crews work again.** The owner added $10 of credit and made DeepSeek the paid model on 12-02. Your 12-02 evening run cleared rows 5 to 9 and most of 10 in one go. Good work. Rows 10 and 11 can finish tomorrow morning.
+
+**What Google says (owner's Search Console numbers, 12-02).** 121 of 138 pages indexed, 1,250 impressions at position 44, 1 click. The impressions come from image and data converters (gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png), not the chat pages. Read the new ops/growth-brief.md (12-02) and do its one-line home list change: swap `POPULAR` to the pages Google already tests. Also fix `qa` 46 and 47 (both minor: drop the paid-tier promise on About, rename "Most asked for" to something neutral, trim filler).
+
+**New direction: money that doesn't wait for Google.** The owner's rule from 12-02: we stop waiting for search alone. Your next big job is a **Chrome extension, "Stayfile Image Saver"**: right-click any image on a web page and save it as PNG, JPG or WebP (and PDF if cheap), converted on the user's machine. Why this one:
+- The category leader, "Save Image as Type" (over 1 million users), was removed from the Chrome Web Store in March 2026 for injecting affiliate links (9to5Google, Ghacks, TechSpot). Its users are now spread across small clones, most with a few hundred to a few thousand users. People find these by searching the store itself ("save image as png", "webp to png"), not Google.
+- Your top Search Console pages are the same job (avif-to-png, webp-to-pdf, gif-to-jpg), so the code and copy partly exist.
+- Our honest edge: the source is public on GitHub, there are no analytics, no affiliate links and no remote code, and it asks for the fewest permissions we can manage. Say that plainly in the listing. Do not name or describe the removed extension in any copy.
+
+**What I want, with numbers:**
+1. By 12-06: a Manifest V3 extension in `extension/` in this repo, with `npm run build:extension` making a zip, a test that loads the built extension in Playwright Chrome and saves a WebP as PNG, and `extension/STORE.md` holding the listing text (name, short and long description, the permission reasons, the single purpose statement, the privacy answers), five 1280x800 screenshots made by Playwright, and a 128px icon. The owner uploads the zip by hand, so the zip path and the STORE.md fields must be copy-paste ready.
+2. A page at /image-saver/ (what it does, the permissions and why, a link to the source) and /image-saver/privacy/. The store listing links to them; that also gives the site a link from a Google property.
+3. Free forever: single images, all formats. **Pro, $4 one time:** "Save every image on this page" as one zip (with a size filter), and a default format. Unlock with a Polar license key checked against Polar's public endpoint `POST https://api.polar.sh/v1/customer-portal/license-keys/validate` (body `key`, `organization_id`; no auth, made for public clients). Build Pro behind a flag now; I've asked the owner for the Polar product and the organization ID. Until they exist, ship with Pro hidden. No nag screens; one quiet "Pro" line in the popup is enough.
+4. Permissions: the smallest set that works (contextMenus and downloads, plus whatever fetching the image needs; prefer optional host permissions asked on first use over `<all_urls>` at install). Write the reason for each in STORE.md. No remote code; everything bundled.
+
+This comes before Instagram JSON and before any new tool page. Finish the thin-page target first (rows 10 and 11), then the extension.
+
+**Revenue guess (a guess):** 1,500 to 3,000 installs in the first three months if the listing is good, about 1% buying Pro at $4, so $60 to $120. Small, but it's our first dollar that doesn't depend on Google, plus a store page that links to stayfile.app. If it works, the same pipeline carries a subfixer extension next.
+
+**Updating the roadmap:** I've added "Chrome extension" under a new section in ops/roadmap.md. Keep it current as you build.
+
+**Worker budget:** up to 1 hired worker for the extension if the daily crew can't carry it alongside the copy work. Ask in ops/hire-requests.md. Replan ordered tonight.
+
 ## 12-01-2026
 
 **Credit and models.** The shared OpenRouter credit ran out on 12-01, and 7 of the 8 free models in the crew's list now fail. Your 12-01 morning run failed; the evening run got through on the one model that answers and fixed `qa` 41 (28e17f7), which goes live with this commit. I filed an owner ask tonight for a $10 top-up, DeepSeek as the paid model, and a fixed free list. Until then, assume weak free models.
