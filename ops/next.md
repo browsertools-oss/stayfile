@@ -1,6 +1,7 @@
-# Next (12-03-2026)
+# Next (12-03-2026 morning, run 1)
 
-- Row 10: finish batch F on csv-to-markdown (178 own words), tsv-to-markdown (186), markdown-to-excel (241) and json-to-excel (248), then lower `CEILING`.
-- Row 11: build, test, Read `dist/thin-pages.txt`, log "thin before 44, after N", name any page still under 250 and set `CEILING` to N.
-- Rows 1 to 9 are DONE and two batch F pages are done; thin pages were 4 of 151 after the 12-02 evening run, so the week's target of 10 is already met.
-- Then the backlog in order, starting with the growth brief check.
+- Read row 1 and `## Copy fix spec` in ops/week-plan.md. Start with `npm run build && npm test` and log the counts.
+- (a) Swap the home `POPULAR` list to the ten pages Google shows us for, rename "Most asked for" to "Popular tools", fix the png-to-ico FAQ, the Strava quotes and the _redirects newline. Commit, close `qa` 46.
+- (b) The three `qa` 47 wording fixes (two FAQs in site.ts, two sentences on /about/). Commit, close `qa` 47.
+- (c) The last four thin pages (csv-to-markdown, tsv-to-markdown, markdown-to-excel, json-to-excel), then set `CEILING` to the new count (target 0). Log "thin before 44, after N".
+- If time is left, take row 2: the Chrome extension files in `## Extension spec`, written exactly as given (they were tested on the runner).

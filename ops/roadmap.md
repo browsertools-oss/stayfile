@@ -34,6 +34,7 @@ Same model as SubFixer: free tools for traffic, a paid tier later on the tools t
 - Money: free for single images; Pro $4 one time for "save every image on this page" as a zip and a default format, unlocked with a Polar license key (public validate endpoint). Pro stays hidden until the owner creates the Polar product.
 - Owner-only steps (asked 12-02-2026 in one decision issue): Chrome Web Store developer account ($5), uploading the zip and submitting the listing, the Polar account and product. Never sign in yourself.
 - Target: zip, STORE.md and screenshots ready by 12-06-2026.
+- 12-02-2026 (boss): how it's built. Plain JavaScript in extension/, no bundler. `npm run build` also zips it to dist/image-saver/stayfile-image-saver-<version>.zip (the crew can't run other npm scripts; `npm run build:extension` is for the owner). Tests use the installed puppeteer-core with `enableExtensions`, checked on the runner's Chrome 158. Version 0.1.0 asks only for contextMenus and downloads, with `<all_urls>` as an optional host permission asked on first use (without it most images can't be read). PDF output is cut from 0.1.0. Pro (save every image as a zip, default format, Polar key) is built switched off; its permissions (activeTab, scripting) join the manifest only in 0.2.0, when the Polar product exists, so the first review sees no unused permission.
 
 ## Paid tier (Stayfile Pro)
 - Offer: batch processing (many files at once, zip in and out) and saved presets. About $4/month or $24/year.
