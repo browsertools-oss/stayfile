@@ -2234,6 +2234,7 @@ export const PAGES: ToolPage[] = [
         'The output is a GitHub-flavored Markdown table: a header line, an alignment row, then one line per row of the file. Columns that hold only numbers get right-aligned with ---: in the alignment row, and everything else stays left-aligned.',
         'A pipe inside a cell is written as \\| so it does not split the cell, and a line break inside a cell becomes <br>. Other characters pass through unchanged, which is why a table pasted from Excel keeps its shape.',
         'With the header option off, the table gets generated Column 1, Column 2 cells, because Markdown tables need a header row to render. The separator is detected automatically or picked by hand, and values are not typed, so 00789 keeps its leading zeros.',
+        'A cell holding a pipe is written with a backslash before it, \\|, and a line break inside a cell turns into <br>, so one row stays on one line and the columns still line up. Quotes around a CSV cell are stripped before the table is written, so they do not show up in the Markdown. The output ends with a newline, so you can paste it as the last block of a README.',
       ],
       sample: {
         before: 'tool,uses,score\npdf-merge,12,9\ncsv-to-json,8,7\nmerge-pdf,3,10',
@@ -2247,8 +2248,8 @@ export const PAGES: ToolPage[] = [
     ],
     faq: [
       {
-        q: 'Will the table render on GitHub?',
-        a: 'Yes. The output is a GitHub-flavored Markdown table. Paste it into a README, an issue or a pull request and it renders as a table. Columns that hold only numbers are right-aligned.',
+        q: 'Will the table show on GitHub, and what about the alignment row?',
+        a: 'Yes. GitHub, GitLab and most Markdown editors read it as a table. The line under the header is the alignment row, and each cell in it is either --- or ---:. The page writes ---: for a column where every row holds a number, which lines the figures up to the right, and --- everywhere else. Keep that line when you edit the table by hand; without it the table shows as plain text.',
       },
       {
         q: 'What if a cell contains a pipe or a line break?',
@@ -2457,6 +2458,14 @@ export const PAGES: ToolPage[] = [
         q: 'My TSV has no header row.',
         a: 'Untick "First row is column names". The table gets generated header cells, Column 1, Column 2 and so on, because Markdown tables need a header row to render.',
       },
+      {
+        q: 'Where does TSV come from, and can I paste it?',
+        a: 'Most often from a spreadsheet. Select cells in Excel or Google Sheets and copy them: the clipboard puts a tab between columns, so pasting into the box here keeps the columns apart. A .tsv file saved by a database or an analytics export holds the same tabs. If the tabs were turned into spaces before they reached you, the page reads each line as one cell; the preview shows that at once.',
+      },
+      {
+        q: 'What happens to empty cells and rows that are short?',
+        a: 'An empty cell stays empty in the table: the row keeps its place with nothing between the two pipes, so the columns after it still line up. When a row has fewer cells than the widest row, the missing cells at the end are filled with blanks. Fully blank lines are dropped before the table is written, so a gap between blocks of rows does not become a row of empty cells.',
+      },
       PRIVATE,
     ],
   },
@@ -2613,6 +2622,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'How is the sheet named?',
         a: 'After the file name, the same as every other page here that saves an Excel workbook.',
+      },
+      {
+        q: 'Can it read a table from inside a longer Markdown file, such as a README?',
+        a: 'Yes. The reader looks for the first alignment row, the line of --- cells under a header, takes the pipe line just above it as the column names, and every pipe line below as rows. Prose, headings and code blocks between tables are skipped, and only that first table is converted. If a README holds several tables, move the one you want to the top or paste just that table into the box.',
       },
       PRIVATE,
     ],
@@ -2961,6 +2974,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Are nested fields kept?',
         a: 'They are flattened into columns like address.city, the same as on the JSON to CSV page. A list inside a record is written into one cell as JSON text.',
+      },
+      {
+        q: 'Does it handle nested JSON?',
+        a: 'Yes. A nested object becomes a column named after the path, with a dot between the parts. For example {"user":{"name":"Ada","city":"Leeds"}} gives two columns, user.name and user.city, on the same row. A list inside a record stays JSON text in a single cell, since a cell cannot hold a whole column.',
       },
       PRIVATE,
     ],

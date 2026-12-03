@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const DIST = join(process.cwd(), 'dist');
 const MIN = 250; // own words a page needs
 const EXEMPT = ['/contact/']; // a contact page is short on purpose
-const CEILING = 4; // thin pages allowed; lower it each time a batch is fixed, never raise it
+const CEILING = 0; // thin pages allowed; lower it each time a batch is fixed, never raise it
 
 function ownWords(): [number, string][] {
   const pages: Record<string, string[]> = {};
