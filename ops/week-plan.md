@@ -79,9 +79,9 @@ Every row: start with `npm run build && npm test` and note the counts. End with 
 | 4 | 12-02-2026 | evening | (a) DONE a170fed README.md per `## README spec`. One commit. (b) DONE 175b3c1 /about/ to 260 or more own words per `## Copy batch spec` (about page). One commit. |
 | 5 | 12-03-2026 | morning | DONE e4a4b67 (done early by the 12-02 evening run) Copy batch A: resize-png, resize-jpg, resize-image, compress-jpg, compress-image, extract-pages-from-pdf. Rules and questions in `## Copy batch spec`. Lower `CEILING`. One commit. |
 | 6 | 12-03-2026 | evening | DONE e564bbd (done early by the 12-02 evening run) Copy batch B: png-to-ico, jpg-to-ico, svg-to-ico, svg-to-jpg, svg-to-png, svg-to-webp. Lower `CEILING`. One commit. |
-| 7 | 12-04-2026 | morning | Copy batch C: heic-to-jpg, heic-to-png, heic-to-pdf, webp-to-jpg, webp-to-png, webp-to-pdf. Lower `CEILING`. One commit. |
-| 8 | 12-04-2026 | evening | Copy batch D: png-to-jpg, png-to-webp, jpg-to-webp, gif-to-jpg, gif-to-png, webp-to-avif, png-to-avif. Lower `CEILING`. One commit. |
-| 9 | 12-05-2026 | morning | Copy batch E: png-to-pdf, bmp-to-pdf, avif-to-jpg, avif-to-png, ico-to-jpg, ico-to-webp, json-to-csv. Lower `CEILING`. One commit. |
+| 7 | 12-04-2026 | morning | DONE 094909d (done early by the 12-02 evening run) Copy batch C: heic-to-jpg, heic-to-png, heic-to-pdf, webp-to-jpg, webp-to-png, webp-to-pdf. Lower `CEILING`. One commit. |
+| 8 | 12-04-2026 | evening | DONE d0eab58 (done early by the 12-02 evening run) Copy batch D: png-to-jpg, png-to-webp, jpg-to-webp, gif-to-jpg, gif-to-png, webp-to-avif, png-to-avif. Lower `CEILING`. One commit. |
+| 9 | 12-05-2026 | morning | DONE 923512d 9d852d3 (done early by the 12-02 evening run) Copy batch E: png-to-pdf, bmp-to-pdf, avif-to-jpg, avif-to-png, ico-to-jpg, ico-to-webp, json-to-csv. Lower `CEILING`. One commit. |
 | 10 | 12-05-2026 | evening | Copy batch F: json-to-tsv, json-to-excel, json-to-markdown, csv-to-markdown, tsv-to-markdown, excel-to-yaml, markdown-to-excel. Lower `CEILING`. One commit. |
 | 11 | 12-06-2026 | morning | Build, test, Read `dist/thin-pages.txt`. Fix any page from batches A to F still under 250 (add one more FAQ). Then log "thin before 44, after N" and list the pages still under 250 by name. Set `CEILING` to N. One commit. |
 
