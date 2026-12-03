@@ -1246,6 +1246,10 @@ export const PAGES: ToolPage[] = [
         q: 'Why does the SVG look different here than in my editor?',
         a: 'The page draws the SVG the way a browser draws it. SVGs that rely on fonts installed on your computer, or on outside images, may show fallback text or miss pieces.',
       },
+      {
+        q: 'Is the PNG much heavier than the SVG?',
+        a: 'Usually, yes. An SVG holds shapes and numbers, while the PNG holds every pixel, so a small icon can become a large file at the size written in the drawing. WebP is often smaller than PNG for the same picture. A bigger file is harmless in a design tool; for a web page, check the size before you use it.',
+      },
       PRIVATE,
     ],
   },
@@ -1278,6 +1282,14 @@ export const PAGES: ToolPage[] = [
         q: 'What size is the JPG?',
         a: 'The size from the SVG\'s width and height, or its viewBox when it has none. An SVG with no size at all is drawn at 1024 by 768. Use the Resize page if you need a different size.',
       },
+      {
+        q: 'Can I get a bigger JPG than the size the SVG declares?',
+        a: 'Not on this page. The JPG comes out at the size written in the file, so raise the width and height in the SVG before you convert, or save a PNG and use the Resize page. Scaling the finished JPG up afterwards only adds softness.',
+      },
+      {
+        q: 'Can I convert several SVGs at once?',
+        a: 'Yes. Drop in a batch and each drawing is rendered and saved on its own. Several results arrive as one zip, and every file keeps its name with the extension changed to .jpg.',
+      },
       PRIVATE,
     ],
   },
@@ -1309,6 +1321,14 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Why does the SVG look different here than in my editor?',
         a: 'The page draws the SVG the way a browser draws it. SVGs that rely on fonts installed on your computer, or on outside images, may show fallback text or miss pieces.',
+      },
+      {
+        q: 'Does transparency survive in the WebP?',
+        a: 'Yes. WebP stores an alpha channel, so the see-through parts of the drawing stay see-through at every quality setting. If the image will sit over a colour, look at the edges first, because partly transparent pixels blend with whatever is behind them.',
+      },
+      {
+        q: 'Are the edges still sharp after converting?',
+        a: 'Mostly at the default quality of 85, though thin lines and small text can soften as you move the slider down. The result is pixels, not vector art, so enlarging it later blurs it, unlike the SVG.',
       },
       PRIVATE,
     ],
@@ -1345,6 +1365,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Can I use a GIF, JPG or WebP instead of a PNG?',
         a: 'Yes. The page takes JPG, GIF, WebP, AVIF, BMP and ICO too. An animated GIF gives its first frame, and transparency in a PNG, GIF or WebP is kept.',
+      },
+      {
+        q: 'Does the transparent background survive at every size?',
+        a: 'Yes. Each frame is drawn from the PNG onto a clear canvas and stored with its alpha channel, so a see-through background stays see-through at 16, 32 and 48 pixels. Soft edges around a logo keep their smooth blend too, instead of gaining a white box.',
       },
       PRIVATE,
     ],
@@ -1409,6 +1433,14 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Where does the .ico file go on my site?',
         a: 'Save it as favicon.ico in the root folder of your site. Browsers that look for /favicon.ico will use it. A link tag that points at the file works too.',
+      },
+      {
+        q: 'Why does my favicon look blurry at 16 px?',
+        a: 'A 16 pixel frame has room for very little detail, so a photograph or a thin line drawing loses its shape there. The page has to shrink the whole picture into that square. A mark with thick strokes and strong contrast survives the drop far better than a detailed scene.',
+      },
+      {
+        q: 'What kind of JPG makes the best favicon?',
+        a: 'A square JPG with one clear shape and plenty of contrast. The largest frame is 48 pixels, so a smaller source is enlarged, and a busy background turns into noise. Trimming the picture to the mark before dropping it in gives a cleaner icon.',
       },
       PRIVATE,
     ],
