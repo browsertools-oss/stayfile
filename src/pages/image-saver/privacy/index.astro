@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+---
+<Base title="Image Saver privacy policy" description="What the Stayfile Image Saver Chrome extension does with your data: it collects none and converts images on your computer." path="/image-saver/privacy/">
+  <h1>Stayfile Image Saver privacy policy</h1>
+  <p>Last updated 12-05-2026.</p>
+  <h2>What the extension handles</h2>
+  <p>When you pick Save image as, the extension reads the address of the image you right-clicked and the image itself. Both are held in Chrome's memory only while the picture is converted, then the new file is handed to Chrome's downloads. Nothing is kept after the save.</p>
+  <p>The address is used to name the new file and to fetch its bytes. The extension does not read the page's text, links, forms or history, and it works only on the image you right-clicked, not on other pictures on the page.</p>
+  <h2>What it collects</h2>
+  <p>Nothing. There is no analytics, no account, no cookies and no storage of your files or the pages you visit. Nothing is sent to Stayfile or to anyone else.</p>
+  <h2>Network requests</h2>
+  <p>The only request is Chrome loading the image you clicked, from the site that already shows it. The extension sends nothing anywhere, and it loads no code from the internet; everything it runs is in the package you install. If the image's server blocks other programs from reading its pictures, the save fails and a help page opens with a link to the image converter on stayfile.app.</p>
+  <h2>Permissions</h2>
+  <ul>
+    <li>Context menus: adds Save image as to the right-click menu on images.</li>
+    <li>Downloads: saves the converted file to your Downloads folder.</li>
+    <li>Access to site data: asked the first time you pick a format, so the extension can read the image you clicked when it sits on another server than the page. You can remove it at any time in Chrome's extension settings.</li>
+  </ul>
+  <h2>The website</h2>
+  <p>The stayfile.app site shows ads through Google AdSense and its own policy is the <a href="/privacy/">site privacy page</a>. The extension shows no ads and has no connection to the site's ad code.</p>
+  <h2>Changes and contact</h2>
+  <p>Changes to this policy are dated at the top of this page. Questions and bug reports go to the <a href="/contact/">contact page</a>.</p>
+</Base>
