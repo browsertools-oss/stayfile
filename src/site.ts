@@ -204,6 +204,10 @@ export const PAGES: ToolPage[] = [
         q: 'Can I change the page order?',
         a: 'Yes. The new file follows the order you type, so 3, 1, 2 puts page three first. A range written backwards, like 10-1, reverses those pages.',
       },
+      {
+        q: 'Are links, bookmarks and form fields kept in the extracted pages?',
+        a: 'Links inside the pages come with them. The bookmark list does not: the new file starts with an empty outline. Fillable form fields may not survive the copy, so fill them in and save that version before you extract.',
+      },
       PRIVATE,
     ],
   },
@@ -1771,6 +1775,14 @@ export const PAGES: ToolPage[] = [
         q: 'What if the compressed file comes out bigger?',
         a: 'That can happen when an image was already well compressed. If the format and size stay the same and the result would be larger, you get your original file back unchanged.',
       },
+      {
+        q: 'What does the quality slider change?',
+        a: 'It sets how much detail the JPG or WebP encoder keeps when the file is saved. A lower number means a smaller file and more visible loss; a higher number keeps more detail. The PNG option ignores it, because PNG is lossless. The default here is 70, and the new size for each image appears before you save, so you can try another setting.',
+      },
+      {
+        q: 'Can I compress many images at once?',
+        a: 'Yes. Drop in a batch, choose the settings once, and every image is handled the same way. Each file shows its old and new size, and a group of files is handed back as a single zip. Any file that would get bigger in the same format is returned untouched.',
+      },
       PRIVATE,
     ],
   },
@@ -1811,6 +1823,14 @@ export const PAGES: ToolPage[] = [
       {
         q: 'What if the compressed file comes out bigger?',
         a: 'That can happen when an image was already well compressed. If the result would be larger, you get your original file back unchanged.',
+      },
+      {
+        q: 'What does the maximum width setting do?',
+        a: 'It scales the photo down proportionally before saving. A 4000 pixel photo set to 1920 pixels becomes less than half as wide and holds about a quarter of the pixels. That often saves more than the quality slider, because there are fewer pixels to store. Pick "Keep size" if you want to change only the quality.',
+      },
+      {
+        q: 'Does compressing a JPG remove its location and camera data?',
+        a: 'Yes. The page decodes the photo and writes a new JPG, so the camera model, the date taken and any GPS position in the original are not copied. Keep the original if you need those details, and use the compressed copy when you want a smaller file to post or send.',
       },
       PRIVATE,
     ],
@@ -1889,6 +1909,14 @@ export const PAGES: ToolPage[] = [
         q: 'Can I make an image bigger?',
         a: 'Use a percentage above 100, or tick "Allow enlarging". Enlarging cannot add detail, so expect some softness.',
       },
+      {
+        q: 'Resizing or compressing: which makes a file smaller for a form?',
+        a: 'Resizing removes pixels, and that is usually the bigger win when a phone photo is far wider than the form allows. The Compress image page does both in one pass: it can cap the width and lower the quality for JPG or WebP. Use this page when a form names an exact width and height; use the other when the form gives a size in kilobytes.',
+      },
+      {
+        q: 'Can I resize a batch of mixed images together?',
+        a: 'Yes. Drop in JPG, PNG and WebP files together, and each one gets the same width, height or percentage. The page works through them one at a time and shows the new dimensions of each. Several files come back as one zip download, so nothing is scattered.',
+      },
       PRIVATE,
     ],
   },
@@ -1930,6 +1958,14 @@ export const PAGES: ToolPage[] = [
         q: 'Can I make a JPG bigger?',
         a: 'Use a percentage above 100, or tick "Allow enlarging". Enlarging cannot add detail, so expect some softness.',
       },
+      {
+        q: 'Does resizing a JPG lose quality?',
+        a: 'A little, because the page redraws the picture and saves it as a new JPG at the quality on the slider, 85 by default. At that level the loss is hard to see; moving the slider down makes the file smaller and the loss easier to notice. Saving as JPG again is lossy even when the size barely changes, so keep the original if you may need it later.',
+      },
+      {
+        q: "What happens to the photo's rotation and EXIF data?",
+        a: 'The browser turns the picture the right way up when it reads the rotation tag, so the saved copy is already upright. The rest of the EXIF block is not carried over: the new file has no camera model, date taken or GPS position. That makes the resized photo safer to share, but the date and camera details are gone from it.',
+      },
       PRIVATE,
     ],
   },
@@ -1969,6 +2005,14 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Can I make a PNG bigger?',
         a: 'Use a percentage above 100, or tick "Allow enlarging". Enlarging cannot add detail, so expect some softness.',
+      },
+      {
+        q: 'Can I resize many PNGs to the same width?',
+        a: 'Yes. Drop in as many PNGs as you like, type the width once, and each file is saved at that width. With proportions locked, every picture keeps its own height, so a tall screenshot and a wide banner both end up the same width but not the same height. The saved names include the new size, so the originals stay as they were.',
+      },
+      {
+        q: 'Does a resized PNG get heavier or lighter?',
+        a: 'It depends on the new pixel count. A PNG stores every pixel, so halving each side leaves a quarter of the pixels and usually a much smaller file. A photo can still surprise you, because PNG is a poor fit for photographs. When the goal is a small file for a form, the Compress image page can save the same picture as JPG or WebP instead.',
       },
       PRIVATE,
     ],
