@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Silhouette from '../components/Silhouette.astro';
 import Drop from '../components/Drop.astro';
 import { SITE, PAGES, GROUPS, GROUP_ID } from '../site';
-const POPULAR = ['whatsapp-chat-to-excel', 'whatsapp-chat-to-pdf', 'telegram-chat-to-excel', 'telegram-chat-to-pdf', 'strava-archive-to-gpx', 'fit-to-gpx', 'fit-gz-to-fit', 'csv-to-vcf', 'csv-to-ics', 'split-csv'];
+const POPULAR = ['gif-to-pdf', 'avif-to-png', 'json-to-excel', 'gif-to-jpg', 'webp-to-pdf', 'excel-to-json', 'whatsapp-chat-to-excel', 'telegram-chat-to-excel', 'csv-to-ics', 'ico-to-png'];
 const jsonld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url },
   {
@@ -33,7 +33,7 @@ const jsonld = [
         </div>
       </section>
       <section class="row popular" aria-labelledby="popular-h">
-        <h2 id="popular-h">Most asked for</h2>
+        <h2 id="popular-h">Popular tools</h2>
         <ul class="popular-list">
           {POPULAR.map((slug) => PAGES.find((p) => p.slug === slug)).filter(Boolean).map((p) => <li><a href={`/${p!.slug}/`}>{p!.h1}</a></li>)}
         </ul>

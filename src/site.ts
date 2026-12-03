@@ -1412,7 +1412,7 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: 'Can I use a GIF, JPG or WebP instead of a PNG?',
-        a: 'Yes. The page takes JPG, GIF, WebP, AVIF, BMP and ICO too. An animated GIF gives its first frame, and transparency in a PNG, GIF or WebP is kept.',
+        a: 'Yes. The page also takes JPG, GIF, WebP, AVIF and BMP pictures and makes the same .ico from them. An animated GIF gives its first frame. Transparent areas stay transparent in the icon when the source picture has them.',
       },
       {
         q: 'Does the transparent background survive at every size?',
@@ -3564,8 +3564,8 @@ export const PAGES: ToolPage[] = [
     card: 'Strava archive to GPX',
     blurb: 'Every activity in your export as a GPX file',
     title: 'Strava bulk export to GPX: convert every activity at once',
-    h1: "Convert your Strava bulk export to GPX",
-    lede: "Strava's account export is a zip of the original files your devices uploaded, many of them .fit.gz, not GPX. Drop that zip here and every activity becomes a GPX file named by date and activity name, saved in one zip. The archive is read on your device piece by piece and never uploaded, and Stayfile is not affiliated with Strava.",
+    h1: 'Convert your Strava bulk export to GPX',
+    lede: 'Strava\'s account export is a zip of the original files your devices uploaded, many of them .fit.gz, not GPX. Drop that zip here and every activity becomes a GPX file named by date and activity name, saved in one zip. The archive is read on your device piece by piece and never uploaded, and Stayfile is not affiliated with Strava.',
     description: 'Turn every activity in a Strava export into a GPX file named by date and name, saved in one zip. Files are read on your device and never uploaded.',
     more: {
       h2: 'What the archive holds and what the GPX keeps',
