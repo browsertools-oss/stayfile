@@ -2989,6 +2989,10 @@ export const PAGES: ToolPage[] = [
         q: 'Will the table render on GitHub?',
         a: 'Yes. The output is a GitHub-flavored Markdown table, and columns that hold only numbers are right-aligned. Paste it into a README, an issue or a pull request.',
       },
+      {
+        q: 'What happens to a line break inside a value?',
+        a: 'It becomes an HTML <br> tag, so the cell keeps its line structure when the table is rendered. A record with a multi-line address or note still takes one row instead of breaking the table apart. Plain text viewers show the tag itself.',
+      },
       PRIVATE,
     ],
   },
