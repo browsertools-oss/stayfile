@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-02-2026 (ops run, evening, 18:48 Pacific / 12-03 03:48 UTC): Checked first: npm test passed (462) and npm run build passed (152 pages); thin: 35 of 151. Row 4: (a) a170fed README.md with every tool in GROUPS order, the 12 general image tools, the guides, tests and the not-affiliated line; it runs to 121 lines because the spec's under-80 cap cannot hold 74 tool bullets, and the full list is the checked requirement. (b) 175b3c1 added "How the tools are checked" and the paid tier sentence to /about/; own words 247 to 313.
+Rule one then took rows 5 and 6 early, since both were open and the evening had time: e4a4b67 batch A answers on resize-png, resize-jpg, resize-image, compress-jpg, compress-image and extract-pages-from-pdf (all 276 to 315), CEILING 36 to 30; e564bbd batch B answers on png-to-ico, jpg-to-ico, svg-to-ico, svg-to-jpg, svg-to-png and svg-to-webp (all 268 to 313), CEILING 30 to 25. thin: 25 of 151. Build and test pass after each commit; no new pages, guides, tests or dependencies.
+Choice: finished the README with the complete tool list rather than trimming it to fit 80 lines, because the spec's own done check is that every listed page exists, and a partial list serves neither GitHub readers nor search. Facts for the FAQs came from the ImageTool.astro resize, ICO and SVG code, including the white fill for JPG and the 16/32/48 icon frames.
+Next: row 7 batch C.
+
 12-01-2026 (ops run, evening, 19:47 Pacific / 12-02 02:47 UTC): Checked first: npm test passed (478, browser suite running) and npm run build passed (156 pages); thin: 44 of 155. Did row 1 step (0), qa issue 41: moved the chatPick change handler body into openPicked(index) with the handler calling it and the full-export branch calling openPicked(0) after showChatPicker, added aria-live="polite" to #pickWrap, and added the full-account-export sentence to the Telegram history guide. Build and test pass; issue 41 closed as fixed in 28e17f7.
 Next: row 1 step (a) thin-pages test, then row 1 step (b) the four merges, then row 2.
 
