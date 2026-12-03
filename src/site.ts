@@ -599,6 +599,10 @@ export const PAGES: ToolPage[] = [
         q: 'Can I mix PNG and JPG files in one PDF?',
         a: 'Yes. Drop them all in at once. Each image becomes one page, in the order shown in the list.',
       },
+      {
+        q: 'Can I put many PNGs into one PDF?',
+        a: 'Yes. Drop in as many PNG files as you like and each becomes one page, in the order shown. The PNG bytes are placed in the PDF as they are, so a screenshot keeps every pixel. Move the items in the list to change the page order before you make the PDF.',
+      },
       PRIVATE,
     ],
   },
@@ -768,6 +772,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Why is my BMP file so big?',
         a: 'BMP stores every pixel uncompressed, so even an ordinary picture can be several megabytes. The PDF keeps each page as a JPG, which is usually much smaller than the BMP it came from.',
+      },
+      {
+        q: 'How big is the PDF compared with the BMP?',
+        a: 'Usually far smaller. Each BMP is redrawn as a JPG at quality 0.92 before it goes in, which throws away the uncompressed bulk. A photographic BMP of several megabytes shrinks a great deal, since the page stores a JPG instead of raw pixels.',
       },
       PRIVATE,
     ],
@@ -1076,6 +1084,10 @@ export const PAGES: ToolPage[] = [
         q: 'Does my browser need to open AVIF?',
         a: 'Yes. The page draws the image with your browser, so it works in browsers that can show AVIF files. If a file does not open, try the newest version of your browser.',
       },
+      {
+        q: "Does the JPG keep the AVIF's transparency?",
+        a: 'No. JPG has no alpha channel, so see-through pixels become white. A logo cut out of a transparent background gains a solid white box. Use the AVIF to PNG page when the clear background has to survive, and keep the AVIF itself if you may need the see-through version again.',
+      },
       PRIVATE,
     ],
   },
@@ -1108,6 +1120,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Will the PNG be bigger than the AVIF?',
         a: 'Yes, usually. AVIF compresses photos hard, and PNG keeps every pixel. Expect the PNG to be larger than the AVIF.',
+      },
+      {
+        q: 'Is 10-bit or HDR colour kept?',
+        a: 'No. The browser draws the AVIF into an 8-bit canvas, so the PNG holds 8 bits per channel and any HDR highlight is mapped down. Most screens and apps show no difference, but a very smooth gradient can band slightly. Size and transparency do carry over.',
       },
       PRIVATE,
     ],
@@ -1539,6 +1555,10 @@ export const PAGES: ToolPage[] = [
         q: 'What happens to the transparency?',
         a: 'JPG cannot store it, so transparent areas are filled with white. If you need the transparent background, use the ICO to PNG page instead.',
       },
+      {
+        q: 'Which of the sizes inside the .ico is saved?',
+        a: 'The largest one, as a rule. The browser decodes the container and hands back its biggest stored picture, usually between 16 and 256 pixels, and the smaller entries are ignored. The JPG is made at that size and is never enlarged.',
+      },
       PRIVATE,
     ],
   },
@@ -1570,6 +1590,10 @@ export const PAGES: ToolPage[] = [
       {
         q: 'Does the WebP keep the transparent background?',
         a: 'Yes. WebP supports transparency, so the icon keeps its clear background. If you need the icon itself as an image with a transparency channel, ICO to PNG works the same way.',
+      },
+      {
+        q: "What happens to the icon's transparent corners in WebP?",
+        a: 'They stay clear. WebP carries an alpha channel, so the see-through corners and soft edges around the icon come through the conversion intact. Only a JPG would paint them; this page writes WebP.',
       },
       PRIVATE,
     ],
