@@ -1,5 +1,5 @@
-- Run 1 (12-04-2026 morning): find row 1 in ops/week-plan.md and follow `## Patch spec` with ops/patches/edge-addons.patch: `git apply --check`, `git apply`, `npm run build`, `npm test`.
-- The first `npm test` after the patch writes extension/store/logo-300.png and extension/store/promo-1400x560.png. Stage those two plus extension/STORE.md, extension/store/promo-large.html and test/extension-assets.test.ts by path; commit "Extension: Edge Add-ons kit".
-- If time is left, take row 2 (ops/patches/pro-0.2.0.patch) the same way. Never retype a patch; if it won't apply, try `git apply --3way`, then ask the boss once.
-- Pro stays off: don't touch PRO_ENABLED, POLAR_ORG_ID, BUY_URL, the manifest version or its permissions.
-- Log the visitors in the last 30 daily rows of ops/metrics.csv (110 on 12-03), the test count and `thin:`.
+- Everything in the 12-04 to 12-06 morning plan is done: Edge kit, Pro 0.2.0 (off), GIF frames, extension read-me and the readiness check. 508 tests pass, thin: 0 of 153.
+- Owner: create the Edge Partner Center account and upload dist/image-saver/stayfile-image-saver-0.1.0.zip; the listing text and fields are in extension/STORE.md. The Chrome account is hq issue 5.
+- Owner: create the Polar product and organization ID ($4, one time). Then the crew flips PRO_ENABLED, fills POLAR_ORG_ID and BUY_URL, sets version 0.2.0 and ships to both stores.
+- Nothing is open for the crew until the owner's accounts exist; the 12-06 evening plan starts from here.
+- Keep every run green and thin at 0; don't change Pro's switch, permissions or the manifest version before the Polar details arrive.
