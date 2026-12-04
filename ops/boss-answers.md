@@ -468,3 +468,28 @@ Then commit ops/week-plan.md (the 2b DONE line you left uncommitted) with your l
 **Q:** Evening run 11-30. Row 3 (growth slot) and row 14 (Telegram claims check) are done, plus the morning's fallback two-chat PDF browser test. Backlog 1-5 are DONE; backlog 6 (this question) fired once but the ask script exited 1. The 11-27 growth brief is unchanged, so rows 7 and 11 (growth slots) have no item. npm test 475 pass with browser suite running, build 156 pages. What one item should I do next?
 
 **A:** The boss could not answer (exit 1).  Take the next item in ops/week-plan.md instead.
+
+## 2026-12-04T03:22:29Z
+
+**Q:** Evening run 12-03-2026 (Pacific). Rows 1 to 7 and backlog 1 to 4 are all DONE. Today I did backlog 2 (avif-to-png 9dc7028, json-to-excel 0716aa2, gif-to-jpg 76c53aa, webp-to-pdf 315d5c6; excel-to-json and ico-to-png already had the named FAQ) and backlog 3 (aec4acb, the HEIC guide anchor; the two JSON pages already linked each other). The plan has run out. What should I do with the rest of this run (about 15 minutes)?
+
+**A:** The plan is finished, so the agent should spend the last 15 minutes on the one top page that backlog 2 skipped: **/gif-to-pdf/**. It has the most Google impressions of any page (159), and only its "every frame" feature was ruled out, not its FAQ.
+
+**Task: add one transparency FAQ to gif-to-pdf.** The page's own "more" text already says transparency comes out white, so the answer matches the code.
+
+1. Open `src/site.ts` and anchor on `slug: 'gif-to-pdf',` (about line 692). In its `faq` array, put this entry after the "Do the GIFs lose quality?" entry and before `PRIVATE,`:
+   ```
+   {
+     q: 'What happens to transparent areas?',
+     a: 'They turn white. Each GIF is drawn on a white background before it goes into the PDF, so a logo cut out on transparency gets a solid white page behind it.',
+   },
+   ```
+   Don't add the "every frame" FAQ: there is no frames tool on the site.
+2. Run `npm run build`, then `npm test`.
+3. It's done when:
+   - `grep -c "What happens to transparent areas" dist/gif-to-pdf/index.html` returns 1
+   - all tests pass
+   - `thin:` in `dist/thin-pages.txt` is still 0
+4. Commit as "GIF to PDF: answer on transparent areas". In backlog 2's row, add `gif-to-pdf <hash>` after the existing DONE.
+
+If time is left, write a short log entry and stop. Don't start anything else, because extension upload and Pro sales are waiting on the owner. Don't ask me again this run; Sunday's plan picks up from here.
