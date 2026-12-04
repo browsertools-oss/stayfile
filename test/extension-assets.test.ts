@@ -44,6 +44,27 @@ describe.skipIf(!existsSync(CHROME))('extension images', () => {
     }
   }, 120000);
 
+  test('store logo 300x300 for Edge Add-ons', async () => {
+    const file = join(EXT, 'store', 'logo-300.png');
+    if (existsSync(file)) return;
+    const svg = readFileSync(join(EXT, 'store', 'icon.svg'), 'utf8');
+    const page = await browser.newPage();
+    await page.setViewport({ width: 300, height: 300 });
+    await page.setContent(`<html><body style="margin:0;background:transparent"><div style="padding:24px;width:252px;height:252px">${svg.replace('<svg ', '<svg width="252" height="252" ')}</div></body></html>`);
+    await page.screenshot({ path: file, omitBackground: true, clip: { x: 0, y: 0, width: 300, height: 300 } });
+    await page.close();
+  }, 60000);
+
+  test('large promo tile 1400x560 for Edge Add-ons', async () => {
+    const file = join(EXT, 'store', 'promo-1400x560.png');
+    if (existsSync(file)) return;
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1400, height: 560 });
+    await page.goto(pathToFileURL(join(EXT, 'store', 'promo-large.html')).href);
+    await page.screenshot({ path: file });
+    await page.close();
+  }, 60000);
+
   test('promo tile', async () => {
     const file = join(EXT, 'store', 'promo-440x280.png');
     if (existsSync(file)) return;
