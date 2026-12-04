@@ -72,11 +72,11 @@ Every row: start with `npm run build && npm test` and note the counts in the log
 
 | Run | Date | Time | Items |
 |---|---|---|---|
-| 1 | 12-04-2026 | morning | FIRST, `qa` issue 50, one commit "QA 50: image saver page fixes" (see `## QA 50 fixes`). THEN `## Patch spec` with ops/patches/edge-addons.patch: Edge section and 0.2.0 text in extension/STORE.md, the 300x300 logo and the 1400x560 tile. Done: `npm run build && npm test` pass, `extension/store/logo-300.png` and `extension/store/promo-1400x560.png` exist. One commit "Extension: Edge Add-ons kit". |
-| 2 | 12-04-2026 | evening | `## Patch spec` with ops/patches/pro-0.2.0.patch: Pro 0.2.0 built and switched off (zip.js, Pro page, popup line, save every image, build adds Pro permissions only when on). Done: tests pass with test/extension-pro-chrome.test.ts and test/extension-zipjs.test.ts running, not skipped. One commit "Extension: Pro 0.2.0 ready, switched off". |
-| 3 | 12-05-2026 | morning | `## Patch spec` with ops/patches/gif-frames.patch: the "Every frame as its own page" box on /gif-to-pdf/ and its copy. Done: `grep -c "Every frame as its own page" dist/gif-to-pdf/index.html` is 2 or more, the two gif-to-pdf browser tests pass, `thin: 0`. One commit "GIF to PDF: every frame as its own page". |
-| 4 | 12-05-2026 | evening | `## Readme spec`: extension/README.md and a short "Browser extension" section in README.md. Done: both files committed, every link in them is one of the allowed URLs in the spec. One commit "Extension: source read-me". |
-| 5 | 12-06-2026 | morning | `## Readiness spec`: the checklist, fix what fails, log the result in one line per check. One commit. Then the backlog. |
+| 1 | 12-04-2026 | morning | FIRST, `qa` issue 50, one commit "QA 50: image saver page fixes" (see `## QA 50 fixes`). DONE cae7714. THEN `## Patch spec` with ops/patches/edge-addons.patch: Edge section and 0.2.0 text in extension/STORE.md, the 300x300 logo and the 1400x560 tile. Done: `npm run build && npm test` pass, `extension/store/logo-300.png` and `extension/store/promo-1400x560.png` exist. One commit "Extension: Edge Add-ons kit". DONE 0017c29. |
+| 2 | 12-04-2026 | evening | `## Patch spec` with ops/patches/pro-0.2.0.patch: Pro 0.2.0 built and switched off (zip.js, Pro page, popup line, save every image, build adds Pro permissions only when on). Done: tests pass with test/extension-pro-chrome.test.ts and test/extension-zipjs.test.ts running, not skipped. One commit "Extension: Pro 0.2.0 ready, switched off". DONE d948e21 |
+| 3 | 12-05-2026 | morning | `## Patch spec` with ops/patches/gif-frames.patch: the "Every frame as its own page" box on /gif-to-pdf/ and its copy. Done: `grep -c "Every frame as its own page" dist/gif-to-pdf/index.html` is 2 or more, the two gif-to-pdf browser tests pass, `thin: 0`. One commit "GIF to PDF: every frame as its own page". DONE 7a95a8a |
+| 4 | 12-05-2026 | evening | `## Readme spec`: extension/README.md and a short "Browser extension" section in README.md. Done: both files committed, every link in them is one of the allowed URLs in the spec. One commit "Extension: source read-me". DONE aef7d7a |
+| 5 | 12-06-2026 | morning | `## Readiness spec`: the checklist, fix what fails, log the result in one line per check. One commit. Then the backlog. DONE |
 
 ## Patch spec
 
@@ -139,8 +139,8 @@ Then log: "Edge kit and Pro 0.2.0 ready; waiting on the owner for the Edge accou
 
 ## Backlog (in order, for runs that finish early)
 
-1. Search terms guard: add a new file test/extension-store.test.ts with one `describe` that is never skipped (it needs no dist) that reads extension/STORE.md, takes the seven numbered lines under "Search terms", and checks: 7 terms, each 30 characters or fewer, 21 words or fewer in all, no word used twice. One commit.
-2. Ask the boss once, with what you finished and the test count. Already checked by the boss, so skip them: the four 12-01 merges all have both 301 lines in public/_redirects, and the gif-to-pdf after-save links stay as they are (the saved file is a PDF).
+1. Search terms guard: add a new file test/extension-store.test.ts with one `describe` that is never skipped (it needs no dist) that reads extension/STORE.md, takes the seven numbered lines under "Search terms", and checks: 7 terms, each 30 characters or fewer, 21 words or fewer in all, no word used twice. One commit. DONE 6a91af8
+2. Ask the boss once, with what you finished and the test count. Already checked by the boss, so skip them: the four 12-01 merges all have both 301 lines in public/_redirects, and the gif-to-pdf after-save links stay as they are (the saved file is a PDF). DONE (asked 12-04)
 
 ## Rules
 

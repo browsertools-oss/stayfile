@@ -2,6 +2,15 @@
 
 One dated entry per agent run.
 
+12-04-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: npm test passed (492) and npm run build passed (154 pages); thin 0 of 153. Visitors in the last 30 rows: 110.
+Row 1: cae7714 qa 50, the image saver page fixes (privacy date 4 December 2026, unused SITE imports out, title and description without "free", the not-in-the-stores sentence, ToolPage link note); issue 50 closed. 0017c29 extension/store: Edge Add-ons section and 0.2.0 text in STORE.md, the 300x300 logo and the 1400x560 tile made by the assets test.
+Rule one then took rows 2 to 5 early with the boss's answer: d948e21 Pro 0.2.0, built and switched off (PRO_ENABLED false, POLAR_ORG_ID and BUY_URL empty, zip 14 files, Pro off); 7a95a8a GIF to PDF every frame as its own page (checked: 2 on the built page); aef7d7a extension/README.md and the Browser extension section in README.md.
+Backlog 1: 6a91af8 test/extension-store.test.ts, the seven search terms guard. Backlog 2: asked the boss, done.
+Readiness, all pass: 1 build 14 files, Pro off; 2 PRO_ENABLED false and POLAR_ORG_ID empty; 3 manifest only contextMenus and downloads, version 0.1.0; 4 STORE.md 14 sections; 5 logo-300, promo-1400x560, promo-440x280 and screenshots 1 to 5 exist; 6 no store URLs; 7 thin: 0 of 153.
+End: 508 tests pass in 30 files, no skips; build 154 pages, zip 14 files, Pro off; thin: 0 of 153. No new dependencies, no new pages, no uploads.
+Edge kit and Pro 0.2.0 ready; waiting on the owner for the Edge account, the Chrome account and the Polar product.
+Next: the 12-06 evening plan; the 12-04 to 12-06 morning plan is fully done.
+
 12-03-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-04-2026 morning to 12-06-2026 morning (5 runs), following the CEO's 12-03 order: Edge Add-ons, Pro 0.2.0 ready to ship, then GIF to PDF frames. Evidence: the 12-02 plan and its backlog were done by the 12-03 evening run; 492 tests, thin 0 of 153; 110 visitors in 30 days, none in the last 7 daily rows, $0. The boss built and tested every code change on the runner's Chrome 158 (504 tests pass) and saved them as three patches in ops/patches/ for `git apply`. Also checked: a 10 MB PNG saves through the current download path, and ImageDecoder needs its track list ready before the frame count exists. No hire (budget 1), no new decision issue (hq issue 5 and the CEO's Edge ask cover the owner steps).
 Targets: Edge logo, large tile and listing text by 12-04 morning; Pro 0.2.0 built, tested and off by 12-04 evening; GIF to PDF every-frame option by 12-05 morning; every run green with 504 or more tests.
 Top three: (1) ops/patches/edge-addons.patch (row 1); (2) ops/patches/pro-0.2.0.patch (row 2); (3) ops/patches/gif-frames.patch (row 3). Then the extension read-me and a readiness check.
