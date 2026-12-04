@@ -1,4 +1,5 @@
-- The extension zip is ready for the owner: dist/image-saver/stayfile-image-saver-0.1.0.zip; owner steps are in extension/STORE.md (hq issue 5).
-- When the store listing is live, replace the /image-saver/ install placeholder with the store link.
-- Pro 0.2.0 (popup button, save every image, permissions) once the owner has the Polar product and organization ID.
-- Keep thin pages at 0 and watch Search Console for the pages that got new FAQs today.
+- Run 1 (12-04-2026 morning): find row 1 in ops/week-plan.md and follow `## Patch spec` with ops/patches/edge-addons.patch: `git apply --check`, `git apply`, `npm run build`, `npm test`.
+- The first `npm test` after the patch writes extension/store/logo-300.png and extension/store/promo-1400x560.png. Stage those two plus extension/STORE.md, extension/store/promo-large.html and test/extension-assets.test.ts by path; commit "Extension: Edge Add-ons kit".
+- If time is left, take row 2 (ops/patches/pro-0.2.0.patch) the same way. Never retype a patch; if it won't apply, try `git apply --3way`, then ask the boss once.
+- Pro stays off: don't touch PRO_ENABLED, POLAR_ORG_ID, BUY_URL, the manifest version or its permissions.
+- Log the visitors in the last 30 daily rows of ops/metrics.csv (110 on 12-03), the test count and `thin:`.

@@ -1,0 +1,166 @@
+diff --git a/src/components/PdfTool.astro b/src/components/PdfTool.astro
+index 4ebd781..e73434a 100644
+--- a/src/components/PdfTool.astro
++++ b/src/components/PdfTool.astro
+@@ -93,6 +93,9 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
+             <option value="72">Large</option>
+           </select>
+         </label>
++        {slug === 'gif-to-pdf' && (
++          <label id="framesWrap" hidden><input type="checkbox" id="frames" /> Every frame as its own page</label>
++        )}
+       </div>
+     )}
+     <div class="actions">
+@@ -286,6 +289,35 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
+     return { bytes: new Uint8Array(await blob.arrayBuffer()), type: 'image/jpeg' };
+   }
+ 
++  // GIF to PDF: every frame of an animated GIF as its own page. ImageDecoder gives each frame fully drawn;
++  // browsers without it never see the checkbox, and the first-frame path stays the default.
++  const frames = $<HTMLInputElement>('frames');
++  if (frames && 'ImageDecoder' in window) $('framesWrap')!.hidden = false;
++  async function gifFrames(f: File): Promise<ImageInput[]> {
++    // @ts-ignore ImageDecoder is not in every TypeScript DOM library yet
++    const dec = new ImageDecoder({ data: await f.arrayBuffer(), type: 'image/gif' });
++    // Wait for the track list first: before it is ready, selectedTrack is null.
++    await dec.tracks.ready;
++    await dec.completed;
++    const count = Math.min(dec.tracks.selectedTrack?.frameCount ?? 1, 500);
++    const out: ImageInput[] = [];
++    for (let i = 0; i < count; i++) {
++      const { image } = await dec.decode({ frameIndex: i });
++      const c = document.createElement('canvas');
++      c.width = image.displayWidth;
++      c.height = image.displayHeight;
++      const x = c.getContext('2d')!;
++      x.fillStyle = '#fff';
++      x.fillRect(0, 0, c.width, c.height);
++      x.drawImage(image, 0, 0);
++      image.close();
++      const blob: Blob = await new Promise((r, j) => c.toBlob((b) => (b ? r(b) : j(new Error('Could not convert image.'))), 'image/jpeg', 0.92));
++      out.push({ bytes: new Uint8Array(await blob.arrayBuffer()), type: 'image/jpeg' });
++    }
++    dec.close();
++    return out;
++  }
++
+   // Every save goes through here so the done panel can offer it again and pass it on.
+   let last: { data: Uint8Array; name: string; type: string; count: number } | null = null;
+   const put = (data: Uint8Array, name: string, type: string, count = 1) => { last = { data, name, type, count }; save(data, name, type); };
+@@ -384,12 +416,14 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
+         const imgs: ImageInput[] = [];
+         for (const [i, it] of items.entries()) {
+           status.textContent = `Reading image ${i + 1} of ${items.length}…`;
+-          imgs.push(await asPdfImage(it.file));
++          const isGif = it.file.type === 'image/gif' || /\.gif$/i.test(it.file.name);
++          if (frames?.checked && isGif && 'ImageDecoder' in window) imgs.push(...(await gifFrames(it.file)));
++          else imgs.push(await asPdfImage(it.file));
+         }
+         status.textContent = 'Building PDF…';
+         const out = await imagesToPdf(imgs, size, size === 'fit' ? 0 : margin);
+         put(out, items.length === 1 ? `${name}.pdf` : `${name}-and-${items.length - 1}-more.pdf`, pdf);
+-        done = `Made a ${items.length}-page PDF (${formatBytes(out.length)}).`;
++        done = `Made a ${imgs.length}-page PDF (${formatBytes(out.length)}).`;
+       }
+       const secs = (performance.now() - t0) / 1000;
+       status.textContent = '';
+diff --git a/src/site.ts b/src/site.ts
+index 4b054e8..f93bf0a 100644
+--- a/src/site.ts
++++ b/src/site.ts
+@@ -697,21 +697,21 @@ export const PAGES: ToolPage[] = [
+     preset: { accept: 'image/gif,.gif' },
+     title: 'GIF to PDF converter that works in your browser',
+     h1: 'Convert GIF to PDF',
+-    lede: 'Make one PDF from GIF images, one per page. Only the first frame of an animated GIF is kept, since PDF can hold a picture but not the animation.',
+-    description: 'Convert GIF images to a PDF in your browser, one per page. Animated GIFs keep their first frame. Your files are never uploaded.',
++    lede: 'Make one PDF from GIF images, one per page. An animated GIF gives its first frame, or tick Every frame as its own page to turn the whole animation into pages.',
++    description: 'Convert GIF images to a PDF in your browser. Keep the first frame, or put every frame of an animated GIF on its own page. Never uploaded.',
+     more: {
+       h2: 'What ends up in the PDF from a GIF',
+       paras: [
+-        'A GIF is neither a JPG nor a PNG, so each one is decoded first, the first frame is drawn on a white background and re-encoded as a JPG at quality 0.92. That JPG is what is placed in the PDF. Only files that are already real JPG or PNG bytes get embedded as they are; everything else goes through the redraw.',
++        'A GIF is neither a JPG nor a PNG, so each one is decoded first, the first frame (or every frame, when the box is ticked) is drawn on a white background and re-encoded as a JPG at quality 0.92. That JPG is what is placed in the PDF. Only files that are already real JPG or PNG bytes get embedded as they are; everything else goes through the redraw.',
+         'The default page matches the picture\'s own size. Pick A4 or Letter and wide pictures turn the page landscape, with the image fitted inside the margins and never enlarged. Margins default to medium and can be set to none, small or large. Pages come one to an image, in the order shown in the list.',
+-        'The animation is dropped with everything except the first frame, and transparency comes out white, so a GIF cut out on transparency gets a solid page background. If the picture is a logo that has to stay exact, convert it to PNG first and use the PNG to PDF page, which embeds the pixels unchanged.',
++        'Unless you tick Every frame as its own page, the animation is dropped except for its first frame. Transparency comes out white either way, so a GIF cut out on transparency gets a solid page background. If the picture is a logo that has to stay exact, convert it to PNG first and use the PNG to PDF page, which embeds the pixels unchanged.',
+       ],
+     },
+     steps: ['Drop in your .gif files.', 'Put them in order and pick a page size and margin.', 'Click Make PDF and save it.'],
+     faq: [
+       {
+         q: 'What happens to the animation?',
+-        a: 'It is dropped. Each GIF keeps only its first frame as a picture in the PDF. To keep the motion, use the GIF file itself.',
++        a: 'By default each GIF keeps only its first frame. Tick Every frame as its own page and each frame becomes a page, in order, up to 500 frames a GIF. The box shows in browsers that can read GIF frames one at a time, such as current Chrome and Edge; elsewhere the first frame is used.',
+       },
+       {
+         q: 'Do the GIFs lose quality?',
+diff --git a/test/browser.test.ts b/test/browser.test.ts
+index 18a5ec1..8e62a24 100644
+--- a/test/browser.test.ts
++++ b/test/browser.test.ts
+@@ -443,6 +443,63 @@ describe.skipIf(!ready)('real browser', () => {
+     60000,
+   );
+ 
++  // A 4x4 GIF with two frames, red then blue. Each pixel follows a clear code, so every code is 3 bits.
++  function twoFrameGif(): Buffer {
++    const frame = (color: number) => {
++      const codes: number[] = [];
++      for (let i = 0; i < 16; i++) codes.push(4, color);
++      codes.push(5);
++      const bytes: number[] = [];
++      let acc = 0;
++      let bits = 0;
++      for (const c of codes) {
++        acc |= c << bits;
++        bits += 3;
++        while (bits >= 8) { bytes.push(acc & 0xff); acc >>= 8; bits -= 8; }
++      }
++      if (bits) bytes.push(acc & 0xff);
++      return [0x21, 0xf9, 4, 0x04, 10, 0, 0, 0, 0x2c, 0, 0, 0, 0, 4, 0, 4, 0, 0, 2, bytes.length, ...bytes, 0];
++    };
++    const head = [...Buffer.from('GIF89a'), 4, 0, 4, 0, 0x81, 0, 0, 255, 0, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255];
++    return Buffer.from([...head, ...frame(0), ...frame(1), 0x3b]);
++  }
++
++  test.skipIf(!existsSync(join(DIST, 'gif-to-pdf/index.html')))(
++    '/gif-to-pdf/ puts every frame on its own page when asked',
++    async () => {
++      writeFileSync(join(dir, 'two-frames.gif'), twoFrameGif());
++      const { page, errors } = await openWith('/gif-to-pdf/', [join(dir, 'two-frames.gif')]);
++      try {
++        await waitForFiles(page, 1);
++        expect(await page.$eval('#framesWrap', (el) => (el as HTMLElement).hidden)).toBe(false);
++        await page.click('#frames');
++        await clickRun(page, 'Make PDF');
++        expect(await page.$eval('#done', (el) => el.textContent ?? '')).toContain('2-page PDF');
++        expect(errors).toEqual([]);
++      } finally {
++        await page.close();
++      }
++    },
++    60000,
++  );
++
++  test.skipIf(!existsSync(join(DIST, 'gif-to-pdf/index.html')))(
++    '/gif-to-pdf/ keeps the first frame by default',
++    async () => {
++      writeFileSync(join(dir, 'two-frames.gif'), twoFrameGif());
++      const { page, errors } = await openWith('/gif-to-pdf/', [join(dir, 'two-frames.gif')]);
++      try {
++        await waitForFiles(page, 1);
++        await clickRun(page, 'Make PDF');
++        expect(await page.$eval('#done', (el) => el.textContent ?? '')).toContain('1-page PDF');
++        expect(errors).toEqual([]);
++      } finally {
++        await page.close();
++      }
++    },
++    60000,
++  );
++
+   test(
+     '/merge-pdf/ merges two PDFs',
+     async () => {

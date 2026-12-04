@@ -1,0 +1,544 @@
+diff --git a/extension/background.js b/extension/background.js
+index 19dbb5d..44ebb0e 100644
+--- a/extension/background.js
++++ b/extension/background.js
+@@ -1,4 +1,9 @@
+ import { FORMATS, fileName, convertBlob, blobToDataUrl } from './convert.js';
++import { PRO_ENABLED, DEFAULTS } from './pro.js';
++import { collectImages } from './collect.js';
++import { makeZip, uniqueName } from './zip.js';
++
++const MAX_IMAGES = 300;
+ 
+ chrome.runtime.onInstalled.addListener(() => {
+   chrome.contextMenus.removeAll(() => {
+@@ -6,6 +11,7 @@ chrome.runtime.onInstalled.addListener(() => {
+     chrome.contextMenus.create({ id: 'png', parentId: 'save', title: 'PNG', contexts: ['image'] });
+     chrome.contextMenus.create({ id: 'jpg', parentId: 'save', title: 'JPG', contexts: ['image'] });
+     chrome.contextMenus.create({ id: 'webp', parentId: 'save', title: 'WebP', contexts: ['image'] });
++    if (PRO_ENABLED) chrome.contextMenus.create({ id: 'all', title: 'Save every image on this page', contexts: ['page'] });
+   });
+ });
+ 
+@@ -16,18 +22,55 @@ export async function saveImage(src, fmt) {
+   return chrome.downloads.download({ url: await blobToDataUrl(out), filename: fileName(src, fmt), conflictAction: 'uniquify' });
+ }
+ 
++// Pro: every image on the tab at least minSize wide and tall, converted to the saved format, in one zip.
++// Returns the number of images in the zip; 0 means nothing was saved.
++export async function saveAll(tabId, pageUrl) {
++  const s = await chrome.storage.local.get(DEFAULTS);
++  if (!s.proValid) {
++    await chrome.tabs.create({ url: chrome.runtime.getURL('pro.html') });
++    return 0;
++  }
++  const [{ result: list = [] } = {}] = await chrome.scripting.executeScript({ target: { tabId }, func: collectImages, args: [s.minSize] });
++  const files = [];
++  const used = new Set();
++  for (const src of list.slice(0, MAX_IMAGES)) {
++    try {
++      const res = await fetch(src);
++      if (!res.ok) continue;
++      const out = await convertBlob(await res.blob(), s.format);
++      files.push({ name: uniqueName(fileName(src, s.format), used), bytes: new Uint8Array(await out.arrayBuffer()) });
++    } catch {
++      // skip an image that can't be read or decoded (SVG, blocked server)
++    }
++  }
++  if (!files.length) {
++    showHelp('none');
++    return 0;
++  }
++  let host = 'page';
++  try { host = new URL(pageUrl).hostname.replace(/^www\./, '').replace(/[^\w.-]+/g, '-') || 'page'; } catch { /* keep "page" */ }
++  const zip = new Blob([makeZip(files)], { type: 'application/zip' });
++  await chrome.downloads.download({ url: await blobToDataUrl(zip), filename: `images-${host}.zip`, conflictAction: 'uniquify' });
++  return files.length;
++}
++
+ function showHelp(reason) {
+   chrome.tabs.create({ url: chrome.runtime.getURL('help.html') + '?reason=' + encodeURIComponent(reason) });
+ }
+ 
+-chrome.contextMenus.onClicked.addListener((info) => {
+-  const fmt = String(info.menuItemId);
+-  if (!(fmt in FORMATS) || !info.srcUrl) return;
++chrome.contextMenus.onClicked.addListener((info, tab) => {
++  const id = String(info.menuItemId);
+   // Ask before any await: the menu click is the user gesture Chrome needs to show the prompt.
+   // Chrome answers at once, with no prompt, when access was already granted.
++  if (id === 'all' && PRO_ENABLED && tab?.id !== undefined) {
++    const asked = chrome.permissions.request({ origins: ['<all_urls>'] }).catch(() => false);
++    asked.then((granted) => (granted ? saveAll(tab.id, tab.url).catch(() => showHelp('failed')) : showHelp('permission')));
++    return;
++  }
++  if (!(id in FORMATS) || !info.srcUrl) return;
+   const asked = chrome.permissions.request({ origins: ['<all_urls>'] }).catch(() => false);
+-  asked.then((granted) => saveImage(info.srcUrl, fmt).catch(() => showHelp(granted ? 'failed' : 'permission')));
++  asked.then((granted) => saveImage(info.srcUrl, id).catch(() => showHelp(granted ? 'failed' : 'permission')));
+ });
+ 
+ // For the browser test only: it calls these through the service worker.
+-self.stayfile = { saveImage, convertBlob };
++self.stayfile = { saveImage, saveAll, convertBlob };
+diff --git a/extension/help.html b/extension/help.html
+index 4247305..ec6fbc3 100644
+--- a/extension/help.html
++++ b/extension/help.html
+@@ -19,14 +19,19 @@
+ <main>
+   <div id="permission" hidden>
+     <h1>Allow the extension to read images</h1>
+-    <p>Most pictures are stored on a different server than the page you are on. To read one, Chrome needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. You can remove it at any time in Chrome's extension settings.</p>
++    <p>Most pictures are stored on a different server than the page you are on. To read one, your browser needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. You can remove it at any time in your browser's extension settings.</p>
+     <p><button type="button" id="allow">Allow access</button></p>
+   </div>
+   <div id="failed" hidden>
+     <h1>This image could not be saved</h1>
+-    <p>Some sites block other programs from reading their images, and some pictures are not plain image files (SVG drawings, for example). You can save the picture normally with Chrome's own Save image as, then convert it on stayfile.app, where it is also converted on your computer.</p>
++    <p>Some sites block other programs from reading their images, and some pictures are not plain image files (SVG drawings, for example). You can save the picture normally with your browser's own Save image as, then convert it on stayfile.app, where it is also converted on your computer.</p>
+     <p><a href="https://stayfile.app/convert-image/">stayfile.app image converter</a></p>
+   </div>
++  <div id="none" hidden>
++    <h1>No images were saved</h1>
++    <p>Save every image found no picture on this page at least as large as the size in your Pro settings, or none of them could be read. Try a smaller size on the Pro page, or right-click a single image and use Save image as.</p>
++    <p><a href="pro.html">Pro settings</a></p>
++  </div>
+   <footer><a href="https://stayfile.app/image-saver/">How Stayfile Image Saver works</a></footer>
+ </main>
+ <script src="help.js" defer></script>
+diff --git a/extension/help.js b/extension/help.js
+index bc52685..e7ca783 100644
+--- a/extension/help.js
++++ b/extension/help.js
+@@ -3,6 +3,7 @@ const reason = new URLSearchParams(location.search).get('reason');
+ const permission = document.getElementById('permission');
+ const failed = document.getElementById('failed');
+ if (reason === 'permission') permission.hidden = false;
++else if (reason === 'none') document.getElementById('none').hidden = false;
+ else failed.hidden = false;
+ 
+ document.getElementById('allow').addEventListener('click', async () => {
+diff --git a/extension/popup.html b/extension/popup.html
+index 9932249..13105f6 100644
+--- a/extension/popup.html
++++ b/extension/popup.html
+@@ -10,6 +10,7 @@
+   ul { margin: 0; padding: 0; list-style: none; }
+   li { margin: 0 0 6px; }
+   a { color: #1d6a3b; }
++  [hidden] { display: none; }
+ </style>
+ </head>
+ <body>
+@@ -20,5 +21,7 @@
+   <li><a href="https://stayfile.app/image-saver/" target="_blank">How it works and why it asks for access</a></li>
+   <li><a href="https://github.com/browsertools-oss/stayfile/tree/main/extension" target="_blank">Source code</a></li>
+ </ul>
++<p id="pro" hidden><a href="pro.html" target="_blank">Pro: save every image on a page as one zip, $4 once</a></p>
++<script type="module" src="popup.js"></script>
+ </body>
+ </html>
+diff --git a/extension/popup.js b/extension/popup.js
+new file mode 100644
+index 0000000..afb8fc3
+--- /dev/null
++++ b/extension/popup.js
+@@ -0,0 +1,4 @@
++// Shows the one Pro line in the popup when Pro is switched on.
++import { PRO_ENABLED } from './pro.js';
++
++if (PRO_ENABLED) document.getElementById('pro').hidden = false;
+diff --git a/extension/pro-page.js b/extension/pro-page.js
+new file mode 100644
+index 0000000..0ee9cd1
+--- /dev/null
++++ b/extension/pro-page.js
+@@ -0,0 +1,29 @@
++// The Pro page: buy link, license key check and the two settings for Save every image.
++import { BUY_URL, DEFAULTS, checkKey } from './pro.js';
++
++const $ = (id) => document.getElementById(id);
++const status = $('status');
++
++if (BUY_URL) {
++  $('buy').href = BUY_URL;
++  $('buyWrap').hidden = false;
++}
++
++const saved = await chrome.storage.local.get({ ...DEFAULTS, proKey: '' });
++$('key').value = saved.proKey;
++$('format').value = saved.format;
++$('minSize').value = String(saved.minSize);
++if (saved.proValid) status.textContent = 'Pro is on. Right-click an empty part of any page and choose Save every image on this page.';
++
++$('check').addEventListener('click', async () => {
++  const key = $('key').value.trim();
++  status.textContent = 'Checking the key...';
++  const ok = await checkKey(key);
++  await chrome.storage.local.set({ proKey: key, proValid: ok });
++  status.textContent = ok
++    ? 'Pro is on. Right-click an empty part of any page and choose Save every image on this page.'
++    : 'That key was not accepted. Check it against your receipt email, or write to us through stayfile.app/contact.';
++});
++
++$('format').addEventListener('change', () => chrome.storage.local.set({ format: $('format').value }));
++$('minSize').addEventListener('change', () => chrome.storage.local.set({ minSize: Number($('minSize').value) }));
+diff --git a/extension/pro.html b/extension/pro.html
+new file mode 100644
+index 0000000..f670eaa
+--- /dev/null
++++ b/extension/pro.html
+@@ -0,0 +1,40 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<title>Stayfile Image Saver Pro</title>
++<style>
++  body { margin: 0; padding: 32px 20px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #222; line-height: 1.55; }
++  main { max-width: 640px; margin: 0 auto; }
++  h1 { color: #1d6a3b; font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
++  h2 { font-size: 18px; margin: 24px 0 8px; }
++  p { margin: 0 0 14px; }
++  label { display: block; margin: 0 0 6px; font-weight: 600; }
++  input, select { font-size: 15px; padding: 6px 8px; margin: 0 8px 12px 0; }
++  input { width: 320px; max-width: 100%; }
++  button, .buy { background: #1d6a3b; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
++  a { color: #1d6a3b; }
++  [hidden] { display: none; }
++</style>
++</head>
++<body>
++<main>
++  <h1>Stayfile Image Saver Pro</h1>
++  <p>Pro adds one item to the right-click menu: Save every image on this page. Right-click an empty part of a page and every picture on it is converted to the format you pick below and saved as one zip file. Small images such as icons and spacers are left out by a size filter.</p>
++  <p>Pro costs $4 once. There is no subscription. Saving single images stays free.</p>
++  <p id="buyWrap" hidden><a class="buy" id="buy" target="_blank">Buy Pro for $4</a></p>
++  <h2>Your license key</h2>
++  <p>After you buy, the key is in your receipt email. Paste it here. The key is checked once with the payment provider; your images are never sent anywhere.</p>
++  <label for="key">License key</label>
++  <input id="key" type="text" autocomplete="off" spellcheck="false"><button type="button" id="check">Check key</button>
++  <p id="status" aria-live="polite"></p>
++  <h2>Settings for Save every image</h2>
++  <label for="format">Save images as</label>
++  <select id="format"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select>
++  <label for="minSize">Leave out images smaller than</label>
++  <select id="minSize"><option value="50">50 pixels</option><option value="100">100 pixels</option><option value="200">200 pixels</option><option value="400">400 pixels</option></select>
++  <p><a href="https://stayfile.app/image-saver/" target="_blank">How Stayfile Image Saver works</a></p>
++</main>
++<script type="module" src="pro-page.js"></script>
++</body>
++</html>
+diff --git a/extension/pro.js b/extension/pro.js
+index 61dc718..be11866 100644
+--- a/extension/pro.js
++++ b/extension/pro.js
+@@ -1,6 +1,10 @@
+ // Pro unlock for the Stayfile Image Saver. Off until the owner creates the Polar product.
++// Turning Pro on: set PRO_ENABLED to true, fill POLAR_ORG_ID and BUY_URL, raise the version in manifest.json.
++// scripts/build-extension.mjs then adds the Pro permissions to the zip's manifest.
+ export const PRO_ENABLED = false;
+-export const POLAR_ORG_ID = ''; // the owner's Polar organization ID, filled in for 0.2.0
++export const POLAR_ORG_ID = ''; // the owner's Polar organization ID
++export const BUY_URL = ''; // the Polar checkout link for the $4 product
++export const PRO_PERMISSIONS = ['scripting', 'storage'];
+ const VALIDATE = 'https://api.polar.sh/v1/customer-portal/license-keys/validate';
+ 
+ // True only when Polar says the key is granted for our organization. Never throws.
+@@ -24,3 +28,6 @@ export async function checkKeyFor(key, orgId, fetchFn = fetch) {
+ export async function checkKey(key, fetchFn = fetch) {
+   return checkKeyFor(key, POLAR_ORG_ID, fetchFn);
+ }
++
++// Pro settings kept in chrome.storage.local. Defaults when nothing is saved yet.
++export const DEFAULTS = { proValid: false, format: 'png', minSize: 100 };
+diff --git a/extension/zip.js b/extension/zip.js
+new file mode 100644
+index 0000000..1cd8d12
+--- /dev/null
++++ b/extension/zip.js
+@@ -0,0 +1,76 @@
++// A small zip writer for Pro's "save every image" file. Stored entries, no compression:
++// PNG, JPG and WebP are already compressed, so deflate would add time and save almost nothing.
++const CRC_TABLE = new Uint32Array(256).map((_, n) => {
++  let c = n;
++  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
++  return c >>> 0;
++});
++
++export function crc32(bytes) {
++  let c = 0xffffffff;
++  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
++  return (c ^ 0xffffffff) >>> 0;
++}
++
++// files: [{ name: 'photo.png', bytes: Uint8Array }]. Returns the zip as one Uint8Array.
++export function makeZip(files) {
++  const enc = new TextEncoder();
++  const parts = [];
++  const central = [];
++  let offset = 0;
++  for (const f of files) {
++    const name = enc.encode(f.name);
++    const crc = crc32(f.bytes);
++    const size = f.bytes.length;
++    const local = new DataView(new ArrayBuffer(30));
++    local.setUint32(0, 0x04034b50, true);
++    local.setUint16(4, 20, true);
++    local.setUint16(6, 0x0800, true); // UTF-8 names
++    local.setUint16(8, 0, true); // stored
++    local.setUint16(10, 0, true);
++    local.setUint16(12, 0x5c21, true); // 01-01-2026
++    local.setUint32(14, crc, true);
++    local.setUint32(18, size, true);
++    local.setUint32(22, size, true);
++    local.setUint16(26, name.length, true);
++    local.setUint16(28, 0, true);
++    parts.push(new Uint8Array(local.buffer), name, f.bytes);
++    const cen = new DataView(new ArrayBuffer(46));
++    cen.setUint32(0, 0x02014b50, true);
++    cen.setUint16(4, 20, true);
++    cen.setUint16(6, 20, true);
++    cen.setUint16(8, 0x0800, true);
++    cen.setUint16(10, 0, true);
++    cen.setUint16(12, 0, true);
++    cen.setUint16(14, 0x5c21, true);
++    cen.setUint32(16, crc, true);
++    cen.setUint32(20, size, true);
++    cen.setUint32(24, size, true);
++    cen.setUint16(28, name.length, true);
++    cen.setUint32(42, offset, true);
++    central.push(new Uint8Array(cen.buffer), name);
++    offset += 30 + name.length + size;
++  }
++  const cenSize = central.reduce((n, p) => n + p.length, 0);
++  const end = new DataView(new ArrayBuffer(22));
++  end.setUint32(0, 0x06054b50, true);
++  end.setUint16(8, files.length, true);
++  end.setUint16(10, files.length, true);
++  end.setUint32(12, cenSize, true);
++  end.setUint32(16, offset, true);
++  const all = [...parts, ...central, new Uint8Array(end.buffer)];
++  const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0));
++  let at = 0;
++  for (const p of all) { out.set(p, at); at += p.length; }
++  return out;
++}
++
++// "photo.png" twice becomes "photo.png" and "photo-2.png".
++export function uniqueName(name, used) {
++  if (!used.has(name)) { used.add(name); return name; }
++  const dot = name.lastIndexOf('.');
++  for (let i = 2; ; i++) {
++    const next = `${name.slice(0, dot)}-${i}${name.slice(dot)}`;
++    if (!used.has(next)) { used.add(next); return next; }
++  }
++}
+diff --git a/scripts/build-extension.mjs b/scripts/build-extension.mjs
+index 5d8dcc9..40899c7 100644
+--- a/scripts/build-extension.mjs
++++ b/scripts/build-extension.mjs
+@@ -1,13 +1,26 @@
+-// Zips extension/ into dist/image-saver/stayfile-image-saver-<version>.zip for the Chrome Web Store.
+-// Runs after astro build (astro empties dist first). Only the files Chrome needs go in: no STORE.md, no store/ images.
++// Zips extension/ into dist/image-saver/stayfile-image-saver-<version>.zip for the Chrome Web Store and Edge Add-ons.
++// Runs after astro build (astro empties dist first). Only the files the browser needs go in: no STORE.md, no store/ images.
++// Pro: when extension/pro.js says PRO_ENABLED = true, the zip's manifest gets the Pro permissions and the Pro page.
++// When it is false, neither is in the zip, so a reviewer sees no permission the extension does not use.
+ import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+ import { join } from 'node:path';
+-import { zipSync } from 'fflate';
++import { zipSync, strToU8 } from 'fflate';
+ 
+ const SRC = 'extension';
++const PRO_ONLY = ['pro.html', 'pro-page.js'];
++const proSource = readFileSync(join(SRC, 'pro.js'), 'utf8');
++const pro = /export const PRO_ENABLED = true;/.test(proSource);
+ const manifest = JSON.parse(readFileSync(join(SRC, 'manifest.json'), 'utf8'));
++if (pro) {
++  const extra = JSON.parse(proSource.match(/export const PRO_PERMISSIONS = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));
++  manifest.permissions = [...new Set([...manifest.permissions, ...extra])];
++}
+ const files = {};
+-for (const name of readdirSync(SRC)) if (/\.(json|js|html|css)$/.test(name)) files[name] = readFileSync(join(SRC, name));
++for (const name of readdirSync(SRC)) {
++  if (!/\.(json|js|html|css)$/.test(name)) continue;
++  if (!pro && PRO_ONLY.includes(name)) continue;
++  files[name] = name === 'manifest.json' ? strToU8(JSON.stringify(manifest, null, 2) + '\n') : readFileSync(join(SRC, name));
++}
+ for (const dir of ['icons', 'vendor']) {
+   if (!existsSync(join(SRC, dir))) continue;
+   for (const name of readdirSync(join(SRC, dir))) if (/\.(png|js)$/.test(name)) files[`${dir}/${name}`] = readFileSync(join(SRC, dir, name));
+@@ -16,4 +29,4 @@ const out = join('dist', 'image-saver');
+ mkdirSync(out, { recursive: true });
+ const zip = join(out, `stayfile-image-saver-${manifest.version}.zip`);
+ writeFileSync(zip, zipSync(files, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
+-console.log(`extension: ${zip} (${Object.keys(files).length} files)`);
++console.log(`extension: ${zip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
+diff --git a/test/extension-pro-chrome.test.ts b/test/extension-pro-chrome.test.ts
+new file mode 100644
+index 0000000..3873e71
+--- /dev/null
++++ b/test/extension-pro-chrome.test.ts
+@@ -0,0 +1,109 @@
++// Loads a copy of extension/ with Pro switched on in real Chrome and saves every image on a page as one zip.
++import { describe, test, expect, beforeAll, afterAll } from 'vitest';
++import { createServer, type Server } from 'node:http';
++import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { join, resolve } from 'node:path';
++import { tmpdir } from 'node:os';
++import { unzipSync } from 'fflate';
++import puppeteer, { type Browser, type WebWorker } from 'puppeteer-core';
++
++const CHROME = '/usr/bin/google-chrome';
++const ready = existsSync(CHROME) && existsSync(resolve('extension', 'zip.js'));
++
++describe.skipIf(!ready)('image saver Pro in real Chrome', () => {
++  let browser: Browser;
++  let server: Server;
++  let worker: WebWorker;
++  let base = '';
++  let downloads = '';
++
++  beforeAll(async () => {
++    // A Pro copy: the flag on, a test organization ID, the Pro permissions, and host access granted at install.
++    const ext = mkdtempSync(join(tmpdir(), 'stayfile-pro-'));
++    cpSync(resolve('extension'), ext, { recursive: true });
++    const pro = join(ext, 'pro.js');
++    writeFileSync(pro, readFileSync(pro, 'utf8').replace('PRO_ENABLED = false', 'PRO_ENABLED = true').replace("POLAR_ORG_ID = ''", "POLAR_ORG_ID = 'org_test'"));
++    const mf = JSON.parse(readFileSync(join(ext, 'manifest.json'), 'utf8'));
++    mf.permissions.push('scripting', 'storage');
++    mf.host_permissions = ['<all_urls>'];
++    writeFileSync(join(ext, 'manifest.json'), JSON.stringify(mf));
++
++    browser = await puppeteer.launch({ executablePath: CHROME, headless: true, pipe: true, enableExtensions: [ext], args: ['--no-sandbox', '--disable-dev-shm-usage'] });
++    const page = await browser.newPage();
++    const { big, small } = await page.evaluate(async () => {
++      const make = async (n: number) => {
++        const c = new OffscreenCanvas(n, n);
++        const x = c.getContext('2d')!;
++        x.fillStyle = 'red';
++        x.fillRect(0, 0, n, n);
++        return Array.from(new Uint8Array(await (await c.convertToBlob({ type: 'image/webp' })).arrayBuffer()));
++      };
++      return { big: await make(120), small: await make(20) };
++    });
++    await page.close();
++    server = createServer((req, res) => {
++      if (String(req.url).startsWith('/page')) {
++        res.writeHead(200, { 'content-type': 'text/html' });
++        res.end('<img src="/a/cat.webp"><img src="/b/cat.webp"><img src="/dog.webp"><img src="/a/cat.webp">');
++        return;
++      }
++      res.writeHead(200, { 'content-type': 'image/webp', 'access-control-allow-origin': '*' });
++      res.end(Buffer.from(String(req.url).includes('dog') ? small : big));
++    });
++    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
++    const address = server.address();
++    base = `http://127.0.0.1:${typeof address === 'object' && address ? address.port : 0}`;
++    const target = await browser.waitForTarget((t) => t.type() === 'service_worker' && t.url().endsWith('/background.js'), { timeout: 15000 });
++    worker = (await target.worker())!;
++    downloads = mkdtempSync(join(tmpdir(), 'stayfile-dl-'));
++    const cdp = await browser.target().createCDPSession();
++    await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
++  }, 60000);
++
++  afterAll(async () => {
++    await browser?.close();
++    server?.close();
++  });
++
++  const tabOf = async (url: string) => {
++    const page = await browser.newPage();
++    await page.goto(url);
++    await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete));
++    const id = await worker.evaluate(async (u: string) => (await chrome.tabs.query({ url: u }))[0]?.id, url);
++    return { page, id: id as number };
++  };
++
++  test('without a valid key it opens the Pro page and saves nothing', async () => {
++    await worker.evaluate(() => chrome.storage.local.clear());
++    const { page, id } = await tabOf(`${base}/page1`);
++    expect(await worker.evaluate((t: number, u: string) => (self as any).stayfile.saveAll(t, u), id, `${base}/page1`)).toBe(0);
++    const tabs = await worker.evaluate(async () => (await chrome.tabs.query({})).map((t) => t.url || t.pendingUrl || ''));
++    expect(tabs.some((u: string) => u.endsWith('/pro.html'))).toBe(true);
++    await page.close();
++  }, 30000);
++
++  test('with Pro on, every large image is saved as PNG in one zip', async () => {
++    await worker.evaluate(() => chrome.storage.local.set({ proValid: true, format: 'png', minSize: 100 }));
++    const { page, id } = await tabOf(`${base}/page2`);
++    expect(await worker.evaluate((t: number, u: string) => (self as any).stayfile.saveAll(t, u), id, `${base}/page2`)).toBe(2);
++    let files: string[] = [];
++    for (let i = 0; i < 40 && !files.some((f) => f.endsWith('.zip')); i++) {
++      await new Promise((r) => setTimeout(r, 250));
++      files = readdirSync(downloads);
++    }
++    const zip = files.find((f) => f.endsWith('.zip'));
++    expect(zip).toBeTruthy();
++    const inside = unzipSync(readFileSync(join(downloads, zip!)));
++    expect(Object.keys(inside).sort()).toEqual(['cat-2.png', 'cat.png']);
++    expect([...inside['cat.png'].subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
++    await page.close();
++  }, 30000);
++
++  test('the popup shows the Pro line', async () => {
++    const id = new URL(worker.url()).host;
++    const page = await browser.newPage();
++    await page.goto(`chrome-extension://${id}/popup.html`);
++    await page.waitForFunction(() => !document.getElementById('pro')!.hidden);
++    await page.close();
++  }, 30000);
++});
+diff --git a/test/extension-zip.test.ts b/test/extension-zip.test.ts
+index 6ff29b2..5103504 100644
+--- a/test/extension-zip.test.ts
++++ b/test/extension-zip.test.ts
+@@ -17,4 +17,15 @@ describe.skipIf(!existsSync('dist/index.html'))('extension zip', () => {
+     expect(manifest.description.length).toBeLessThanOrEqual(132);
+     expect(manifest.name.length).toBeLessThanOrEqual(75);
+   });
++
++  test('Pro permissions and the Pro page follow the flag in pro.js', () => {
++    const files = unzipSync(readFileSync(ZIP));
++    const zipped = JSON.parse(new TextDecoder().decode(files['manifest.json']));
++    const proOn = /export const PRO_ENABLED = true;/.test(readFileSync('extension/pro.js', 'utf8'));
++    expect(manifest.permissions).toEqual(['contextMenus', 'downloads']);
++    expect(zipped.permissions.includes('scripting')).toBe(proOn);
++    expect(zipped.permissions.includes('storage')).toBe(proOn);
++    expect('pro.html' in files).toBe(proOn);
++    expect('zip.js' in files).toBe(true);
++  });
+ });
+diff --git a/test/extension-zipjs.test.ts b/test/extension-zipjs.test.ts
+new file mode 100644
+index 0000000..5e2b6f9
+--- /dev/null
++++ b/test/extension-zipjs.test.ts
+@@ -0,0 +1,25 @@
++import { describe, test, expect } from 'vitest';
++import { unzipSync, strFromU8 } from 'fflate';
++// @ts-expect-error plain JS module without types
++import { makeZip, crc32, uniqueName } from '../extension/zip.js';
++
++describe('extension zip writer', () => {
++  test('crc32 matches the known value', () => {
++    expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926);
++  });
++  test('writes a zip any unzip tool reads', () => {
++    const a = new TextEncoder().encode('hello');
++    const b = new Uint8Array(70000).map((_, i) => i % 251);
++    const out = unzipSync(makeZip([{ name: 'a.txt', bytes: a }, { name: 'café.png', bytes: b }]));
++    expect(Object.keys(out)).toEqual(['a.txt', 'café.png']);
++    expect(strFromU8(out['a.txt'])).toBe('hello');
++    expect(out['café.png']).toEqual(b);
++  });
++  test('an empty list is still a valid zip', () => {
++    expect(Object.keys(unzipSync(makeZip([])))).toEqual([]);
++  });
++  test('unique names', () => {
++    const used = new Set<string>();
++    expect(['p.png', 'p.png', 'p.png', 'q.jpg'].map((n) => uniqueName(n, used))).toEqual(['p.png', 'p-2.png', 'p-3.png', 'q.jpg']);
++  });
++});

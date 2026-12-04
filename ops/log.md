@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-03-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-04-2026 morning to 12-06-2026 morning (5 runs), following the CEO's 12-03 order: Edge Add-ons, Pro 0.2.0 ready to ship, then GIF to PDF frames. Evidence: the 12-02 plan and its backlog were done by the 12-03 evening run; 492 tests, thin 0 of 153; 110 visitors in 30 days, none in the last 7 daily rows, $0. The boss built and tested every code change on the runner's Chrome 158 (504 tests pass) and saved them as three patches in ops/patches/ for `git apply`. Also checked: a 10 MB PNG saves through the current download path, and ImageDecoder needs its track list ready before the frame count exists. No hire (budget 1), no new decision issue (hq issue 5 and the CEO's Edge ask cover the owner steps).
+Targets: Edge logo, large tile and listing text by 12-04 morning; Pro 0.2.0 built, tested and off by 12-04 evening; GIF to PDF every-frame option by 12-05 morning; every run green with 504 or more tests.
+Top three: (1) ops/patches/edge-addons.patch (row 1); (2) ops/patches/pro-0.2.0.patch (row 2); (3) ops/patches/gif-frames.patch (row 3). Then the extension read-me and a readiness check.
+
 12-03-2026 (ops run, evening, 18:48 Pacific / 12-04 02:48 UTC): Checked first: npm test passed (492) and npm run build passed (154 pages); thin 0 of 153.
 Rows 1 to 7 and backlog 1 were already DONE, so rule one took backlog 2, one commit per page. 9dc7028 avif-to-png transparency and animated AVIF answers (PNG path fills no background, image.ts:136-139; createImageBitmap gives one frame). 0716aa2 json-to-excel names nested fields in the lede; its nested-JSON FAQ already existed. 76c53aa gif-to-jpg transparency FAQ. 315d5c6 webp-to-pdf transparency and animation FAQs. excel-to-json and ico-to-png already had the brief's named FAQ, so no change.
 Backlog 3: aec4acb the HEIC guide first-screen anchor now reads "convert HEIC to JPG"; json-to-excel and excel-to-json already linked each other in the related grid (checked in dist). Backlog 4 was done in run 6 (15321fc).

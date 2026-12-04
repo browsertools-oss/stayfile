@@ -1,0 +1,174 @@
+diff --git a/extension/STORE.md b/extension/STORE.md
+index 403378c..bfb565c 100644
+--- a/extension/STORE.md
++++ b/extension/STORE.md
+@@ -11,7 +11,7 @@ Zip: dist/image-saver/stayfile-image-saver-0.1.0.zip after `npm run build`, or h
+ 1. Open chrome://extensions, turn on Developer mode, click Load unpacked and pick the unzipped folder.
+ 2. Right-click a photo on any news site and choose Save image as, then PNG.
+ 3. Chrome asks once to allow access to site data. Click Allow.
+-4. The PNG appears in Downloads. Open it.
++4. The PNG appears in Downloads. Open it. Its name should follow the original image (photo.webp gives photo.png). If it is called download.png instead, tell the boss: the test browser on the runner names every download that way, so only a real browser can check this.
+ 5. If the prompt never appears and the help page opens instead, tell the boss (the gesture rule in background.js).
+ 
+ ## Name
+@@ -85,6 +85,101 @@ Tick none of the data types. Certify all three statements: the data is not sold
+ - Screenshots: extension/store/screenshot-1.png to screenshot-5.png, in that order
+ - Small promo tile: extension/store/promo-440x280.png
+ 
+-## Pro (not in 0.1.0)
++## Edge Add-ons
+ 
+-Pro is built but switched off and its permissions are not in the manifest. When the owner has the Polar product and organization ID, the boss plans 0.2.0: Save every image on this page as a zip and a default format, $4 one time.
++The same zip installs in Microsoft Edge. Upload dist/image-saver/stayfile-image-saver-0.1.0.zip in Partner Center (Edge, Create new extension). Partner Center takes the name and the short description from the manifest, so those two need no typing. Everything else, page by page:
++
++Availability: Visibility Public. Markets: all markets.
++
++Properties:
++- Category: Photos. If Photos is not in the list, Productivity.
++- Website: https://stayfile.app/image-saver/
++- Support contact detail: https://stayfile.app/contact/
++- Mature content: leave unticked.
++
++Privacy:
++- Single purpose: the text in the Single purpose section above.
++- Permission justification: the three lines in the Permission justifications section above (contextMenus, downloads, host permission).
++- Are you using remote code: No, I am not using remote code.
++- Data usage: tick none of the data types. Tick all the certification boxes.
++- Privacy policy URL: https://stayfile.app/image-saver/privacy/
++
++Store listing, English (Details for English):
++- Description (Partner Center asks for 250 to 10,000 characters; this is about 1,500):
++
++```
++Right-click any image on a web page and save it as PNG, JPG or WebP.
++
++Many sites now send pictures as WebP or AVIF, which some programs and upload forms still refuse. This extension adds one item to the right-click menu: Save image as, then PNG, JPG or WebP. The picture is converted on your computer and saved to your Downloads folder like any other download.
++
++What it does
++- Saves the image you right-clicked as PNG, JPG or WebP.
++- Reads the images the browser can show: WebP, AVIF, PNG, JPG, GIF and BMP. An animated GIF or WebP is saved as its first frame.
++- JPG has no transparency, so transparent areas turn white in a JPG. PNG and WebP keep them.
++- Names the new file after the original image.
++
++What it does not do
++- It never uploads your images. The conversion runs inside the browser on your computer.
++- No analytics, no tracking, no ads, no affiliate links, and no code loaded from the internet. Everything it runs is in the package you install.
++
++Permissions
++- Context menus: to add Save image as to the right-click menu.
++- Downloads: to save the converted file.
++- Access to site data, asked the first time you use it, not at install: most images are stored on a different server than the page, and the browser only lets the extension read the image you clicked with this permission. You can remove it at any time in the browser's extension settings.
++
++Open source
++The full source is on GitHub: https://github.com/browsertools-oss/stayfile/tree/main/extension
++
++Made by Stayfile, free file tools that run in your browser: https://stayfile.app/
++```
++
++- Extension logo: extension/store/logo-300.png (300 x 300).
++- Small promotional tile: extension/store/promo-440x280.png.
++- Large promotional tile: extension/store/promo-1400x560.png.
++- Screenshots: extension/store/screenshot-1.png to screenshot-5.png (1280 x 800), in that order.
++- YouTube video URL: leave empty.
++- Search terms, seven terms, 19 words in all (the limits are 7 terms, 30 characters each, 21 words), no word used twice:
++  1. save image as png
++  2. webp to jpg
++  3. avif converter
++  4. right click download
++  5. picture format changer
++  6. photo saver
++  7. convert jpeg
++
++Notes for certification (paste on the Submit page):
++
++```
++No account or sign-in is needed. To test: open any web page with photos, right-click a photo, choose Save image as, then PNG. The first time, the browser asks to allow access to site data (an optional host permission, asked on first use instead of at install, because the image can be on any server). Click Allow. The PNG is saved to Downloads, named after the original image. JPG and WebP work the same way. If access is refused, a help page opens and explains why it is needed. The extension sends nothing anywhere and loads no remote code.
++```
++
++## Version 0.2.0 with Pro (paste when Pro ships)
++
++Pro ships only after the owner has the Polar product. Until then nothing in this section is used. To turn Pro on (the boss plans it as one row):
++
++1. In extension/pro.js set `PRO_ENABLED = true`, fill `POLAR_ORG_ID` with the Polar organization ID and `BUY_URL` with the Polar checkout link of the $4 product.
++2. In extension/manifest.json set `"version": "0.2.0"`. Leave its permissions alone: the build adds `scripting` and `storage` to the zip's manifest when Pro is on, and the zip test checks it.
++3. Add the Pro paragraph to /image-saver/ and the license key paragraph to /image-saver/privacy/ (texts below).
++4. `npm run build && npm test`. The zip is dist/image-saver/stayfile-image-saver-0.2.0.zip.
++5. The owner uploads it to both stores and pastes the texts below. Neither new permission shows a warning at install, so people who have 0.1.0 get the update without being asked again.
++
++Description: add this block after the "What it does" list, in both stores.
++
++```
++Pro, $4 once
++- Save every image on this page: right-click an empty part of a page and every picture on it is converted and saved as one zip file.
++- Pick the format for the zip (PNG, JPG or WebP) and leave out small images such as icons with a size filter.
++- Buy and enter your license key from the Pro link in the extension's toolbar window. Saving single images stays free.
++```
++
++New permission justifications, in both stores:
++- scripting: Used only by the Pro item Save every image on this page. After the user picks it, the extension runs one small function in that tab that lists the addresses of the page's images. It reads nothing else on the page and changes nothing.
++- storage: Keeps the Pro license key and the two Pro settings (the format and the smallest image size) on the user's computer.
++
++Data usage: still tick none of the data types. The license key is a code bought from us, not personal data, and it is sent only to the payment provider's key check.
++
++Notes for certification, add: "Pro (Save every image on this page) needs a license key. Test key: <the owner pastes a key made in Polar for the reviewers>."
++
++Text for /image-saver/ (a new section titled "Pro"): "Pro costs $4 once and adds Save every image on this page: right-click an empty part of a page and every picture on it is converted to the format you pick and saved as one zip. A size filter leaves out icons and spacers. Single images stay free."
++
++Text for /image-saver/privacy/ (a new section titled "License key"): "If you buy Pro, the extension sends your license key and our organization ID to Polar, the payment provider, once when you press Check key, to confirm the key is valid. Nothing else is sent: no images, no page addresses, no browsing history. The key and your two Pro settings are kept in the browser's extension storage on your computer."
+diff --git a/extension/store/promo-large.html b/extension/store/promo-large.html
+new file mode 100644
+index 0000000..3d6cf3f
+--- /dev/null
++++ b/extension/store/promo-large.html
+@@ -0,0 +1,19 @@
++<!doctype html>
++<html lang="en">
++<head><meta charset="utf-8"><title>Stayfile Image Saver</title>
++<style>
++  * { box-sizing: border-box; }
++  body { margin: 0; width: 1400px; height: 560px; background: #1d6a3b; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #eef5ec; display: flex; align-items: center; gap: 64px; padding: 0 110px; }
++  svg { width: 300px; height: 300px; flex: none; }
++  .t { font-size: 64px; line-height: 1.15; font-weight: 700; margin: 0 0 20px; }
++  .s { font-size: 32px; line-height: 1.35; margin: 0; }
++</style>
++</head>
++<body>
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#eef5ec"/><rect x="6" y="5" width="20" height="15" rx="2" fill="#1d6a3b"/><circle cx="12" cy="10" r="2" fill="#eef5ec"/><path d="M7 19l6-6 4 4 3-3 5 5z" fill="#eef5ec"/><path d="M16 21v7M12.5 24.5l3.5 3.5 3.5-3.5" fill="none" stroke="#1d6a3b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
++<div>
++  <p class="t">Save image as PNG, JPG or WebP</p>
++  <p class="s">Right-click any picture. Converted on your computer, never uploaded.</p>
++</div>
++</body>
++</html>
+diff --git a/test/extension-assets.test.ts b/test/extension-assets.test.ts
+index 4ab5c0d..43bbad1 100644
+--- a/test/extension-assets.test.ts
++++ b/test/extension-assets.test.ts
+@@ -44,6 +44,27 @@ describe.skipIf(!existsSync(CHROME))('extension images', () => {
+     }
+   }, 120000);
+ 
++  test('store logo 300x300 for Edge Add-ons', async () => {
++    const file = join(EXT, 'store', 'logo-300.png');
++    if (existsSync(file)) return;
++    const svg = readFileSync(join(EXT, 'store', 'icon.svg'), 'utf8');
++    const page = await browser.newPage();
++    await page.setViewport({ width: 300, height: 300 });
++    await page.setContent(`<html><body style="margin:0;background:transparent"><div style="padding:24px;width:252px;height:252px">${svg.replace('<svg ', '<svg width="252" height="252" ')}</div></body></html>`);
++    await page.screenshot({ path: file, omitBackground: true, clip: { x: 0, y: 0, width: 300, height: 300 } });
++    await page.close();
++  }, 60000);
++
++  test('large promo tile 1400x560 for Edge Add-ons', async () => {
++    const file = join(EXT, 'store', 'promo-1400x560.png');
++    if (existsSync(file)) return;
++    const page = await browser.newPage();
++    await page.setViewport({ width: 1400, height: 560 });
++    await page.goto(pathToFileURL(join(EXT, 'store', 'promo-large.html')).href);
++    await page.screenshot({ path: file });
++    await page.close();
++  }, 60000);
++
+   test('promo tile', async () => {
+     const file = join(EXT, 'store', 'promo-440x280.png');
+     if (existsSync(file)) return;
