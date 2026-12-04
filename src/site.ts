@@ -1739,6 +1739,10 @@ export const PAGES: ToolPage[] = [
         q: 'Which frame of an animated GIF is saved?',
         a: 'The first one. The browser gives the page a single still of the GIF, taken from the start of the loop, and the JPG is made from that. The other frames are not read at all.',
       },
+      {
+        q: 'Does the JPG keep transparent areas?',
+        a: 'No. JPG has no transparent color, so every clear pixel is painted white before the file is saved. A logo or sticker cut out on transparency comes out on a white square instead. Use the GIF to PNG page when the picture needs to keep its clear areas or sit on a colored background.',
+      },
       PRIVATE,
     ],
   },
