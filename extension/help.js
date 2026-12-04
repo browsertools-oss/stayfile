@@ -3,6 +3,7 @@ const reason = new URLSearchParams(location.search).get('reason');
 const permission = document.getElementById('permission');
 const failed = document.getElementById('failed');
 if (reason === 'permission') permission.hidden = false;
+else if (reason === 'none') document.getElementById('none').hidden = false;
 else failed.hidden = false;
 
 document.getElementById('allow').addEventListener('click', async () => {

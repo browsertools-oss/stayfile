@@ -19,13 +19,18 @@
 <main>
   <div id="permission" hidden>
     <h1>Allow the extension to read images</h1>
-    <p>Most pictures are stored on a different server than the page you are on. To read one, Chrome needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. You can remove it at any time in Chrome's extension settings.</p>
+    <p>Most pictures are stored on a different server than the page you are on. To read one, your browser needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. You can remove it at any time in your browser's extension settings.</p>
     <p><button type="button" id="allow">Allow access</button></p>
   </div>
   <div id="failed" hidden>
     <h1>This image could not be saved</h1>
-    <p>Some sites block other programs from reading their images, and some pictures are not plain image files (SVG drawings, for example). You can save the picture normally with Chrome's own Save image as, then convert it on stayfile.app, where it is also converted on your computer.</p>
+    <p>Some sites block other programs from reading their images, and some pictures are not plain image files (SVG drawings, for example). You can save the picture normally with your browser's own Save image as, then convert it on stayfile.app, where it is also converted on your computer.</p>
     <p><a href="https://stayfile.app/convert-image/">stayfile.app image converter</a></p>
+  </div>
+  <div id="none" hidden>
+    <h1>No images were saved</h1>
+    <p>Save every image found no picture on this page at least as large as the size in your Pro settings, or none of them could be read. Try a smaller size on the Pro page, or right-click a single image and use Save image as.</p>
+    <p><a href="pro.html">Pro settings</a></p>
   </div>
   <footer><a href="https://stayfile.app/image-saver/">How Stayfile Image Saver works</a></footer>
 </main>
