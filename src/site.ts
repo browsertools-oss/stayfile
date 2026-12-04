@@ -717,6 +717,10 @@ export const PAGES: ToolPage[] = [
         q: 'Do the GIFs lose quality?',
         a: 'They are redrawn as JPG inside the PDF, at high quality. GIFs with few colors or flat shapes can look soft on the edges. Save them as PNG first and use the PNG to PDF page for an exact copy.',
       },
+      {
+        q: 'What happens to transparent areas?',
+        a: 'They turn white. Each GIF is drawn on a white background before it goes into the PDF, so a logo cut out on transparency gets a solid white page behind it.',
+      },
       PRIVATE,
     ],
   },
