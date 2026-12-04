@@ -1125,6 +1125,14 @@ export const PAGES: ToolPage[] = [
         q: 'Is 10-bit or HDR colour kept?',
         a: 'No. The browser draws the AVIF into an 8-bit canvas, so the PNG holds 8 bits per channel and any HDR highlight is mapped down. Most screens and apps show no difference, but a very smooth gradient can band slightly. Size and transparency do carry over.',
       },
+      {
+        q: 'Is transparency kept?',
+        a: 'Yes. The AVIF is drawn onto a canvas that keeps its alpha channel, and the PNG encoder writes that channel into the file. No background colour is filled in for a PNG, so a logo or a cut-out picture keeps its clear areas. Only a JPG export needs white behind the picture, and this page does not make JPGs.',
+      },
+      {
+        q: 'What about animated AVIF?',
+        a: 'Only the first frame is saved. The browser opens the AVIF as a single still picture before the page converts it, so the other frames are left out and the PNG holds one image. If the motion is the point, keep the original AVIF and open it in a viewer that plays animated AVIF.',
+      },
       PRIVATE,
     ],
   },
