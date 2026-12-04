@@ -72,7 +72,7 @@ Every row: start with `npm run build && npm test` and note the counts in the log
 
 | Run | Date | Time | Items |
 |---|---|---|---|
-| 1 | 12-04-2026 | morning | `## Patch spec` with ops/patches/edge-addons.patch: Edge section and 0.2.0 text in extension/STORE.md, the 300x300 logo and the 1400x560 tile. Done: `npm run build && npm test` pass, `extension/store/logo-300.png` and `extension/store/promo-1400x560.png` exist. One commit "Extension: Edge Add-ons kit". |
+| 1 | 12-04-2026 | morning | FIRST, `qa` issue 50, one commit "QA 50: image saver page fixes" (see `## QA 50 fixes`). THEN `## Patch spec` with ops/patches/edge-addons.patch: Edge section and 0.2.0 text in extension/STORE.md, the 300x300 logo and the 1400x560 tile. Done: `npm run build && npm test` pass, `extension/store/logo-300.png` and `extension/store/promo-1400x560.png` exist. One commit "Extension: Edge Add-ons kit". |
 | 2 | 12-04-2026 | evening | `## Patch spec` with ops/patches/pro-0.2.0.patch: Pro 0.2.0 built and switched off (zip.js, Pro page, popup line, save every image, build adds Pro permissions only when on). Done: tests pass with test/extension-pro-chrome.test.ts and test/extension-zipjs.test.ts running, not skipped. One commit "Extension: Pro 0.2.0 ready, switched off". |
 | 3 | 12-05-2026 | morning | `## Patch spec` with ops/patches/gif-frames.patch: the "Every frame as its own page" box on /gif-to-pdf/ and its copy. Done: `grep -c "Every frame as its own page" dist/gif-to-pdf/index.html` is 2 or more, the two gif-to-pdf browser tests pass, `thin: 0`. One commit "GIF to PDF: every frame as its own page". |
 | 4 | 12-05-2026 | evening | `## Readme spec`: extension/README.md and a short "Browser extension" section in README.md. Done: both files committed, every link in them is one of the allowed URLs in the spec. One commit "Extension: source read-me". |
@@ -100,6 +100,16 @@ What each patch does, so your log can say it in a line:
 - edge-addons: STORE.md gets "## Edge Add-ons" (every Partner Center field: category Photos, website, support, privacy answers, the description in browser-neutral words, logo, tiles, screenshots, seven search terms with 19 words, notes for certification) and "## Version 0.2.0 with Pro" (the five steps to turn Pro on, the description block, the scripting and storage reasons, and the texts for /image-saver/ and its privacy page). The owner check gains a file-name step.
 - pro-0.2.0: a page-context menu item "Save every image on this page" (created only when `PRO_ENABLED` is true), `saveAll` in background.js (images at least the chosen size, up to 300, converted, zipped by extension/zip.js, saved as images-<site>.zip), pro.html with the buy link, key check and two settings, the popup's Pro line, a help block for "no images", browser-neutral wording in help.html, and a build that adds `scripting` and `storage` to the zip's manifest and the Pro page to the zip only when Pro is on.
 - gif-frames: a checkbox on /gif-to-pdf/ only, shown only where the browser has ImageDecoder, that decodes every frame (up to 500) to its own page; first frame stays the default; the done line counts pages, not files; lede, description, the animation FAQ and two "more" sentences say so.
+
+## QA 50 fixes
+
+Do these before the patch in row 1. Edit only the files named. `npm run build && npm test` after.
+1. `src/pages/image-saver/privacy/index.astro` line 7: change `Last updated 12-05-2026.` to `Last updated 4 December 2026.`
+2. Same file line 3 and `src/pages/image-saver/index.astro` line 3: delete the unused `import { SITE } ...` line in each (check with Grep that `SITE` appears nowhere else in that file first).
+3. `src/pages/image-saver/index.astro` line 5: change the title to `Stayfile Image Saver: save images as PNG, JPG or WebP`. Keep the description, but remove the word "free" from title and description. Near the top of the page body (first paragraph), add one sentence: `It is not in the Chrome or Edge store yet; the install link will appear here when it is.` No store URL.
+4. `src/components/ToolPage.astro` line 102: add ` (not in the stores yet)` after the link text, i.e. `... <a href="/image-saver/">Stayfile Image Saver extension</a> (not in the stores yet).`
+5. Do NOT delete extension/pro.js: the Pro patch in row 2 builds on it. It is off (`PRO_ENABLED = false`) and the zip leaves it out, so the privacy claim holds. The test claim on the image-saver page was checked: test/extension.test.ts 'saves the PNG through the downloads API' exists.
+6. After the commit, close issue 50: `gh issue close 50 --comment "Fixed in <hash>; pro.js kept, it is off and not in the zip."`
 
 ## Readme spec
 
@@ -149,6 +159,7 @@ Then log: "Edge kit and Pro 0.2.0 ready; waiting on the owner for the Edge accou
 - Run `npm run build` before `npm test`; without `dist/` the thin page, zip and site browser tests skip.
 - The PNGs in extension/ are made by test/extension-assets.test.ts only when missing. After the edge patch, the first `npm test` writes logo-300.png and promo-1400x560.png; stage both by path. Never delete existing PNGs to remake them.
 - The extension folder is plain JavaScript loaded by the browser as it is: no TypeScript, no `import` from node_modules, no inline `<script>` in HTML, no remote URLs in code except the Polar validate address in pro.js.
+- Dates in page copy: use the real date from `TZ=America/Los_Angeles date`, written like 4 December 2026. Never a future date (the 12-05 date on the privacy page was wrong).
 - Morning runs on 12-01 and 12-02 ran past an hour and were marked failed. Commit after every item; keep the log entry short.
 - Read only your row and its spec. Don't re-read all of ops/log.md; the top two entries are enough.
 - site.ts is about 4,200 lines. If you must edit it by hand (only backlog items do), anchor Edits on `slug: '<slug>',` plus the next line. If an Edit fails twice, `git checkout -- src/site.ts` and retry once from a fresh `grep -n`.
