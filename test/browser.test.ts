@@ -443,6 +443,63 @@ describe.skipIf(!ready)('real browser', () => {
     60000,
   );
 
+  // A 4x4 GIF with two frames, red then blue. Each pixel follows a clear code, so every code is 3 bits.
+  function twoFrameGif(): Buffer {
+    const frame = (color: number) => {
+      const codes: number[] = [];
+      for (let i = 0; i < 16; i++) codes.push(4, color);
+      codes.push(5);
+      const bytes: number[] = [];
+      let acc = 0;
+      let bits = 0;
+      for (const c of codes) {
+        acc |= c << bits;
+        bits += 3;
+        while (bits >= 8) { bytes.push(acc & 0xff); acc >>= 8; bits -= 8; }
+      }
+      if (bits) bytes.push(acc & 0xff);
+      return [0x21, 0xf9, 4, 0x04, 10, 0, 0, 0, 0x2c, 0, 0, 0, 0, 4, 0, 4, 0, 0, 2, bytes.length, ...bytes, 0];
+    };
+    const head = [...Buffer.from('GIF89a'), 4, 0, 4, 0, 0x81, 0, 0, 255, 0, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255];
+    return Buffer.from([...head, ...frame(0), ...frame(1), 0x3b]);
+  }
+
+  test.skipIf(!existsSync(join(DIST, 'gif-to-pdf/index.html')))(
+    '/gif-to-pdf/ puts every frame on its own page when asked',
+    async () => {
+      writeFileSync(join(dir, 'two-frames.gif'), twoFrameGif());
+      const { page, errors } = await openWith('/gif-to-pdf/', [join(dir, 'two-frames.gif')]);
+      try {
+        await waitForFiles(page, 1);
+        expect(await page.$eval('#framesWrap', (el) => (el as HTMLElement).hidden)).toBe(false);
+        await page.click('#frames');
+        await clickRun(page, 'Make PDF');
+        expect(await page.$eval('#done', (el) => el.textContent ?? '')).toContain('2-page PDF');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
+  test.skipIf(!existsSync(join(DIST, 'gif-to-pdf/index.html')))(
+    '/gif-to-pdf/ keeps the first frame by default',
+    async () => {
+      writeFileSync(join(dir, 'two-frames.gif'), twoFrameGif());
+      const { page, errors } = await openWith('/gif-to-pdf/', [join(dir, 'two-frames.gif')]);
+      try {
+        await waitForFiles(page, 1);
+        await clickRun(page, 'Make PDF');
+        expect(await page.$eval('#done', (el) => el.textContent ?? '')).toContain('1-page PDF');
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    },
+    60000,
+  );
+
   test(
     '/merge-pdf/ merges two PDFs',
     async () => {

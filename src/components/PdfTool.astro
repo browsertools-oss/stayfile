@@ -93,6 +93,9 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
             <option value="72">Large</option>
           </select>
         </label>
+        {slug === 'gif-to-pdf' && (
+          <label id="framesWrap" hidden><input type="checkbox" id="frames" /> Every frame as its own page</label>
+        )}
       </div>
     )}
     <div class="actions">
@@ -286,6 +289,35 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
     return { bytes: new Uint8Array(await blob.arrayBuffer()), type: 'image/jpeg' };
   }
 
+  // GIF to PDF: every frame of an animated GIF as its own page. ImageDecoder gives each frame fully drawn;
+  // browsers without it never see the checkbox, and the first-frame path stays the default.
+  const frames = $<HTMLInputElement>('frames');
+  if (frames && 'ImageDecoder' in window) $('framesWrap')!.hidden = false;
+  async function gifFrames(f: File): Promise<ImageInput[]> {
+    // @ts-ignore ImageDecoder is not in every TypeScript DOM library yet
+    const dec = new ImageDecoder({ data: await f.arrayBuffer(), type: 'image/gif' });
+    // Wait for the track list first: before it is ready, selectedTrack is null.
+    await dec.tracks.ready;
+    await dec.completed;
+    const count = Math.min(dec.tracks.selectedTrack?.frameCount ?? 1, 500);
+    const out: ImageInput[] = [];
+    for (let i = 0; i < count; i++) {
+      const { image } = await dec.decode({ frameIndex: i });
+      const c = document.createElement('canvas');
+      c.width = image.displayWidth;
+      c.height = image.displayHeight;
+      const x = c.getContext('2d')!;
+      x.fillStyle = '#fff';
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(image, 0, 0);
+      image.close();
+      const blob: Blob = await new Promise((r, j) => c.toBlob((b) => (b ? r(b) : j(new Error('Could not convert image.'))), 'image/jpeg', 0.92));
+      out.push({ bytes: new Uint8Array(await blob.arrayBuffer()), type: 'image/jpeg' });
+    }
+    dec.close();
+    return out;
+  }
+
   // Every save goes through here so the done panel can offer it again and pass it on.
   let last: { data: Uint8Array; name: string; type: string; count: number } | null = null;
   const put = (data: Uint8Array, name: string, type: string, count = 1) => { last = { data, name, type, count }; save(data, name, type); };
@@ -384,12 +416,14 @@ const action = { 'pdf-merge': 'Merge PDFs', 'pdf-split': split === 'extract' ? '
         const imgs: ImageInput[] = [];
         for (const [i, it] of items.entries()) {
           status.textContent = `Reading image ${i + 1} of ${items.length}…`;
-          imgs.push(await asPdfImage(it.file));
+          const isGif = it.file.type === 'image/gif' || /\.gif$/i.test(it.file.name);
+          if (frames?.checked && isGif && 'ImageDecoder' in window) imgs.push(...(await gifFrames(it.file)));
+          else imgs.push(await asPdfImage(it.file));
         }
         status.textContent = 'Building PDF…';
         const out = await imagesToPdf(imgs, size, size === 'fit' ? 0 : margin);
         put(out, items.length === 1 ? `${name}.pdf` : `${name}-and-${items.length - 1}-more.pdf`, pdf);
-        done = `Made a ${items.length}-page PDF (${formatBytes(out.length)}).`;
+        done = `Made a ${imgs.length}-page PDF (${formatBytes(out.length)}).`;
       }
       const secs = (performance.now() - t0) / 1000;
       status.textContent = '';

@@ -697,21 +697,21 @@ export const PAGES: ToolPage[] = [
     preset: { accept: 'image/gif,.gif' },
     title: 'GIF to PDF converter that works in your browser',
     h1: 'Convert GIF to PDF',
-    lede: 'Make one PDF from GIF images, one per page. Only the first frame of an animated GIF is kept, since PDF can hold a picture but not the animation.',
-    description: 'Convert GIF images to a PDF in your browser, one per page. Animated GIFs keep their first frame. Your files are never uploaded.',
+    lede: 'Make one PDF from GIF images, one per page. An animated GIF gives its first frame, or tick Every frame as its own page to turn the whole animation into pages.',
+    description: 'Convert GIF images to a PDF in your browser. Keep the first frame, or put every frame of an animated GIF on its own page. Never uploaded.',
     more: {
       h2: 'What ends up in the PDF from a GIF',
       paras: [
-        'A GIF is neither a JPG nor a PNG, so each one is decoded first, the first frame is drawn on a white background and re-encoded as a JPG at quality 0.92. That JPG is what is placed in the PDF. Only files that are already real JPG or PNG bytes get embedded as they are; everything else goes through the redraw.',
+        'A GIF is neither a JPG nor a PNG, so each one is decoded first, the first frame (or every frame, when the box is ticked) is drawn on a white background and re-encoded as a JPG at quality 0.92. That JPG is what is placed in the PDF. Only files that are already real JPG or PNG bytes get embedded as they are; everything else goes through the redraw.',
         'The default page matches the picture\'s own size. Pick A4 or Letter and wide pictures turn the page landscape, with the image fitted inside the margins and never enlarged. Margins default to medium and can be set to none, small or large. Pages come one to an image, in the order shown in the list.',
-        'The animation is dropped with everything except the first frame, and transparency comes out white, so a GIF cut out on transparency gets a solid page background. If the picture is a logo that has to stay exact, convert it to PNG first and use the PNG to PDF page, which embeds the pixels unchanged.',
+        'Unless you tick Every frame as its own page, the animation is dropped except for its first frame. Transparency comes out white either way, so a GIF cut out on transparency gets a solid page background. If the picture is a logo that has to stay exact, convert it to PNG first and use the PNG to PDF page, which embeds the pixels unchanged.',
       ],
     },
     steps: ['Drop in your .gif files.', 'Put them in order and pick a page size and margin.', 'Click Make PDF and save it.'],
     faq: [
       {
         q: 'What happens to the animation?',
-        a: 'It is dropped. Each GIF keeps only its first frame as a picture in the PDF. To keep the motion, use the GIF file itself.',
+        a: 'By default each GIF keeps only its first frame. Tick Every frame as its own page and each frame becomes a page, in order, up to 500 frames a GIF. The box shows in browsers that can read GIF frames one at a time, such as current Chrome and Edge; elsewhere the first frame is used.',
       },
       {
         q: 'Do the GIFs lose quality?',
