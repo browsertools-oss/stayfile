@@ -2963,7 +2963,7 @@ export const PAGES: ToolPage[] = [
     blurb: 'Save JSON rows as an .xlsx workbook',
     title: 'JSON to Excel converter: save JSON as XLSX online',
     h1: 'Convert JSON to Excel',
-    lede: 'Turn a JSON array or an API response into an Excel workbook. Each key becomes a column heading, and numbers stay numbers so you can sum them in Excel.',
+    lede: 'Turn a JSON array or an API response into an Excel workbook. Each key becomes a column heading, nested fields become columns like address.city, and numbers stay numbers so you can sum them in Excel.',
     description: 'Convert JSON to Excel .xlsx in your browser. Nested fields become columns and numbers stay numbers. Nothing leaves your device.',
     more: {
       h2: 'What the workbook looks like',
