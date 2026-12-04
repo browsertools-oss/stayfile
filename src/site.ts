@@ -639,6 +639,14 @@ export const PAGES: ToolPage[] = [
         q: 'What page size does the PDF use?',
         a: 'By default the page matches the image, so it has the same width and height as the WebP and no white border. Pick A4 or Letter if you need a standard sheet: the image is fitted inside with margins and never enlarged, and a wide picture turns the page landscape. The margins can be set to none, small, medium or large.',
       },
+      {
+        q: 'What happens to transparent areas?',
+        a: 'They turn white. The WebP is stored in the PDF as a JPG, and JPG has no alpha channel, so every clear pixel is filled with white before the page is written. If the picture needs its transparency, convert the WebP to PNG first and use the PNG to PDF page, which keeps the file as it is.',
+      },
+      {
+        q: 'Does an animated WebP keep its animation?',
+        a: 'No. The decoder gives the page one still frame, and that frame becomes the page in the PDF. The other frames are never read. Keep the animated file as it is if you need the motion, and use this page only for pictures that stand still.',
+      },
       PRIVATE,
     ],
   },
