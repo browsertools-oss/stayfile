@@ -101,6 +101,10 @@ More format pairs are on the home page.
 - [Telegram chat to Excel](https://stayfile.app/telegram-chat-to-excel/): Every message of a Telegram export as a row
 - [Telegram chat to PDF](https://stayfile.app/telegram-chat-to-pdf/): A printable copy of a Telegram chat, photos included
 
+## Browser extension
+
+The [Stayfile Image Saver](https://stayfile.app/image-saver/) is a Chrome and Edge extension that saves the image you right-click as PNG, JPG or WebP, converted on your computer. Its source and store text are in [`extension/`](extension/).
+
 ## Guides
 
 All the guides are at https://stayfile.app/guides/. The chat and fitness guides:
