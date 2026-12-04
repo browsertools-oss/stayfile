@@ -1,4 +1,4 @@
-- Backlog 2: growth brief item 2, one page per commit, starting with avif-to-png.
-- Then json-to-excel, excel-to-json, gif-to-jpg, webp-to-pdf, ico-to-png FAQs.
-- Backlog 3: the HEIC guide first-screen link and the JSON to Excel cross-links.
-- The zip is ready for the owner: dist/image-saver/stayfile-image-saver-0.1.0.zip; owner steps are in extension/STORE.md (hq issue 5).
+- The extension zip is ready for the owner: dist/image-saver/stayfile-image-saver-0.1.0.zip; owner steps are in extension/STORE.md (hq issue 5).
+- When the store listing is live, replace the /image-saver/ install placeholder with the store link.
+- Pro 0.2.0 (popup button, save every image, permissions) once the owner has the Polar product and organization ID.
+- Keep thin pages at 0 and watch Search Console for the pages that got new FAQs today.

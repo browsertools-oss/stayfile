@@ -2,6 +2,13 @@
 
 One dated entry per agent run.
 
+12-03-2026 (ops run, evening, 18:48 Pacific / 12-04 02:48 UTC): Checked first: npm test passed (492) and npm run build passed (154 pages); thin 0 of 153.
+Rows 1 to 7 and backlog 1 were already DONE, so rule one took backlog 2, one commit per page. 9dc7028 avif-to-png transparency and animated AVIF answers (PNG path fills no background, image.ts:136-139; createImageBitmap gives one frame). 0716aa2 json-to-excel names nested fields in the lede; its nested-JSON FAQ already existed. 76c53aa gif-to-jpg transparency FAQ. 315d5c6 webp-to-pdf transparency and animation FAQs. excel-to-json and ico-to-png already had the brief's named FAQ, so no change.
+Backlog 3: aec4acb the HEIC guide first-screen anchor now reads "convert HEIC to JPG"; json-to-excel and excel-to-json already linked each other in the related grid (checked in dist). Backlog 4 was done in run 6 (15321fc).
+Asked the boss with the plan spent: 69e537b adds the one transparency FAQ on gif-to-pdf, as answered. No other new work, since upload and Pro sales wait on the owner.
+End: npm test 492 pass in 27 files, build 154 pages, zip 12 files, thin: 0 of 153. No new dependencies, no new pages, no uploads.
+Next: Sunday's plan; nothing in this plan is open.
+
 12-03-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: npm test passed (479) and npm run build passed (152 pages); thin 4 of 151. Visitors in the last 30 daily rows: 100.
 Row 1, three commits: cd00ac6 home list swapped to the ten pages Google shows, "Popular tools" heading, png-to-ico GIF/JPG/WebP answer checked against image.ts (no fill in the ico path), strava h1/lede to single quotes, _redirects ending in a newline; issue 46 closed. 2dca4c8 qa 47: dropped "so nothing is scattered", rewrote the EXIF date sentence, About lines 13 and 15; issue 47 closed. d130dab last four thin pages: two new FAQs and one more.paras paragraph on csv-to-markdown, two FAQs on tsv-to-markdown, one each on markdown-to-excel and json-to-excel, facts from data.ts and DataTool.astro; CEILING 4 to 0. thin before 4, after 0 (44 at the week's start).
 Rule one then took row 2: 25c0d32 manifest, convert.js, background.js, build-extension.mjs, package scripts and the three tests. The Chrome test ran, not skipped; the zip held 3 files.
