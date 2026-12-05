@@ -78,8 +78,8 @@ This week's targets and how to check them:
 
 | Row | Date | Run | Items |
 |---|---|---|---|
-| 1 | 12-05-2026 | morning | (a) `## QA 53 fixes`, one commit "QA 53: image saver page and GIF to PDF text". (b) `## Store text 12-04`, one commit "Image saver: store text from the 12-04 brief". Done: `npm run build && npm test` pass, `thin: 0`, issue 53 closed. Foreman 12-05: checked the files; the second notice (`<h2>Install</h2>` at line 24 of image-saver/index.astro) and the checkbox label (PdfTool.astro line 97) are as described. Start with (a), commit, then (b). |
-| 2 | 12-05-2026 | evening | `## H2 skeleton`: extension-heic/ with manifest, background.js, the vendor copy, the build script, a unit test. Done: build prints `heic extension: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip (6 files)` and `test/extension-heic.test.ts` passes. One commit "HEIC extension: package, toolbar button and build". |
+| 1 | 12-05-2026 | morning | (a) `## QA 53 fixes`, one commit "QA 53: image saver page and GIF to PDF text". DONE d3c1833 (b) `## Store text 12-04`, one commit "Image saver: store text from the 12-04 brief". DONE 07d779b Done: `npm run build && npm test` pass, `thin: 0`, issue 53 closed. Foreman 12-05: checked the files; the second notice (`<h2>Install</h2>` at line 24 of image-saver/index.astro) and the checkbox label (PdfTool.astro line 97) are as described. Start with (a), commit, then (b). |
+| 2 | 12-05-2026 | evening | `## H2 skeleton`: extension-heic/ with manifest, background.js, the vendor copy, the build script, a unit test. Done: build prints `heic extension: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip (6 files)` and `test/extension-heic.test.ts` passes. One commit "HEIC extension: package, toolbar button and build". DONE a07f104 |
 | 3 | 12-06-2026 | morning | `## H3 converter`: heic.js, zip.js, convert.html, convert.js, and the Chrome test. Done: `test/extension-heic-chrome.test.ts` runs (not skipped) and its JPG and PNG cases pass. One commit "HEIC extension: convert to JPG, PNG or WebP". |
 | 4 | 12-06-2026 | evening | `## H4 zip and errors`: download all as one zip, messages for files that are not HEIC or are damaged, "3 of 20" progress. Done: three more Chrome cases pass. One commit "HEIC extension: zip of all photos and clear errors". |
 | 5 | 12-07-2026 | morning | `## H5 images`: icon.svg, icons, five screenshot pages, two promo tiles, logo, all made by `test/extension-heic-assets.test.ts`. Done: the PNGs exist and the manifest has the icons. One commit "HEIC extension: icons and store images". |
@@ -479,7 +479,7 @@ Check every internal link exists (the guides test does). Commit the guide and si
 
 1. Ask the boss once, with what you finished and the test count. Already decided, so don't ask: Pro stays off, no store URLs, no new tool pages.
 2. HEIC extension help text: under the drop zone in convert.html, a `<details>` "Where are my iPhone photos?" with three lines: AirDrop or cable to a computer; iCloud Photos on the web downloads; the Transfer to Mac or PC setting (facts from G1). One commit.
-3. /heic-to-jpg/ FAQ in src/site.ts: one new FAQ "Can I convert HEIC without internet?" answering with the extension (not in the store yet) and that the page itself needs the connection only to load the decoder the first time. One commit.
+3. /heic-to-jpg/ FAQ in src/site.ts: one new FAQ "Can I convert HEIC without internet?" answering with the extension (not in the store yet) and that the page itself needs the connection only to load the decoder the first time. One commit. DONE 6ed4423
 
 ## Rules
 

@@ -1,5 +1,4 @@
-- New plan for 12-05-2026 to 12-11-2026 is in ops/week-plan.md (14 rows). The 12-05 morning run is row 1; don't ask the boss first, the plan answers it.
-- Row 1 (a): `## QA 53 fixes`: one store notice on /image-saver/, shorter GIF to PDF lede and first paragraph, "(up to 500 frames a GIF)" by the checkbox; the privacy date stays. Close issue 53 with the comment in the spec.
-- Row 1 (b): `## Store text 12-04`: image saver summary with AVIF (118 characters), "It collects no data" as the second description paragraph in both the Chrome and Edge blocks, search term 5 becomes "picture type changer", and a rate line in the popup kept hidden by an empty RATE_URL.
-- Each item: `npm run build && npm test`, `thin: 0`, image saver still "(14 files, Pro off)", one commit by path.
-- If time is left, take row 2 (`## H2 skeleton`, the HEIC extension package and build). Never set PRO_ENABLED, never write a store URL.
+- Row 3 (12-06 morning): `## H3 converter`: heic.js, zip.js, convert.html, convert.css, convert.js and `test/extension-heic-chrome.test.ts`; the Chrome test must run, not skip, and its JPG and PNG cases pass.
+- Row 4 (12-06 evening): `## H4 zip and errors`: download all as one zip, clear messages for files that are not HEIC or are damaged, "3 of 20" progress, three more Chrome cases.
+- Then rows 5 to 7: icons and five store screenshots plus tiles, `extension-heic/STORE.md` for Chrome and Edge, and /heic-to-jpg-extension/ with its privacy page.
+- Every item: build then test, thin 0, one commit by path. Never set PRO_ENABLED, never write a store URL, the HEIC extension stays permission-free.
