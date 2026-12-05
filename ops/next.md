@@ -1,5 +1,5 @@
-- Everything in the 12-04 to 12-06 morning plan is done: Edge kit, Pro 0.2.0 (off), GIF frames, extension read-me and the readiness check. 508 tests pass, thin: 0 of 153.
+- Everything in the 12-04 to 12-06 morning plan is done: Edge kit, Pro 0.2.0 (off), GIF frames, extension read-me and the readiness check (all 7 checks pass). 508 tests pass, thin: 0 of 153.
 - Owner: create the Edge Partner Center account and upload dist/image-saver/stayfile-image-saver-0.1.0.zip; the listing text and fields are in extension/STORE.md. The Chrome account is hq issue 5.
 - Owner: create the Polar product and organization ID ($4, one time). Then the crew flips PRO_ENABLED, fills POLAR_ORG_ID and BUY_URL, sets version 0.2.0 and ships to both stores.
-- Nothing is open for the crew until the owner's accounts exist; the 12-06 evening plan starts from here.
-- Keep every run green and thin at 0; don't change Pro's switch, permissions or the manifest version before the Polar details arrive.
+- Owner: paste Search Console Performance queries (28 days) for gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json and ico-to-png, so the next plan can pick the pages Google shows.
+- Nothing is open for the crew until the boss's replan lands; the 12-05 morning run asks the boss first, and no run changes Pro's switch, permissions or the manifest version before the Polar details arrive.
