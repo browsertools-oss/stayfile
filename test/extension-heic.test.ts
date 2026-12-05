@@ -1,9 +1,37 @@
 import { describe, test, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { unzipSync } from 'fflate';
+// @ts-expect-error plain JS module without types
+import { isHeic, outName, decodeHeic } from '../extension-heic/heic.js';
+
+async function lib() {
+  const m = await import('libheif-js/libheif-wasm/libheif-bundle.mjs');
+  const mod = m.default();
+  await mod.ready;
+  return mod;
+}
 
 const manifest = JSON.parse(readFileSync('extension-heic/manifest.json', 'utf8'));
 const ZIP = `dist/heic-to-jpg-extension/stayfile-heic-to-jpg-${manifest.version}.zip`;
+
+describe('heic helpers', () => {
+  test('keeps the photo name and swaps the extension', () => {
+    expect(outName('IMG_0042.HEIC', 'jpg')).toBe('IMG_0042.jpg');
+    expect(outName('a.b.heic', 'png')).toBe('a.b.png');
+    expect(outName('', 'jpg')).toBe('photo.jpg');
+  });
+
+  test('spots HEIC files by type or name', () => {
+    expect(isHeic({ name: 'x.HEIF', type: '' })).toBe(true);
+    expect(isHeic({ name: 'x.jpg', type: 'image/jpeg' })).toBe(false);
+  });
+
+  test('decodes a real HEIC to RGBA pixels', async () => {
+    const px = await decodeHeic(await lib(), new Uint8Array(readFileSync('test/fixtures/sample.heic')));
+    expect(px.width).toBe(64);
+    expect(px.height).toBe(48);
+  });
+});
 
 describe('extension-heic manifest', () => {
   test('asks for no permissions and fits the store limits', () => {
