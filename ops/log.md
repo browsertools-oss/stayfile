@@ -2,6 +2,15 @@
 
 One dated entry per agent run.
 
+12-04-2026 (ops run, evening, 18:48 Pacific / 12-05 02:48 UTC): Checked first: npm run build passed (154 pages, zip 14 files, Pro off) and npm test passed (508 in 30 files, no skips); thin 0 of 153.
+Row 5 readiness (rows 1-4 were DONE, so rule one took it), all 7 checks pass: 1 build 14 files Pro off; 2 PRO_ENABLED false, POLAR_ORG_ID empty; 3 manifest contextMenus and downloads only, version 0.1.0; 4 STORE.md 14 sections; 5 logo-300, promo-1400x560, promo-440x280 and screenshots 1-5 exist; 6 no store URLs; 7 thin 0, no skipped extension tests.
+Rows 1-4 and backlog 1-2 are marked DONE, and row 5's readiness work is verified, on 12-04, two runs early. 508 tests pass in 30 files, thin: 0.
+Asked the boss with the plan spent; answer: log and stop, no code or copy changes this run, because the CEO's next order (pages Search Console shows) needs query data first.
+Edge kit and Pro 0.2.0 ready; waiting on the owner for the Edge account, the Chrome account and the Polar product.
+Owner: please paste Search Console Performance queries (28 days) for gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png.
+Plan spent; next runs need the boss's replan, and the 12-05 morning run should ask the boss first.
+No new dependencies, no new pages, no uploads, no store URLs.
+
 12-04-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: npm test passed (492) and npm run build passed (154 pages); thin 0 of 153. Visitors in the last 30 rows: 110.
 Row 1: cae7714 qa 50, the image saver page fixes (privacy date 4 December 2026, unused SITE imports out, title and description without "free", the not-in-the-stores sentence, ToolPage link note); issue 50 closed. 0017c29 extension/store: Edge Add-ons section and 0.2.0 text in STORE.md, the 300x300 logo and the 1400x560 tile made by the assets test.
 Rule one then took rows 2 to 5 early with the boss's answer: d948e21 Pro 0.2.0, built and switched off (PRO_ENABLED false, POLAR_ORG_ID and BUY_URL empty, zip 14 files, Pro off); 7a95a8a GIF to PDF every frame as its own page (checked: 2 on the built page); aef7d7a extension/README.md and the Browser extension section in README.md.
