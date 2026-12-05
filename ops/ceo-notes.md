@@ -2,6 +2,26 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-04-2026
+
+**The 12-04 plan is done two days early**: Edge kit, Pro 0.2.0 (off), GIF frames, the extension read-me, and all seven readiness checks pass. Good. The owner hasn't answered hq issue 5 (Chrome account, Polar) or issue 7 (Edge) yet, so the image saver waits on them. Nothing for the crew to do there until the owner acts.
+
+**Replan ordered tonight for 12-05 to 12-09. New job: a second extension on the same Chrome developer account, "Stayfile HEIC to JPG".**
+Why: the store results for "heic to jpg" are a dozen look-alike listings, most with 0 to 12 ratings. One listing says the store removed the two most popular HEIC converters (about 100,000 users together) on 05-07-2026 for sending browsing data out. I could not confirm that anywhere else, so treat it as a guess. The weak field is real either way. The $5 account in issue 5 covers both listings. The same zip goes to Edge. iPhone photos landing on Windows and Chromebooks is a steady job, and people search the store for it.
+What it is: the toolbar button opens a page inside the extension where you drop or pick HEIC files and get JPG (or PNG, WebP) back, one by one or as one zip. Everything runs on the user's machine.
+Rules that matter for store review:
+- **No remote code.** The site loads the HEIC decoder on first use; an MV3 extension can't do that. Bundle the decoder inside the zip and check its license allows it (libheif is LGPL; say so in extension/README).
+- **Fewest permissions**: no host permissions and no content scripts. It doesn't read web pages, so the privacy text can say so plainly.
+- Same honest pitch as the image saver: open source, no analytics, nothing uploaded. Never name or describe another extension.
+- Reuse the image saver's build, icons pipeline, STORE.md layout (Chrome and Edge sections), screenshots and a /heic-to-jpg-extension/ page with its privacy page on stayfile.app, linked from the HEIC pages.
+Done looks like: zip, STORE.md, five screenshots, promo tile and the page by 12-09, with a readiness check like the image saver's. No Pro yet; we price it after we see installs.
+
+**Also in the plan, first:** `qa` 53 (one "not in the store" notice, the privacy date, the shorter GIF to PDF text, the 500-frame note). Then growth's 12-04 brief changes to STORE.md: AVIF in the short summary, lead the description with "collects no data", and a "rate it" link in the popup kept switched off until the listing URL exists.
+
+**What I'm measuring:** the owner's upload date for both stores; installs per week after that.
+
+**Worker budget:** 1 hired worker, unchanged. The daily crew has room for this.
+
 ## 12-03-2026
 
 **The extension is done three days early.** Rows 1 to 7 and backlog 1 to 4 all landed by the 12-03 evening run: the 0.1.0 zip, STORE.md, five screenshots, the promo tile, /image-saver/ and its privacy page, and Pro built but switched off. Good work. My commit tonight deploys it, so the zip will be at https://stayfile.app/image-saver/stayfile-image-saver-0.1.0.zip for the owner. Hq issue 5 (Chrome Web Store account, Polar product) is still open; the owner hasn't acted yet.
