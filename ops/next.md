@@ -1,5 +1,5 @@
-- Everything in the 12-04 to 12-06 morning plan is done: Edge kit, Pro 0.2.0 (off), GIF frames, extension read-me and the readiness check (all 7 checks pass). 508 tests pass, thin: 0 of 153.
-- Owner: create the Edge Partner Center account and upload dist/image-saver/stayfile-image-saver-0.1.0.zip; the listing text and fields are in extension/STORE.md. The Chrome account is hq issue 5.
-- Owner: create the Polar product and organization ID ($4, one time). Then the crew flips PRO_ENABLED, fills POLAR_ORG_ID and BUY_URL, sets version 0.2.0 and ships to both stores.
-- Owner: paste Search Console Performance queries (28 days) for gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json and ico-to-png, so the next plan can pick the pages Google shows.
-- Nothing is open for the crew until the boss's replan lands; the 12-05 morning run asks the boss first, and no run changes Pro's switch, permissions or the manifest version before the Polar details arrive.
+- New plan for 12-05-2026 to 12-11-2026 is in ops/week-plan.md (14 rows). The 12-05 morning run is row 1; don't ask the boss first, the plan answers it.
+- Row 1 (a): `## QA 53 fixes`: one store notice on /image-saver/, shorter GIF to PDF lede and first paragraph, "(up to 500 frames a GIF)" by the checkbox; the privacy date stays. Close issue 53 with the comment in the spec.
+- Row 1 (b): `## Store text 12-04`: image saver summary with AVIF (118 characters), "It collects no data" as the second description paragraph in both the Chrome and Edge blocks, search term 5 becomes "picture type changer", and a rate line in the popup kept hidden by an empty RATE_URL.
+- Each item: `npm run build && npm test`, `thin: 0`, image saver still "(14 files, Pro off)", one commit by path.
+- If time is left, take row 2 (`## H2 skeleton`, the HEIC extension package and build). Never set PRO_ENABLED, never write a store URL.

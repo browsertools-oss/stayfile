@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-04-2026 (Weekly plan, replan): The boss (Opus) wrote ops/week-plan.md for 12-05-2026 morning to 12-11-2026 evening (14 runs), following the CEO's 12-04 order (a second extension, Stayfile HEIC to JPG, ready by 12-09; 1 hired worker allowed, none hired). Evidence: the 12-03 plan was done in two runs; the last five runs all succeeded; 508 tests, thin 0 of 153; 110 visitors in 30 days, 0 in the last 10 rows, $0 earned; shared credit about $9.45 left. Checked libheif-js 1.23.5: inlined WebAssembly, no eval, so it runs in an MV3 page with 'wasm-unsafe-eval' and no remote code.
+Targets: HEIC extension converts a real HEIC in a Chrome test by 12-06 evening; store kit (STORE.md, 5 screenshots, tiles, logo) by 12-07 evening; /heic-to-jpg-extension/ and its privacy page by 12-08 evening; readiness all pass by 12-09 morning.
+Top three items: (1) QA 53 and growth's store text for the image saver (row 1); (2) the HEIC converter with zero permissions and its Chrome tests (rows 2 to 4); (3) its store kit and page (rows 5 to 7). Cut: HEIC Pro, Firefox, new tool pages, Search Console page work without query data, growth's search term swap (it repeats words).
+
 12-04-2026 (ops run, evening, 18:48 Pacific / 12-05 02:48 UTC): Checked first: npm run build passed (154 pages, zip 14 files, Pro off) and npm test passed (508 in 30 files, no skips); thin 0 of 153.
 Row 5 readiness (rows 1-4 were DONE, so rule one took it), all 7 checks pass: 1 build 14 files Pro off; 2 PRO_ENABLED false, POLAR_ORG_ID empty; 3 manifest contextMenus and downloads only, version 0.1.0; 4 STORE.md 14 sections; 5 logo-300, promo-1400x560, promo-440x280 and screenshots 1-5 exist; 6 no store URLs; 7 thin 0, no skipped extension tests.
 Rows 1-4 and backlog 1-2 are marked DONE, and row 5's readiness work is verified, on 12-04, two runs early. 508 tests pass in 30 files, thin: 0.
