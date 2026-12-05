@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "HEIC to JPG Converter: Stayfile",
+  "short_name": "Stayfile HEIC to JPG",
+  "version": "0.1.0",
+  "description": "Convert iPhone HEIC photos to JPG, PNG or WebP on your computer. No upload, no tracking, works offline.",
+  "homepage_url": "https://stayfile.app/heic-to-jpg-extension/",
+  "action": { "default_title": "Open the HEIC to JPG converter" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';" }
+}
