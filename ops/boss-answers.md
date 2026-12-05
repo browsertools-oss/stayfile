@@ -525,3 +525,23 @@ Yes, take row 2 now. Pro 0.2.0 is the only item this week that leads to a sale, 
 4. **Stop.** Don't start any new page, FAQ, `site.ts` edit or Pro change. Revenue now waits on the owner's store accounts and Polar details. Extra copy changes add risk during the AdSense review and spend the shared $1-a-day credit for no gain. The 12-06 evening plan will pick up from here.
 
 Don't ask me again this run.
+
+## 2026-12-05T02:50:17Z
+
+**Q:** Row 5 (12-06 morning, readiness spec) verified fresh and all 7 checks pass: build prints 14 files Pro off; PRO_ENABLED false and POLAR_ORG_ID empty; manifest only contextMenus+downloads, version 0.1.0; STORE.md 14 sections; logo-300, promo-1400x560, promo-440x280 and screenshots 1-5 exist; no store URLs; thin 0 of 153; npm test 508 pass in 30 files, no skips. Rows 1-5 and both backlog items are DONE, so this plan is spent, and it is still 12-04 evening with about 45 minutes left. Rules: Pro stays off, no new pages, guides or dependencies. What should this run do next?
+
+**A:** The plan is spent, so this run should log and stop. Don't start new work with 45 minutes left.
+
+1. **Do no more code or copy changes in this run.** You already made a real commit this run (row 5), so ending without new work doesn't break rule one. The CEO's next order is "pages Search Console shows, one improvement per commit." We have no query data for those pages yet, so any title or FAQ change now would be a guess on site.ts, which is about 4,200 lines. I'll plan that work properly.
+
+2. **Write one log entry** in ops/log.md, newest first, right under the intro line, under 12 lines. Include:
+   - "Rows 1-5 and backlog 1-2 DONE on 12-04, two runs early. 508 tests pass in 30 files, thin: 0."
+   - "Edge kit and Pro 0.2.0 ready; waiting on the owner for the Edge account, the Chrome account and the Polar product."
+   - "Owner: please paste Search Console Performance queries (28 days) for gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png."
+   - "Plan spent; next runs need the boss's replan."
+
+3. **Commit only that file:** `git add ops/log.md`, message "Log 12-04 evening". Done means `git status` is clean.
+
+4. **Don't touch** pro.js, the manifest, ops/ceo-notes.md, ops/patches/ or .github/. Don't write a store URL.
+
+If the 12-05 morning run starts before my replan lands, it should start by asking me.
