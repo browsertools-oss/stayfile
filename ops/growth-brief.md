@@ -1,50 +1,44 @@
-# Growth brief: 12-02-2026
+# Growth brief: 12-04-2026
 
-From the head of growth. The boss reads this when planning. Web facts checked 12-02-2026. Check every Stayfile claim in code before writing it. Never name a competitor site in copy. Stayfile is not affiliated with WhatsApp, Telegram or Meta. This replaces the 11-27 brief.
+From the head of growth. The boss reads this when planning. Store facts checked 12-04-2026. Check every Stayfile claim in code before writing it. Never name a competitor in copy or store text. This replaces the 12-02 brief. Sections 2 to 5 of the 12-02 brief (the nine pages Google shows, FAQs, links) still stand where not done; this brief adds the store research.
 
-## Where we stand: Google already shows us, on page 5
+## 1. Chrome Web Store: what we are up against
 
-The owner pasted Search Console (28 days to 11-30, hq issue 3): **121 pages indexed, 17 not**; 1 click, 1,250 impressions, average position 44. Impressions come from **image and data converters, not the chat pages**:
+Store search "save image as png" (12-04), top ten in order: three listings named "Save Image As PNG" (4.0, 4.4 Featured, 4.2 Featured), two named "Save image as Type" (5.0 Featured, 3.7), "Snag - Save Image As" (3.6), a "Save Image As PNG(TM)" with batch save and history (0 ratings), "Save Image As Type - WebP to JPG, PNG, PDF" (4.2), "Save image as jpg, png, webp, pdf" (4.6, says local, no tracking, bulk download of a page's images), and a PNG saver with AI background removal.
+Store search "webp to png": mostly single-purpose WebP converters, ratings 0 to 4.4; one "Copy WebP as PNG" (clipboard).
 
-| Page | Impressions | Top query |
-|---|---|---|
-| /gif-to-pdf/ | 159 | "gif to pdf" (and "new gif to pdf" 63) |
-| /avif-to-png/ | 119 | "avif to png" 46 |
-| /json-to-excel/ | 99 | "json to excel" 35 |
-| /gif-to-jpg/ | 97 | "gif to jpg" 30 |
-| /guides/iphone-heic-photos-to-jpg/ | 85 | |
-| /webp-to-pdf/ | 67 | "webp to pdf" 48 |
-| /excel-to-json/ | 66 | "excel to json" 39 |
-| /ico-to-png/ | 39 | "ico to png" 16 |
-| /resize-png/ | 34 | |
+User counts we could read:
+| Listing | Users | Rating | Notes |
+|---|---|---|---|
+| Save Image as Type, with resize and background removal | ~40,000 | n/a | watermark, blur, batch zip |
+| Save Image As Type (Featured) | ~30,000 | 4.6 (128) | |
+| Save Image As Type - WebP to JPG, PNG, PDF | 10,000 | 4.2 (16) | updated 11-29-2026; free, donations; **discloses "User activity" data**, opt-out analytics |
+| SaveAs - Image as PNG, JPG, WebP, PDF | 794 | 5.0 (3) | crop, PDF; "100% free, no paywalls" |
 
-Bing Webmaster Tools import done 12-02 by the owner; sitemap submitted, reports in about 48 hours.
+The 1M-user original is gone; nobody has taken its place. The leaders are at 10,000 to 40,000, and there are a dozen look-alike names.
 
-**What this means:** Google is testing these nine pages. Moving them from position 44 toward 15 is the cheapest traffic we have. The chat pages have no impressions yet; keep them, but they are not this week's lever.
+**What this means for the listing (STORE.md):**
+- Our name "Save Image as PNG, JPG or WebP: Stayfile" is right: store search matches the name first. Keep it.
+- Our edge is the one thing the big ones can't say: **collects no data, no analytics, open source.** The 10,000-user rival discloses user activity data. In the dashboard's privacy tab, tick no data types (already planned), so the listing shows "does not collect or use your data". Make the description's second paragraph start with that, not the WebP/AVIF background.
+- Put **AVIF** in the summary: "Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking." Check it stays under 132 characters.
+- **Ratings decide rank among look-alikes.** Add one plain "Like it? Rate it in the store" link in the popup only (no pop-ups, no nag, no reward). It's allowed and it's the cheapest rank lever. Point it at the listing URL once the owner has one; until then hide it.
 
-## 1. Home page "Most asked for" list (one-line change, do first)
+**Warning for the CEO's Pro plan (also in hq ops/growth.md):** at least two free rivals already save all of a page's images (one bulk-downloads, one zips), and free "image downloader" extensions do the same. The $4 "save every image as a zip" Pro competes with free. That doesn't block shipping; just don't count on the 1% buy rate.
 
-`src/pages/index.astro` line 6, `POPULAR`, lists ten pages; **none of them** has search impressions. Replace with: `gif-to-pdf`, `avif-to-png`, `json-to-excel`, `gif-to-jpg`, `webp-to-pdf`, `excel-to-json`, `whatsapp-chat-to-excel`, `telegram-chat-to-excel`, `csv-to-ics`, `ico-to-png`. Home links tell Google which pages matter most.
+## 2. Edge Add-ons: nearly empty
 
-## 2. Sharpen the nine pages above, in table order
+The top Edge result for "save image as png" is a **PNG-only add-on, about 1,000 users, last updated 10-2024**. Its listing says it hasn't been reviewed yet. We found no Edge add-on that saves as PNG, JPG and WebP. Our zip would be the best match on day one, so getting it listed matters more than polishing the wording.
 
-Each page: phrase in title and H1 (already true), a first paragraph that answers the query in one sentence, the thin-page check passing, and 2 FAQs that answer what page one leaves out. Facts from page one (12-02):
+Search terms in STORE.md (7 terms, 19 words): keep 1 to 4 (save image as png, webp to jpg, avif converter, right click download). Swap two weak ones for the store's own vocabulary:
+- "picture format changer" → **"image type"** (the look-alike names all say "as Type")
+- "photo saver" → **"jpeg webp gif bmp"** (formats it reads; check the code)
+- keep "convert jpeg".
+Recount words (21 max) and characters (30 per term) after the swap.
 
-- **/gif-to-pdf/** Page one is a big PDF brand in a dozen country copies, two PDF-suite sites, an upload converter, a CDN vendor and one GIF site. Smallpdf-style tools keep **only the first frame**; the one GIF site that puts **every frame on its own page uploads the file**. Our page keeps the first frame too (src/site.ts about line 684). **Candidate option (boss decides; it's an option on an existing page, not a new page):** a checkbox "Every frame as its own page" using the browser's `ImageDecoder` (`decode({frameIndex})`); hide the checkbox where `ImageDecoder` is missing, and keep first-frame as the default. If built, update the lede, the "What happens to the animation?" FAQ and `description` to say so. If not, add FAQ "Can I get every frame as a page?" → "Not yet; save the frames as PNG first" only if a frames tool exists here (grep). Also say in a FAQ that transparent areas become white (true per the "more" text).
-- **/avif-to-png/** Page one: upload converters, image CDNs, a code-tools site. One browser-only tool says it outputs **only the first frame of an animated AVIF**; the upload one makes APNG. FAQs to add, only if the code agrees: "Is transparency kept?" (PNG keeps alpha, so it should be yes; check the canvas path doesn't fill white) and "What about animated AVIF?" (say exactly what happens, probably first frame).
-- **/json-to-excel/** and **/excel-to-json/** Page one: an office-suite tool, a document-API blog, an Excel add-in whose **nested-JSON depth and delimiter are paid features**, and Product Hunt/DEV posts. People search "nested json to excel". If our converter flattens nested objects to `parent.child` columns (check src/lib), say so in the lede and a FAQ "Does it handle nested JSON?" with a 3-line example. Same for arrays (joined, or one row each? say which). Excel to JSON: FAQ "Does it keep numbers as numbers and dates as text?" only if true.
-- **/gif-to-jpg/**, **/webp-to-pdf/**, **/ico-to-png/** same pattern: one FAQ each on transparency/animation/size (ICO: which of the sizes inside the .ico is saved; "pick the biggest" if the code does that).
-- **/guides/iphone-heic-photos-to-jpg/** 85 impressions with no tool page in the list: make sure its first screen links `/heic-to-jpg/` with anchor "convert HEIC to JPG".
+## 3. Site pages that feed the extension (already linked; no change)
 
-## 3. Chat pages (kept from 11-27, lower priority)
+Base footer and the `EXT_LINE` lines on tool pages already link `/image-saver/`. When the store listings exist, change "(not in the stores yet)" to "Add to Chrome" / "Add to Edge" links to the listings. That is the only cross-link change.
 
-`/whatsapp-chat-to-excel/` is still the most open chat phrase ("no free option produces a spreadsheet from a WhatsApp chat" on page one). `/telegram-chat-to-excel/`: page one (12-02) is still a DEV post, Telegram's schema doc, Python scripts and gists, and one new **viewer** (reads the export, no Excel). No in-browser Telegram-to-Excel converter yet. No copy change needed; it's young. Instagram JSON stays behind the CEO's gate.
+## 4. Site search (unchanged from 12-02)
 
-## 4. Links
-
-- Inside: `/gif-to-pdf/` FAQ on quality → `/png-to-pdf/` (already says "PNG to PDF page"; make it a link). `/json-to-excel/` ↔ `/excel-to-json/` "the other direction" line under the steps, if not there.
-- Cross-venture: nothing new is natural this week.
-
-## 5. Not indexed (17)
-
-10 "Discovered, not indexed", 5 "Crawled, not indexed", 1 redirect, 1 404. The thin-page work is the right fix. Find the 404 (owner can name the URL from Search Console; until then check `_redirects` covers every slug removed in run 1).
+Bing `site:stayfile.app` still shows nothing in our search tool on 12-04; Bing reports from the owner are not in yet. Keep the 12-02 order: gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png.
