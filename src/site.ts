@@ -1018,6 +1018,10 @@ export const PAGES: ToolPage[] = [
         q: "Why won't Windows open my iPhone photos?",
         a: 'Windows often needs an extra image extension before its Photos app can read HEIC, so until that is installed the file shows a blank tile or an error. The iPhone HEIC guide on this site covers the routes on the phone and on the PC. Converting the photos to JPG here gives you files that open in any Windows app with nothing extra to install.',
       },
+      {
+        q: 'Can I convert HEIC without internet?',
+        a: 'This page needs a connection the first time you use it, because it downloads the HEIC decoder (about 2 MB). The Stayfile HEIC to JPG extension carries the decoder inside it, so it converts without a connection. It is not in the Chrome or Edge store yet.',
+      },
       PRIVATE,
     ],
   },
