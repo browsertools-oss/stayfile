@@ -1,4 +1,4 @@
-- Row 3 (12-06 morning): `## H3 converter`: heic.js, zip.js, convert.html, convert.css, convert.js and `test/extension-heic-chrome.test.ts`; the Chrome test must run, not skip, and its JPG and PNG cases pass.
-- Row 4 (12-06 evening): `## H4 zip and errors`: download all as one zip, clear messages for files that are not HEIC or are damaged, "3 of 20" progress, three more Chrome cases.
-- Then rows 5 to 7: icons and five store screenshots plus tiles, `extension-heic/STORE.md` for Chrome and Edge, and /heic-to-jpg-extension/ with its privacy page.
+- Row 5 (12-07 morning): `## H5 images`: icon.svg plus icons 16/32/48/128, five 1280x800 screenshots, promo 440x280 and 1400x560, logo-300, all written by test/extension-heic-assets.test.ts; add the icons to the manifest only after the PNGs exist.
+- Row 6 (12-07 evening): `## H6 store text`: extension-heic/STORE.md with the Chrome and Edge sections from the spec, and the search-term test for both STORE.md files.
+- Rows 7 and 8 (12-08): /heic-to-jpg-extension/ and its privacy page, then links from the HEIC pages, footer, iPhone HEIC guide, extension README and root README.
 - Every item: build then test, thin 0, one commit by path. Never set PRO_ENABLED, never write a store URL, the HEIC extension stays permission-free.
