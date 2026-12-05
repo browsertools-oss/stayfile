@@ -3,7 +3,7 @@
   "name": "Save Image as PNG, JPG or WebP: Stayfile",
   "short_name": "Stayfile Image Saver",
   "version": "0.1.0",
-  "description": "Right-click any image and save it as PNG, JPG or WebP. Converted on your computer: no upload, no tracking.",
+  "description": "Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking.",
   "homepage_url": "https://stayfile.app/image-saver/",
   "permissions": ["contextMenus", "downloads"],
   "optional_host_permissions": ["<all_urls>"],

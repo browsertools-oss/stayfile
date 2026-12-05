@@ -20,7 +20,7 @@ Stayfile Image Saver. The manifest `name` is "Save Image as PNG, JPG or WebP: St
 
 ## Summary
 
-Right-click any image and save it as PNG, JPG or WebP. Converted on your computer: no upload, no tracking. The manifest `description` is 106 characters, under the 132 limit.
+Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking. The manifest `description` is 118 characters, under the 132 limit.
 
 ## Category
 
@@ -34,6 +34,8 @@ English.
 
 ```
 Right-click any image on a web page and save it as PNG, JPG or WebP.
+
+It collects no data: no analytics, no account, no ads. The picture is converted on your computer and never uploaded, and the source code is open.
 
 Many sites now send pictures as WebP or AVIF, which some programs and upload forms still refuse. This extension adds one item to the right-click menu: Save image as, then PNG, JPG or WebP. The picture is converted on your computer and saved to your Downloads folder like any other download.
 
@@ -110,6 +112,8 @@ Store listing, English (Details for English):
 ```
 Right-click any image on a web page and save it as PNG, JPG or WebP.
 
+It collects no data: no analytics, no account, no ads. The picture is converted on your computer and never uploaded, and the source code is open.
+
 Many sites now send pictures as WebP or AVIF, which some programs and upload forms still refuse. This extension adds one item to the right-click menu: Save image as, then PNG, JPG or WebP. The picture is converted on your computer and saved to your Downloads folder like any other download.
 
 What it does
@@ -143,7 +147,7 @@ Made by Stayfile, free file tools that run in your browser: https://stayfile.app
   2. webp to jpg
   3. avif converter
   4. right click download
-  5. picture format changer
+  5. picture type changer
   6. photo saver
   7. convert jpeg
 
