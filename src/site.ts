@@ -4029,6 +4029,12 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     blurb: 'What HEIC is, why Windows will not open it, and how to fix it on the phone and on the PC.',
   },
   {
+    slug: 'open-heic-photos-on-chromebook',
+    topic: 'Photos and images',
+    title: 'Open iPhone HEIC photos on a Chromebook',
+    blurb: 'Why a Chromebook may not show iPhone photos, and three ways to get JPGs: on the phone, in the browser, or offline.',
+  },
+  {
     slug: 'stop-excel-changing-numbers-to-dates',
     topic: 'Spreadsheets and CSV',
     title: 'How to stop Excel turning numbers and codes into dates',

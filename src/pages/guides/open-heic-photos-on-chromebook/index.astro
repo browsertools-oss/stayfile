@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+const title = 'Open iPhone HEIC photos on a Chromebook';
+const description = 'Why a Chromebook may not show iPhone HEIC photos, and three ways to get JPGs: change the phone setting, convert in the browser, or convert offline.';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: '2026-12-05',
+    dateModified: '2026-12-05',
+    author: { '@type': 'Organization', name: 'Stayfile' },
+    publisher: { '@type': 'Organization', name: 'Stayfile' },
+  },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={description} path="/guides/open-heic-photos-on-chromebook/" jsonld={jsonld}>
+  <h1>How to open iPhone HEIC photos on a Chromebook</h1>
+  <p class="lede">You copied photos from an iPhone to a Chromebook and some of them show a blank tile or will not open. The files are almost certainly HEIC. This guide explains why that happens and the three ways to get JPGs you can open anywhere.</p>
+
+  <h2>Why a Chromebook may not show an iPhone photo</h2>
+  <p>iPhones save photos as HEIC when the camera is set to High Efficiency. A HEIC photo is about half the size of a JPG at the same quality, which is why Apple chose it. The catch is that reading HEIC needs a decoder, and that support is not the same everywhere.</p>
+  <p>On a Chromebook, depending on the ChromeOS version, the Files app and the Gallery app may show a HEIC photo without a preview, or may not open it at all. The photo is not damaged; the computer is missing the part that reads that format, or that version of ChromeOS has not included it. Newer ChromeOS versions handle more image formats than older ones, so two Chromebooks on the same desk can behave differently.</p>
+
+  <h2>Change what the iPhone saves next</h2>
+  <p>The cleanest fix is to stop producing HEIC in the first place. On the iPhone, open Settings, then Camera, then Formats, and choose Most Compatible instead of High Efficiency. From then on, new photos are saved as JPG, which a Chromebook opens without any help.</p>
+  <p>This only changes new photos. Pictures you already took stay HEIC, so you still need one of the conversion routes below for those.</p>
+  <p>There is a second setting worth knowing when you move photos by cable. In Settings, then Photos, look for Transfer to Mac or PC. With Automatic, the phone converts photos to JPG as they are copied to a computer, and the HEIC originals stay on the phone. With Keep Originals, the HEIC files are copied as they are. Automatic is usually the easier choice, because the copies arrive in a format the Chromebook can open.</p>
+
+  <h2>Convert the photos in the browser</h2>
+  <p>For photos already on the Chromebook, the <a href="/heic-to-jpg/">HEIC to JPG</a> page works in Chrome on a Chromebook. Open the page, drop your .heic files on it or click to pick them, and save each JPG or all of them as one zip. The <a href="/heic-to-png/">HEIC to PNG</a> page does the same job with PNG output, which keeps every pixel exactly and is useful when the photo is headed into an editing program.</p>
+  <p>The first time you convert, the page downloads the HEIC decoder, about 2 MB, from stayfile.app. After that the decoder is cached and the conversion runs on the Chromebook. Your photos are not uploaded at any point; the page reads them in the browser and gives you the new files directly.</p>
+
+  <h2>Convert without a connection</h2>
+  <p>If you often work offline, the <a href="/heic-to-jpg-extension/">Stayfile HEIC to JPG extension</a> carries the decoder inside its own package, so it converts with no internet connection at all. You install it once, click its toolbar button, and drop photos on the page that opens. It is not in the Chrome or Edge store yet, so the install link will be on that page when it is.</p>
+
+  <h2>If a form still refuses the photo</h2>
+  <p>A JPG fixes the Chromebook, but an upload form can also have its own rules. Many forms accept only JPG or PNG, and some also cap the file size. If a form rejects the photo after you convert it, the guide on <a href="/guides/iphone-heic-photos-to-jpg/">turning iPhone HEIC photos into JPG</a> covers the settings and the desktop routes, and includes what to do when a site will not take the file.</p>
+
+  <h2>For people who use Linux on the Chromebook</h2>
+  <p>If you have turned on Linux under Settings, then Advanced, then Developers, and you already use its terminal, you can convert from the command line. Install the libheif tools with <code>sudo apt install libheif-examples</code>, then run <code>heif-convert IMG_0042.HEIC IMG_0042.jpg</code> for each photo.</p>
+  <p>This is the route for people who are comfortable with a terminal. For everyone else, the browser page is quicker and needs no setup.</p>
+
+  <h2>The short version</h2>
+  <p>To stop the problem at the source, set the iPhone camera to Most Compatible, or set Transfer to Mac or PC to Automatic if you copy photos by cable. For photos already on the Chromebook, open <a href="/heic-to-jpg/">HEIC to JPG</a> in Chrome and convert them there. If you need to convert without a connection, the extension does the same job from the toolbar.</p>
+</Base>
