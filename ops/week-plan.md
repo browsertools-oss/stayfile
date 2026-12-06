@@ -84,7 +84,7 @@ This week's targets and how to check them:
 | 3 | 12-07-2026 | evening | `## F3 HEIC Firefox text`: extension-heic/STORE.md `## Firefox Add-ons`, extension-heic/README.md `## Firefox`, the not-in-store line on /heic-to-jpg-extension/. Done: build and tests pass, `thin: 0`. One commit "HEIC extension: Firefox store text". DONE 62a371d |
 | 4 | 12-08-2026 | morning | `## F4 Image saver Firefox zip`: blob URL in background.js, the Firefox zip in build-extension.mjs, the image saver added to both Firefox tests. Done: build prints the image saver firefox line, all extension tests pass (Chrome ones too), lint 0 errors for both zips. One commit "Image saver: Firefox zip". DONE 4491318 |
 | 5 | 12-08-2026 | evening | `## F5 Image saver Firefox text`: extension/STORE.md `## Firefox Add-ons`, extension/README.md `## Firefox`, the not-in-store line on /image-saver/. Done: build and tests pass, `thin: 0`. One commit "Image saver: Firefox store text". DONE 1540eb9 |
-| 6 | 12-09-2026 | morning | `## F6 readiness`: the checklist, fix what fails, one log line per check. One commit "Firefox builds: readiness check". |
+| 6 | 12-09-2026 | morning | `## F6 readiness`: the checklist, fix what fails, one log line per check. One commit "Firefox builds: readiness check". DONE b35dfed |
 | 7 | 12-09-2026 | evening | `## P1 GIF to JPG line`. Done: `grep -c "/image-saver/" dist/gif-to-jpg/index.html` prints 2 or more (the new line plus the footer). One commit "GIF to JPG: image saver line". DONE d68e223 |
 | 8 | 12-10-2026 | morning | Any row above not DONE, in order. Then the backlog. |
 | 9 | 12-10-2026 | evening | Any row above not DONE. Then `## L1 license` if issue 57 has the owner's answer. Then the backlog. |
