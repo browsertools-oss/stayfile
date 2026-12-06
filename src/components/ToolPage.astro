@@ -22,6 +22,11 @@ const EXT_LINE: Record<string, string> = {
   'webp-to-jpg': 'A WebP on a web page can go straight to JPG from the right-click menu with the',
   'convert-image': 'Images you meet on a web page can take the same path through Chrome\'s right-click menu with the',
 };
+// One line on the HEIC converter pages that names the HEIC extension; each sentence is unique to its page.
+const HEIC_EXT_LINE: Record<string, string> = {
+  'heic-to-jpg': 'If you convert iPhone photos often, the same converter comes as a toolbar button that works offline in the',
+  'heic-to-png': 'For a batch of iPhone photos without opening this site each time, there is the',
+};
 const path = `/${page.slug}/`;
 const formats = formatsFor(page.slug);
 const FACT_ROWS: [keyof (typeof formats)[number]['facts'], string][] = [
@@ -100,6 +105,7 @@ const jsonld = [
       <div>
         {page.more.paras.map((p) => <p>{p}</p>)}
         {EXT_LINE[page.slug] && <p>{EXT_LINE[page.slug]} <a href="/image-saver/">Stayfile Image Saver extension</a> (not in the stores yet).</p>}
+        {HEIC_EXT_LINE[page.slug] && <p>{HEIC_EXT_LINE[page.slug]} <a href="/heic-to-jpg-extension/">Stayfile HEIC to JPG extension</a> (not in the stores yet).</p>}
         {page.more.sample && (
           <div class="samples">
             <div><span class="sample-label">Before</span><pre class="sample">{page.more.sample.before}</pre></div>

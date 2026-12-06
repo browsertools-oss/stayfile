@@ -105,6 +105,8 @@ More format pairs are on the home page.
 
 The [Stayfile Image Saver](https://stayfile.app/image-saver/) is a Chrome and Edge extension that saves the image you right-click as PNG, JPG or WebP, converted on your computer. Its source and store text are in [`extension/`](extension/).
 
+The [Stayfile HEIC to JPG](https://stayfile.app/heic-to-jpg-extension/) extension converts iPhone HEIC photos to JPG, PNG or WebP from a toolbar button, on your computer and offline. Its source and store text are in [`extension-heic/`](extension-heic/).
+
 ## Guides
 
 All the guides are at https://stayfile.app/guides/. The chat and fitness guides:
