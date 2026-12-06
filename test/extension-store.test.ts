@@ -1,12 +1,10 @@
-// Checks the Edge Add-ons search terms in extension/STORE.md against the store limits.
+// Checks the Edge Add-ons search terms in each STORE.md against the store limits.
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const STORE = readFileSync(resolve('extension/STORE.md'), 'utf8');
-
-function searchTerms(): string[] {
-  const lines = STORE.split('\n');
+function searchTerms(store: string): string[] {
+  const lines = store.split('\n');
   const start = lines.findIndex((line) => line.includes('Search terms'));
   if (start === -1) return [];
   const terms: string[] = [];
@@ -18,24 +16,38 @@ function searchTerms(): string[] {
   return terms;
 }
 
-describe('extension store search terms', () => {
-  test('there are seven terms', () => {
-    expect(searchTerms()).toHaveLength(7);
-  });
+for (const file of ['extension/STORE.md', 'extension-heic/STORE.md']) {
+  const STORE = readFileSync(resolve(file), 'utf8');
 
-  test('every term is 30 characters or fewer', () => {
-    for (const term of searchTerms()) {
-      expect(term.length, term).toBeLessThanOrEqual(30);
-    }
-  });
+  describe(`extension store search terms: ${file}`, () => {
+    test('there are seven terms', () => {
+      expect(searchTerms(STORE)).toHaveLength(7);
+    });
 
-  test('21 words or fewer in all', () => {
-    const words = searchTerms().flatMap((term) => term.toLowerCase().split(/\s+/));
-    expect(words.length).toBeLessThanOrEqual(21);
-  });
+    test('every term is 30 characters or fewer', () => {
+      for (const term of searchTerms(STORE)) {
+        expect(term.length, term).toBeLessThanOrEqual(30);
+      }
+    });
 
-  test('no word is used twice', () => {
-    const words = searchTerms().flatMap((term) => term.toLowerCase().split(/\s+/));
-    expect(new Set(words).size).toBe(words.length);
+    test('21 words or fewer in all', () => {
+      const words = searchTerms(STORE).flatMap((term) => term.toLowerCase().split(/\s+/));
+      expect(words.length).toBeLessThanOrEqual(21);
+    });
+
+    test('no word is used twice', () => {
+      const words = searchTerms(STORE).flatMap((term) => term.toLowerCase().split(/\s+/));
+      expect(new Set(words).size).toBe(words.length);
+    });
+  });
+}
+
+describe('HEIC store name', () => {
+  test('the quoted name matches the manifest name', () => {
+    const store = readFileSync(resolve('extension-heic/STORE.md'), 'utf8');
+    const manifest = JSON.parse(readFileSync(resolve('extension-heic/manifest.json'), 'utf8'));
+    const nameSection = store.split('## Name')[1] ?? '';
+    const quoted = nameSection.match(/"([^"]+)"/)?.[1];
+    expect(quoted).toBe(manifest.name);
   });
 });
