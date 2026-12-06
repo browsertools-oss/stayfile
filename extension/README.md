@@ -1,6 +1,6 @@
 # Stayfile Image Saver
 
-A browser extension for Chrome and Edge. Right-click an image and save it as PNG, JPG or WebP, converted on your computer.
+A browser extension for Chrome, Edge and Firefox. Right-click an image and save it as PNG, JPG or WebP, converted on your computer.
 
 ## What it does
 
@@ -38,6 +38,10 @@ Pro is switched off by `PRO_ENABLED` in `pro.js` until it is sold. The source ma
 ## Load it yourself
 
 Open the browser's extensions page, turn on Developer mode, choose Load unpacked, and pick this folder.
+
+## Firefox
+
+`npm run build` also writes `dist/image-saver/stayfile-image-saver-<version>-firefox.zip`: the same files, with a manifest that uses a background script in place of the service worker and adds the Firefox settings (add-on id image-saver@stayfile.app, Firefox 140 or later, no data collected). In Firefox the saved file is handed to the downloads API as a blob: URL, because Firefox refuses data: URLs there. To try it, open about:debugging, click This Firefox, click Load Temporary Add-on and pick that zip. Build steps for reviewers: Node 24, `npm ci`, `npm run build` in the repository root. Nothing is minified or bundled.
 
 ## Privacy
 

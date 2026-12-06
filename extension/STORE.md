@@ -187,3 +187,30 @@ Notes for certification, add: "Pro (Save every image on this page) needs a licen
 Text for /image-saver/ (a new section titled "Pro"): "Pro costs $4 once and adds Save every image on this page: right-click an empty part of a page and every picture on it is converted to the format you pick and saved as one zip. A size filter leaves out icons and spacers. Single images stay free."
 
 Text for /image-saver/privacy/ (a new section titled "License key"): "If you buy Pro, the extension sends your license key and our organization ID to Polar, the payment provider, once when you press Check key, to confirm the key is valid. Nothing else is sent: no images, no page addresses, no browsing history. The key and your two Pro settings are kept in the browser's extension storage on your computer."
+
+## Firefox Add-ons
+
+Firefox gets its own zip: dist/image-saver/stayfile-image-saver-0.1.0-firefox.zip after `npm run build`, or https://stayfile.app/image-saver/stayfile-image-saver-0.1.0-firefox.zip after the next deploy. Never upload the Chrome zip to Firefox, or the Firefox zip to Chrome or Edge.
+
+Owner check before upload (the runner has no Firefox, so this is the only real Firefox test): open about:debugging in Firefox, click This Firefox, click Load Temporary Add-on and pick the -firefox zip. Open any web page with a WebP or JPG picture, right-click the picture, choose Save image as, then PNG. Firefox asks once for access to site data: allow it. A .png file must appear in Downloads. If nothing downloads, don't upload; tell the boss.
+
+In the Firefox Add-on Developer Hub, choose Submit a New Add-on, then "On this site", and upload the -firefox zip. Compatibility: Firefox only; leave Firefox for Android unticked.
+
+Source code question: answer No. Every file is plain JavaScript written by hand; nothing is minified or bundled.
+
+Describe the add-on:
+- Name: comes from the manifest (Save Image as PNG, JPG or WebP: Stayfile).
+- Summary (118 characters): Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking.
+- Description: the text in "## Description" above, with three changes: "the images Chrome can show" becomes "the images Firefox can show"; "runs inside Chrome on your computer" becomes "runs inside Firefox on your computer"; "and Chrome only lets the extension read" becomes "and Firefox only lets the add-on read", and "in Chrome's extension settings" becomes "in Firefox's add-on settings".
+- Categories: Photos, Music & Videos, and Download Management.
+- Support website: https://stayfile.app/contact/
+- Homepage: https://stayfile.app/image-saver/
+- License: the one the owner picks in issue 57 (MIT suggested).
+- Privacy policy: not needed, it collects nothing. If the form asks, paste the text of https://stayfile.app/image-saver/privacy/
+
+Notes to reviewer:
+```
+Plain hand-written JavaScript, nothing minified or bundled, no remote code, no data collected. Permissions: contextMenus (the Save image as menu on images) and downloads (saves the converted file). Access to all sites is optional and asked the first time the user saves an image, because most images are on a different server than the page and the add-on must fetch the one the user clicked to convert it. Source and build steps (Node 24, npm ci, npm run build): https://github.com/browsertools-oss/stayfile , folder extension/.
+```
+
+Images (Edit Product Page, after the first upload): screenshots extension/store/screenshot-1.png to screenshot-5.png, in that order. The icon comes from the zip.
