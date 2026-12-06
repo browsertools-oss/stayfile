@@ -1,4 +1,5 @@
-- HEIC extension 0.1.0 is ready to upload: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip, with extension-heic/STORE.md for both stores. Owner: same Chrome and Edge accounts as the image saver (hq issues 5 and 7), upload the zip to both.
-- Image saver 0.1.0 is ready too: dist/image-saver/stayfile-image-saver-0.1.0.zip. Pro stays off until the Polar product exists.
-- Plan done early. Until a new week-plan lands, each run does `npm run build` then `npm test`, adds a short log entry with the test count, `thin:`, and 30-day visitors, and stops. Taking no new work is allowed for these runs. On the 12-11 evening run, also write the week summary that row 14 asks for.
-- Every item: build then test, thin 0, one commit by path. Never set PRO_ENABLED, never write a store URL, the HEIC extension stays permission-free.
+- New plan: ops/week-plan.md, 12-06-2026 evening to 12-13-2026 morning. Find your row with `TZ=America/Los_Angeles date +%m-%d-%Y` and the hour, then `grep -n "^| <row> |" ops/week-plan.md`.
+- Row 1 (12-06 evening): close `qa` 56 with the comment in the row (no code change), then `## F1 HEIC Firefox zip`: build script adds a -firefox.zip, new test/extension-firefox.test.ts. Done when the build prints the `heic extension firefox: ... (14 files)` line and the 3 new tests pass, not skipped.
+- If time is left, rule one takes row 2 (`## F2 Firefox lint`, `npm install --save-dev addons-linter`). If the install fails twice, log it, mark SKIPPED and go on.
+- Never edit extension/manifest.json or extension-heic/manifest.json; Firefox keys live only in the build scripts. No store URLs, Pro stays off.
+- When every row and the backlog are DONE, a run builds, tests, logs and stops. Idle runs are allowed this week.
