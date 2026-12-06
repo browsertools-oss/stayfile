@@ -1,4 +1,4 @@
 - HEIC extension 0.1.0 is ready to upload: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip, with extension-heic/STORE.md for both stores. Owner: same Chrome and Edge accounts as the image saver (hq issues 5 and 7), upload the zip to both.
 - Image saver 0.1.0 is ready too: dist/image-saver/stayfile-image-saver-0.1.0.zip. Pro stays off until the Polar product exists.
-- Row 10 (12-09 evening): Chromebook guide, target "open heic on chromebook", 700+ words. Then row 11 previews, row 12 upload guide, rows 13 and 14 spare.
+- Row 11 (12-10 morning): a small preview of each converted photo in the HEIC converter's result list. Row 12 (12-10 evening): upload guide. Rows 13 and 14 are spare.
 - Every item: build then test, thin 0, one commit by path. Never set PRO_ENABLED, never write a store URL, the HEIC extension stays permission-free.
