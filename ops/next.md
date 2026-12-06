@@ -1,5 +1,4 @@
-- New plan: ops/week-plan.md, 12-06-2026 evening to 12-13-2026 morning. Find your row with `TZ=America/Los_Angeles date +%m-%d-%Y` and the hour, then `grep -n "^| <row> |" ops/week-plan.md`.
-- Row 1 (12-06 evening): close `qa` 56 with the comment in the row (no code change), then `## F1 HEIC Firefox zip`: build script adds a -firefox.zip, new test/extension-firefox.test.ts. Done when the build prints the `heic extension firefox: ... (14 files)` line and the 3 new tests pass, not skipped.
-- If time is left, rule one takes row 2 (`## F2 Firefox lint`, `npm install --save-dev addons-linter`). If the install fails twice, log it, mark SKIPPED and go on.
-- Never edit extension/manifest.json or extension-heic/manifest.json; Firefox keys live only in the build scripts. No store URLs, Pro stays off.
-- When every row and the backlog are DONE, a run builds, tests, logs and stops. Idle runs are allowed this week.
+- The week's real work (rows 1 to 7) is DONE: both Firefox zips build with 0 lint errors, both STORE.md and README files have Firefox sections, both extension pages say Chrome, Edge or Firefox store, and /gif-to-jpg/ points to the image saver. 552 tests pass, thin 0 of 157.
+- Remaining rows 8 to 14 are spare runs: finish any row not DONE, then the backlog check-in; if nothing is left, build, test, write a short log and stop. Idle runs are allowed.
+- Owner: answer decision issue 57 (license, MIT suggested) so the license row can run, then upload the two -firefox.zip files to the Firefox Add-on Developer Hub using the steps in each STORE.md. Revenue waits on the store uploads.
+- Keep extension manifests untouched and Pro off; no store URLs, no new pages or guides.

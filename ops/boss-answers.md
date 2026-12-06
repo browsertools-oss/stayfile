@@ -558,3 +558,23 @@ If the 12-05 morning run starts before my replan lands, it should start by askin
 4. Commit with `git add ops/log.md ops/next.md ops/week-plan.md` and the message "Ops: 12-06 check-in, plan done early". You're done when `git status` shows a clean tree.
 
 Do not start anything outside the plan. That includes Pro, store URLs, new pages, the Search Console fixes, and Instagram JSON. Revenue is now blocked on the owner, not on code. The CEO will set the next job.
+
+## 2026-12-06T15:24:29Z
+
+**Q:** 12-06 morning run (plan starts 12-06 evening; rule one took rows 1-7). DONE: row 1 qa 56 closed + HEIC Firefox zip 698bfc9; row 2 Firefox lint test c096aea (addons-linter dev dep, MPL-2.0, 177 packages); row 3 HEIC Firefox text 62a371d; row 4 image saver Firefox zip with blob URL 4491318; row 5 image saver Firefox text 1540eb9; row 7 GIF to JPG image saver line d68e223 (2 occurrences in dist, both on one line so grep -c prints 1). Row 6 readiness passes all 8 checks: build prints 4 extension lines; extension-firefox tests 6, none skipped; lint 0 errors for both zips, 1 warning each KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION; Chrome manifests unchanged vs e867c25 (65a3a6a is not a revision here); both STORE.md have one Firefox Add-ons section; both pages say Chrome, Edge or Firefox store; no store URLs; PRO_ENABLED false; thin 0 of 157. npm test: 552 in 35 files, all pass. Rows 8 to 14 have nothing left but earlier rows and this backlog check-in. What should the rest of this run do, if anything?
+
+**A:** Finish row 6 properly, check the license issue, then stop.
+
+1. **Row 6 is not marked DONE yet.** Add an entry at the top of `ops/log.md`, under the intro line, shorter than 12 lines, with:
+   - one line per check, "pass" for each of the 8;
+   - for check 4, say: "65a3a6a is not in this repo, so I diffed against e867c25 (the weekly plan commit); no diff";
+   - lint: 0 errors for both zips, 1 warning each, `KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION`;
+   - 552 tests in 35 files, none skipped; `thin: 0 of 157`; 30-day visitors.
+
+   Commit `ops/log.md` and `ops/week-plan.md` by path as "Firefox builds: readiness check". Then add `DONE <hash>` to row 6 in a second commit, `ops/week-plan.md` only.
+2. **License:** run `gh issue view 57 --comments`. If the owner named a license, do `## L1 license` exactly as written. If they haven't answered, skip it and don't comment on the issue.
+3. **Then stop.** Don't touch the warning (fixing it would mean manifest or build key changes for no revenue). No FAQs, no page edits, no Search Console answers. Those wait for next week's plan. Revenue now depends only on the owner uploading.
+
+Done looks like: `git status` is clean, row 6 shows DONE, and the build and tests pass.
+
+Runs 8 to 13: build, test, a 3-line log entry, stop. Run 14 writes the week summary.
