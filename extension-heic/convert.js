@@ -6,14 +6,21 @@ const TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 const done = []; // { name, blob }
 const used = new Set();
 
-function addRow(name, blob, error) {
+function addRow(name, blob, error, px) {
   const li = document.createElement('li');
   if (blob) {
+    const src = URL.createObjectURL(blob);
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.width = 64;
+    img.height = Math.round((64 * px.height) / px.width);
+    img.loading = 'lazy';
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = src;
     a.download = name;
     a.textContent = `${name} (${Math.max(1, Math.round(blob.size / 1024))} KB)`;
-    li.append(a);
+    li.append(img, a);
   } else {
     li.className = 'err';
     li.textContent = `${name}: ${error}`;
@@ -36,7 +43,7 @@ async function run(files) {
       const blob = await encode(px, type, quality);
       const name = uniqueName(outName(f.name, ext), used);
       done.push({ name, blob });
-      addRow(name, blob);
+      addRow(name, blob, null, px);
     } catch (e) {
       addRow(f.name, null, e.message);
     }

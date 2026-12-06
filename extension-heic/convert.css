@@ -6,6 +6,8 @@ a { color: #1d6a3b; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .row { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0; }
 #results { padding-left: 20px; }
+#results li { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+#results li img { display: block; border-radius: 4px; background: #eef2eb; }
 .err { color: #8b1a1a; }
 footer { display: flex; gap: 16px; margin-top: 32px; }
 [hidden] { display: none; }

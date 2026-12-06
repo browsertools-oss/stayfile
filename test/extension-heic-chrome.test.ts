@@ -74,6 +74,32 @@ describe.skipIf(!ready)('HEIC extension in real Chrome', () => {
     expect(r.errors).toEqual([]);
   }, 60000);
 
+  test('shows a preview of each converted photo', async () => {
+    const page = await browser.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(`chrome-extension://${id}/convert.html`);
+    await page.select('#format', 'jpg');
+    const input = await page.$('#file');
+    await input!.uploadFile(resolve('test/fixtures/sample.heic'));
+    await page.waitForSelector('#results a[download]', { timeout: 30000 });
+    await page.waitForFunction(() => {
+      const img = document.querySelector('#results li img') as HTMLImageElement | null;
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    }, { timeout: 30000 });
+    const preview = await page.evaluate(() => {
+      const imgs = document.querySelectorAll('#results li img');
+      const img = imgs[0] as HTMLImageElement;
+      return { count: imgs.length, naturalWidth: img.naturalWidth, alt: img.getAttribute('alt'), height: img.getAttribute('height') };
+    });
+    expect(preview.count).toBe(1);
+    expect(preview.naturalWidth).toBe(64);
+    expect(preview.alt).toBe('');
+    expect(preview.height).toBe('48');
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 60000);
+
   test('turns a HEIC photo into a PNG', async () => {
     const r = await convert('png');
     expect(r.name).toBe('sample.png');
