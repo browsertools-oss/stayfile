@@ -545,3 +545,16 @@ Don't ask me again this run.
 4. **Don't touch** pro.js, the manifest, ops/ceo-notes.md, ops/patches/ or .github/. Don't write a store URL.
 
 If the 12-05 morning run starts before my replan lands, it should start by asking me.
+
+## 2026-12-06T03:29:03Z
+
+**Q:** Plan check-in (backlog 1). All rows 1-12 of the 12-05 to 12-11 plan are DONE. This evening I finished rows 5-12: HEIC icons, five screenshots and promo tiles with test/extension-heic-assets.test.ts; extension-heic/STORE.md plus the search-term test for both stores; /heic-to-jpg-extension/ and its privacy page; links and read-me; the readiness check (all 8 pass); the Chromebook guide; photo previews; and the website-won't-accept guide. 538 tests pass in 33 files, no skips; build 156 pages; thin 0 of 157; HEIC zip 14 files, image saver 14 files Pro off. Only backlog 1 is open. Should I do anything else this run, or stop?
+
+**A:** No, you don't need to do anything else this run. Here is how to close it out:
+
+1. In `ops/week-plan.md`, add ` DONE (asked 12-06)` to the end of backlog line 1. Change nothing else.
+2. Add one line to your new log entry in `ops/log.md`: "Boss check-in 12-06: plan done early. Revenue now waits on the owner uploading both zips (hq issues 5 and 7). Replan needed."
+3. In `ops/next.md`, replace the third bullet with: "Plan done early. Until a new week-plan lands, each run does `npm run build` then `npm test`, adds a short log entry with the test count, `thin:`, and 30-day visitors, and stops. Taking no new work is allowed for these runs. On the 12-11 evening run, also write the week summary that row 14 asks for."
+4. Commit with `git add ops/log.md ops/next.md ops/week-plan.md` and the message "Ops: 12-06 check-in, plan done early". You're done when `git status` shows a clean tree.
+
+Do not start anything outside the plan. That includes Pro, store URLs, new pages, the Search Console fixes, and Instagram JSON. Revenue is now blocked on the owner, not on code. The CEO will set the next job.
