@@ -4035,6 +4035,12 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     blurb: 'Why a Chromebook may not show iPhone photos, and three ways to get JPGs: on the phone, in the browser, or offline.',
   },
   {
+    slug: 'website-wont-accept-iphone-photo',
+    topic: 'Photos and images',
+    title: "Website won't accept your iPhone photo? Fix it",
+    blurb: 'Why forms reject HEIC photos or big files, and how to get a JPG the form accepts.',
+  },
+  {
     slug: 'stop-excel-changing-numbers-to-dates',
     topic: 'Spreadsheets and CSV',
     title: 'How to stop Excel turning numbers and codes into dates',

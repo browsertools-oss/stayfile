@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+const title = "Website won't accept your iPhone photo? Fix it";
+const description = 'Why an upload form rejects an iPhone photo, and how to get a JPG it accepts: the right format, a smaller file, the right way up, and no location data.';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: '2026-12-05',
+    dateModified: '2026-12-05',
+    author: { '@type': 'Organization', name: 'Stayfile' },
+    publisher: { '@type': 'Organization', name: 'Stayfile' },
+  },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={description} path="/guides/website-wont-accept-iphone-photo/" jsonld={jsonld}>
+  <h1>Why a website won't accept your iPhone photo</h1>
+  <p class="lede">You filled in the form, chose the photo, and the site said the file type is not allowed, the file is too big, or the picture came out sideways. None of those mean the photo is lost. This guide covers each refusal and the fix that works.</p>
+
+  <h2>The form wants JPG or PNG, and the iPhone gave it HEIC</h2>
+  <p>Many upload forms accept only JPG or PNG. An iPhone photo is saved as HEIC unless you change the camera setting. So a form that takes a JPG from an Android phone can reject the same scene from an iPhone without anything being wrong with the picture.</p>
+  <p>To stop this happening with new photos, open Settings on the iPhone, then Camera, then Formats, and choose Most Compatible instead of High Efficiency. New photos are then saved as JPG. Photos you already took stay HEIC, so those still need converting before the form will take them.</p>
+  <p>If you copy photos to a computer by cable, there is a second setting. In Settings, then Photos, set Transfer to Mac or PC to Automatic. The phone then converts photos to JPG as they are copied over. Keep Originals copies the HEIC files instead.</p>
+
+  <h2>Renaming the file does not convert it</h2>
+  <p>Changing a file's name from .heic to .jpg does not change what is inside it. The file is still HEIC, and a form that reads the contents will reject it or show a broken picture. The extension in the name is only a label; a real conversion has to decode the photo and write a new file.</p>
+  <p>To convert, open <a href="/heic-to-jpg/">HEIC to JPG</a> in your browser, drop the .heic files on the page, and save the JPGs. The page reads the photo in the browser and does not upload it. If you convert often, the <a href="/heic-to-jpg-extension/">HEIC to JPG extension</a> does the same job from the toolbar and works offline; it is not in the store yet, so the install link will appear on that page when it is.</p>
+
+  <h2>The photo is the right format but still too big</h2>
+  <p>Some forms cap the file size as well. A modern phone photo can be several megabytes, and a form may allow only 100 KB, 1 MB or 2 MB. Converting HEIC to JPG lowers the size a little, but not always enough, because a JPG of the same picture is usually larger than the HEIC original.</p>
+  <p>Two guides cover the size problem. <a href="/guides/photo-under-100kb-for-a-form/">Getting a photo under 100 KB for a form</a> walks through the smallest size that still looks right, and <a href="/guides/make-a-photo-smaller-to-email/">making a photo smaller to email</a> covers the same ground for attachments. Both use tools on this site that run in the browser.</p>
+
+  <h2>The photo looks sideways after it uploads</h2>
+  <p>An iPhone stores the direction the camera was held, and some forms and viewers ignore that instruction. The photo then appears rotated even though it looked right on the phone. The fix is to save the photo already turned the right way up, so the direction is part of the picture and nothing has to read a hidden tag.</p>
+  <p>The guide on <a href="/guides/photo-sideways-after-upload/">a photo that looks sideways after upload</a> explains why viewers disagree and how to save an upright copy.</p>
+
+  <h2>Location and other photo data</h2>
+  <p>A photo from an iPhone can carry the place it was taken, the date, and the camera model. Some people would rather a form, a marketplace or a stranger did not receive that. Converting the photo here leaves that data out: the new JPG is a fresh picture, and the hidden data from the HEIC is not copied into it.</p>
+  <p>If you want to remove location data from a JPG you already have, the guide on <a href="/guides/remove-location-from-photo/">removing location from a photo</a> covers the routes, and the site has a page that strips photo data without re-encoding the picture.</p>
+
+  <h2>The short version</h2>
+  <p>Check the format first: set the iPhone camera to Most Compatible for new photos, and convert the old HEIC files with <a href="/heic-to-jpg/">HEIC to JPG</a> rather than renaming them. If the form still refuses the file, check its size limit and use the size guides. If the picture arrives sideways, save an upright copy before uploading. Converting here also leaves the location data out, which is usually what you want when a photo goes to a website.</p>
+</Base>
