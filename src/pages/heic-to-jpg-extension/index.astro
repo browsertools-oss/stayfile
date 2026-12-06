@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="HEIC to JPG extension: convert iPhone photos offline" description="A browser extension that converts iPhone HEIC photos to JPG, PNG or WebP on your computer. Open source, no upload, no tracking." path="/heic-to-jpg-extension/">
+  <h1>Stayfile HEIC to JPG</h1>
+  <p class="lede">Click the toolbar button, drop your HEIC photos on the page that opens, and get JPG, PNG or WebP back. The conversion runs on your computer and nothing is uploaded.</p>
+  <p>It is not in the Chrome or Edge store yet; the install link will appear here when it is.</p>
+  <h2>How to use it</h2>
+  <ol>
+    <li>Click the extension's toolbar button. The converter page opens in a new tab.</li>
+    <li>Drop your .heic or .heif files on the page, or click to pick them from your computer.</li>
+    <li>Pick JPG, PNG or WebP. Click each name to save one photo, or use Download all as one zip for a batch.</li>
+  </ol>
+  <h2>Why use the extension instead of the website</h2>
+  <p>This site already has <a href="/heic-to-jpg/">HEIC to JPG</a> and <a href="/heic-to-png/">HEIC to PNG</a> pages, and they work in the same browser. The difference is where the decoder comes from. The website downloads the HEIC decoder, about 2 MB, the first time you use it, so that first conversion needs a connection. The extension carries the decoder inside its own package. It works offline, on a plane or on a laptop with no network, and it fetches nothing at all.</p>
+  <h2>What comes out</h2>
+  <p>Each HEIC photo becomes the main picture inside it. JPG and WebP are written at quality 92 by default, and you can set anything from 50 to 100 in the box on the page. PNG is always lossless.</p>
+  <p>The file name is kept, so IMG_0042.HEIC becomes IMG_0042.jpg. If two files in one batch have the same name, the second one gets a -2 suffix instead of overwriting the first. Location and other photo data stored in the HEIC are not copied into the new file, so nothing about where the photo was taken travels with it. A Live Photo holds a still picture and a short video as separate parts; the extension converts the still and leaves the video part alone.</p>
+  <h2>Permissions</h2>
+  <p>None. The extension asks for no permissions when you install it and asks for none later. It does not read web pages, because it does not need to: your photos come to it through the page it opens. The HEIC decoder is compiled to WebAssembly, which is why the extension's content security policy allows WebAssembly to run.</p>
+  <h2>What it does not do</h2>
+  <p>It does not upload your photos. There is no analytics, no account and no ads in it, and it loads no code from the internet. The <a href="/heic-to-jpg-extension/privacy/">privacy page</a> lists exactly what it handles, which is only the files you drop or pick.</p>
+  <h2>Source code</h2>
+  <p>The full source is on GitHub at <a href="https://github.com/browsertools-oss/stayfile/tree/main/extension-heic">github.com/browsertools-oss/stayfile/tree/main/extension-heic</a>. The HEIC decoder is libheif, licensed under the LGPL-3.0 and shipped unmodified with its license and a notice. The tests convert a real HEIC file in Chrome and check that the JPG that comes out has no photo data in it.</p>
+  <p>If you are converting on the phone side or want a walkthrough, the guide on <a href="/guides/iphone-heic-photos-to-jpg/">turning iPhone HEIC photos into JPG</a> covers the settings and the desktop routes. If you need the other kind of browser extension, the one that saves an image you right-click, see <a href="/image-saver/">Stayfile Image Saver</a>.</p>
+</Base>
