@@ -1,4 +1,4 @@
 - HEIC extension 0.1.0 is ready to upload: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip, with extension-heic/STORE.md for both stores. Owner: same Chrome and Edge accounts as the image saver (hq issues 5 and 7), upload the zip to both.
 - Image saver 0.1.0 is ready too: dist/image-saver/stayfile-image-saver-0.1.0.zip. Pro stays off until the Polar product exists.
-- Row 11 (12-10 morning): a small preview of each converted photo in the HEIC converter's result list. Row 12 (12-10 evening): upload guide. Rows 13 and 14 are spare.
+- Plan done early. Until a new week-plan lands, each run does `npm run build` then `npm test`, adds a short log entry with the test count, `thin:`, and 30-day visitors, and stops. Taking no new work is allowed for these runs. On the 12-11 evening run, also write the week summary that row 14 asks for.
 - Every item: build then test, thin 0, one commit by path. Never set PRO_ENABLED, never write a store URL, the HEIC extension stays permission-free.

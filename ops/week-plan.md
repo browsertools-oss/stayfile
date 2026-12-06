@@ -88,8 +88,8 @@ This week's targets and how to check them:
 | 8 | 12-08-2026 | evening | `## H8 links`: lines on /heic-to-jpg/ and /heic-to-png/, footer, a sentence in the iPhone HEIC guide, extension-heic/README.md, root README section. Done: `grep -o "/heic-to-jpg-extension/" dist/heic-to-jpg/index.html` prints it twice (page line and footer). One commit "HEIC extension: links and read-me". DONE 9c2003a |
 | 9 | 12-09-2026 | morning | `## H9 readiness`: the checklist, fix what fails, log one line per check. One commit "HEIC extension: readiness check". DONE 6f25e61 |
 | 10 | 12-09-2026 | evening | `## G1 Chromebook guide`: /guides/open-heic-photos-on-chromebook/, target phrase "open heic on chromebook". Done: guides test passes (700+ words), `thin: 0`. One commit "Guide: open iPhone HEIC photos on a Chromebook". DONE f091566 |
-| 11 | 12-10-2026 | morning | `## H11 previews`: a small preview of each converted photo in the result list. Done: a Chrome case checks one `img` per result. One commit "HEIC extension: previews". |
-| 12 | 12-10-2026 | evening | `## G2 upload guide`: /guides/website-wont-accept-iphone-photo/, target phrase "website won't accept iphone photo". Done: guides test passes, `thin: 0`. One commit "Guide: website won't accept an iPhone photo". |
+| 11 | 12-10-2026 | morning | `## H11 previews`: a small preview of each converted photo in the result list. Done: a Chrome case checks one `img` per result. One commit "HEIC extension: previews". DONE 1476dfc |
+| 12 | 12-10-2026 | evening | `## G2 upload guide`: /guides/website-wont-accept-iphone-photo/, target phrase "website won't accept iphone photo". Done: guides test passes, `thin: 0`. One commit "Guide: website won't accept an iPhone photo". DONE 342246a |
 | 13 | 12-11-2026 | morning | Any row above not DONE, in order. Then the backlog. |
 | 14 | 12-11-2026 | evening | Any row above not DONE, then the backlog. End with a week summary in the log: rows DONE, test count, `thin:`, 30-day visitors. |
 
@@ -477,7 +477,7 @@ Check every internal link exists (the guides test does). Commit the guide and si
 
 ## Backlog (in order, for runs that finish early)
 
-1. Ask the boss once, with what you finished and the test count. Already decided, so don't ask: Pro stays off, no store URLs, no new tool pages.
+1. Ask the boss once, with what you finished and the test count. Already decided, so don't ask: Pro stays off, no store URLs, no new tool pages. DONE (asked 12-06)
 2. HEIC extension help text: under the drop zone in convert.html, a `<details>` "Where are my iPhone photos?" with three lines: AirDrop or cable to a computer; iCloud Photos on the web downloads; the Transfer to Mac or PC setting (facts from G1). One commit. DONE b4d57cf
 3. /heic-to-jpg/ FAQ in src/site.ts: one new FAQ "Can I convert HEIC without internet?" answering with the extension (not in the store yet) and that the page itself needs the connection only to load the decoder the first time. One commit. DONE 6ed4423
 
