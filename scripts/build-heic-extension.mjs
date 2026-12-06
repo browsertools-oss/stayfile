@@ -2,7 +2,7 @@
 // Runs after astro build. Only what the browser needs goes in: no STORE.md, no README, no store/ images.
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { zipSync } from 'fflate';
+import { zipSync, strToU8 } from 'fflate';
 
 const SRC = 'extension-heic';
 const manifest = JSON.parse(readFileSync(join(SRC, 'manifest.json'), 'utf8'));
@@ -15,3 +15,17 @@ mkdirSync(out, { recursive: true });
 const zip = join(out, `stayfile-heic-to-jpg-${manifest.version}.zip`);
 writeFileSync(zip, zipSync(files, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
 console.log(`heic extension: ${zip} (${Object.keys(files).length} files)`);
+
+// Firefox gets its own zip with the same files. Only the manifest differs: Firefox runs a background
+// script, not a service worker, and needs an add-on id and the data collection answer (none).
+// The Chrome zip above keeps the manifest exactly as it is in extension-heic/.
+const firefox = {
+  ...manifest,
+  background: { scripts: ['background.js'], type: 'module' },
+  browser_specific_settings: {
+    gecko: { id: 'heic-to-jpg@stayfile.app', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
+  },
+};
+const ffZip = join(out, `stayfile-heic-to-jpg-${manifest.version}-firefox.zip`);
+writeFileSync(ffZip, zipSync({ ...files, 'manifest.json': strToU8(JSON.stringify(firefox, null, 2) + '\n') }, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
+console.log(`heic extension firefox: ${ffZip} (${Object.keys(files).length} files)`);
