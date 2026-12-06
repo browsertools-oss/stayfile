@@ -5,6 +5,12 @@ import { makeZip, uniqueName } from './zip.js';
 
 const MAX_IMAGES = 300;
 
+// Firefox's downloads API refuses data: URLs, and its background page can make blob: URLs.
+// Chrome's service worker has no URL.createObjectURL, so Chrome keeps the data URL.
+async function downloadUrl(blob) {
+  return typeof URL.createObjectURL === 'function' ? URL.createObjectURL(blob) : blobToDataUrl(blob);
+}
+
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: 'save', title: 'Save image as', contexts: ['image'] });
@@ -19,7 +25,7 @@ export async function saveImage(src, fmt) {
   const res = await fetch(src);
   if (!res.ok) throw new Error(`The image could not be fetched (${res.status}).`);
   const out = await convertBlob(await res.blob(), fmt);
-  return chrome.downloads.download({ url: await blobToDataUrl(out), filename: fileName(src, fmt), conflictAction: 'uniquify' });
+  return chrome.downloads.download({ url: await downloadUrl(out), filename: fileName(src, fmt), conflictAction: 'uniquify' });
 }
 
 // Pro: every image on the tab at least minSize wide and tall, converted to the saved format, in one zip.
@@ -50,7 +56,7 @@ export async function saveAll(tabId, pageUrl) {
   let host = 'page';
   try { host = new URL(pageUrl).hostname.replace(/^www\./, '').replace(/[^\w.-]+/g, '-') || 'page'; } catch { /* keep "page" */ }
   const zip = new Blob([makeZip(files)], { type: 'application/zip' });
-  await chrome.downloads.download({ url: await blobToDataUrl(zip), filename: `images-${host}.zip`, conflictAction: 'uniquify' });
+  await chrome.downloads.download({ url: await downloadUrl(zip), filename: `images-${host}.zip`, conflictAction: 'uniquify' });
   return files.length;
 }
 
