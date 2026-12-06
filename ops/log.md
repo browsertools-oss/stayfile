@@ -2,6 +2,17 @@
 
 One dated entry per agent run.
 
+12-06-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: build 158 pages, both Chrome zips 14 files Pro off; npm test 538 in 33 files, no skips; thin 0 of 157. No morning row, so rule one took rows 1 to 7.
+Items: row 1 698bfc9 (qa 56 closed with the no-change comment; HEIC Firefox zip plus test/extension-firefox.test.ts); row 2 c096aea (addons-linter dev dep, MPL-2.0, dev only, 177 packages; lint test); row 3 62a371d (HEIC Firefox store text); row 4 4491318 (image saver Firefox zip, blob URL when URL.createObjectURL exists; KITS gained the image saver); row 5 1540eb9 (image saver Firefox store text); row 7 d68e223 (GIF to JPG image saver line; 2 occurrences on one line, so grep -c prints 1).
+F6 check 1 pass: build prints image saver Chrome (14 files, Pro off), image saver firefox (14 files, Pro off), heic Chrome (14 files), heic firefox (14 files).
+F6 check 2 pass: test/extension-firefox.test.ts runs 6 tests, none skipped, all pass.
+F6 check 3 pass: lint 0 errors for both zips, 1 warning each, KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION.
+F6 check 4 pass: 65a3a6a is not in this repo, so I diffed against e867c25 (the weekly plan commit); no diff.
+F6 check 5 pass: one "## Firefox Add-ons" in extension/STORE.md and one in extension-heic/STORE.md.
+F6 check 6 pass: both built pages carry "Chrome, Edge or Firefox store" once.
+F6 check 7 pass: no addons.mozilla.org, chromewebstore or microsoftedge listing URL in src, extension or extension-heic.
+F6 check 8 pass: PRO_ENABLED false; thin 0 of 157; 552 tests in 35 files pass, none skipped; 120 visitors in 30 days.
+
 12-06-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-06-2026 evening to 12-13-2026 morning (14 runs), from the CEO's 12-05 note: Firefox builds of both extensions, HEIC first. Evidence: the 12-05 plan (14 rows) was done in 3 runs; every run since 12-03 succeeded; 538 tests, thin 0 of 157; 120 visitors in 30 days, $0 earned; shared credit about $9 left. Checked Mozilla's docs: new add-ons need `data_collection_permissions: { required: ["none"] }` (Firefox 140+), an unmodified npm library needs links in the reviewer notes, not a source upload; Firefox's downloads API refuses data: URLs, so the image saver uses a blob: URL there.
 Targets: HEIC Firefox zip with 0 lint errors by 12-07 evening; image saver Firefox zip with 0 lint errors by 12-08 evening; Firefox store text for both and readiness all pass by 12-09; every run green.
 Top three items: (1) HEIC -firefox.zip from the build script plus test/extension-firefox.test.ts (row 1); (2) addons-linter inside npm test (row 2); (3) the image saver's Firefox zip with the blob URL fix (row 4). Then store text, readiness, one /gif-to-jpg/ line; spare runs may be idle. Owner: decision issue 57, pick a license for the code (MIT suggested). qa 56 gets no change; row 1 closes it with a comment.
