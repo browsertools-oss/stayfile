@@ -151,3 +151,30 @@ Notes for certification (paste on the Submit page):
 ```
 No account or sign-in is needed. To test: click the extension's toolbar button, then drop the HEIC file from the test notes on the page, and pick JPG. A sample HEIC is in the source repository at test/fixtures/sample.heic. The JPG is listed on the page; click its name to save it. PNG and WebP work the same way. The extension sends nothing anywhere and loads no remote code.
 ```
+
+## Firefox Add-ons
+
+Firefox gets its own zip: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0-firefox.zip after `npm run build`, or https://stayfile.app/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0-firefox.zip after the next deploy. Never upload the Chrome zip to Firefox, or the Firefox zip to Chrome or Edge.
+
+Owner check before upload: open about:debugging in Firefox, click This Firefox, click Load Temporary Add-on and pick the -firefox zip. Then do steps 2 to 4 of "Owner check before upload" above. Firefox removes a temporary add-on when it closes.
+
+In the Firefox Add-on Developer Hub, choose Submit a New Add-on, then "On this site", and upload the -firefox zip. Compatibility: Firefox only; leave Firefox for Android unticked for 0.1.0.
+
+Source code question: answer No. Our files are plain JavaScript written by hand, not minified or bundled. The one minified file is a third-party library used unmodified; the reviewer notes below link it, as Mozilla's third-party library rules ask.
+
+Describe the add-on:
+- Name: comes from the manifest (HEIC to JPG Converter: Stayfile).
+- Summary (103 characters): Convert iPhone HEIC photos to JPG, PNG or WebP on your computer. No upload, no tracking, works offline.
+- Description: the text in "## Description" above, as it is.
+- Categories: Photos, Music & Videos.
+- Support website: https://stayfile.app/contact/
+- Homepage: https://stayfile.app/heic-to-jpg-extension/
+- License: the one the owner picks in issue 57 (MIT suggested).
+- Privacy policy: not needed, it collects nothing. If the form asks, paste the text of https://stayfile.app/heic-to-jpg-extension/privacy/
+
+Notes to reviewer:
+```
+vendor/libheif-bundle.js is libheif-js 1.23.5 from npm, the file libheif-wasm/libheif-bundle.mjs, unmodified. Only the file name ending changed from .mjs to .js so the extension page loads it as a script. npm: https://www.npmjs.com/package/libheif-js/v/1.23.5 and the file: https://unpkg.com/libheif-js@1.23.5/libheif-wasm/libheif-bundle.mjs . It is listed in package.json of https://github.com/browsertools-oss/stayfile . The content security policy adds 'wasm-unsafe-eval' only to run this bundled WebAssembly decoder. No code is loaded from the internet. The add-on asks for no permissions and collects no data. All other files are hand-written, unminified JavaScript. Build steps: Node 24, npm ci, npm run build; the zip is dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0-firefox.zip. Full steps in extension-heic/README.md.
+```
+
+Images (Edit Product Page, after the first upload): screenshots extension-heic/store/screenshot-1.png to screenshot-5.png, in that order. The icon comes from the zip.

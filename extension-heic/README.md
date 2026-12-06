@@ -1,6 +1,6 @@
 # Stayfile HEIC to JPG
 
-A browser extension for Chrome and Edge. Click the toolbar button, drop iPhone HEIC or HEIF photos on the page that opens, and save them as JPG, PNG or WebP, converted on your computer.
+A browser extension for Chrome, Edge and Firefox. Click the toolbar button, drop iPhone HEIC or HEIF photos on the page that opens, and save them as JPG, PNG or WebP, converted on your computer.
 
 ## What it does
 
@@ -31,6 +31,12 @@ None. The extension asks for no permissions and does not read web pages. The con
 ## Load it yourself
 
 Run `npm run build` first, so `vendor/` exists. Open the browser's extensions page, turn on Developer mode, choose Load unpacked, and pick this folder.
+
+## Firefox
+
+`npm run build` also writes `dist/heic-to-jpg-extension/stayfile-heic-to-jpg-<version>-firefox.zip`. It holds the same files as the Chrome zip; only its manifest differs: a background script in place of the service worker, and the Firefox settings (add-on id heic-to-jpg@stayfile.app, Firefox 140 or later, no data collected). To try it, open about:debugging in Firefox, click This Firefox, click Load Temporary Add-on and pick that zip.
+
+How the zip is made, for Mozilla's reviewers: Node 24, then `npm ci` and `npm run build` in the repository root. No file is minified or bundled by us. `vendor/libheif-bundle.js` is `libheif-wasm/libheif-bundle.mjs` from the npm package libheif-js 1.23.5, copied unmodified by scripts/vendor.mjs; only the file name ending changes from .mjs to .js. `test/extension-heic.test.ts` checks that the bytes match.
 
 ## License
 
