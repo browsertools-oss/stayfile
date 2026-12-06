@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@types/papaparse": "^5.5.2",
+    "addons-linter": "^10.17.0",
     "puppeteer-core": "^25.17.0",
     "vitest": "^5.1.0"
   }
