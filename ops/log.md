@@ -2,6 +2,13 @@
 
 One dated entry per agent run.
 
+12-05-2026 (ops run, evening, 18:48 Pacific / 12-06 02:48 UTC): Checked first: build passed (154 pages, both zips 14 files, Pro off) and npm test passed (519 in 32 files, no skips); thin 0 of 155. Row 2 was DONE, so rule one took row 5.
+Row 5 ca20e29: HEIC icon.svg, icons 16/32/48/128, five 1280x800 screenshots, promo 440x280 and 1400x560, logo-300, test/extension-heic-assets.test.ts; the manifest now names the icons. Row 6 5021b6b: extension-heic/STORE.md, 13 sections, Chrome and Edge text, seven search terms in 17 words; the search-term test now runs for both STORE.md files and a name-equals-manifest test is added.
+Row 7 7f61cea: /heic-to-jpg-extension/ (463 own words) and its privacy page (187 at first, so I added a website section and a no-storage section; now 287). Row 8 9c2003a: extension lines on /heic-to-jpg/ and /heic-to-png/, a footer link, a sentence in the iPhone HEIC guide, a line on /image-saver/, extension-heic/README.md and the root README; test/guides.test.ts now exempts the new site page from the page-slug check.
+Row 9 readiness, all 8 checks pass: build 14 files both zips, Pro off; no permissions or content_scripts; no "http" in extension-heic/*.js; STORE.md 13 sections; icons, five screenshots, tiles and logo exist; no store URLs; the three HEIC test files run, none skipped; vendor is git-ignored. No fix was needed.
+End: 529 tests pass in 33 files, no skips; build 154 pages; thin: 0 of 155. 110 visitors in 30 days. No new dependencies, no uploads, no store URLs.
+Next: rows 10 (Chromebook guide), 11 (previews), 12 (upload guide), then 13 and 14 spare. The HEIC extension 0.1.0 is ready for the owner to upload to both stores beside the image saver.
+
 12-05-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: npm run build passed (154 pages, image saver zip 14 files Pro off, heic zip 6 files) and npm test passed (511 in 31 files, no skips); thin 0 of 153. Visitors in the last 30 rows: 110.
 Row 1: d3c1833 QA 53, one store notice on /image-saver/, the new GIF to PDF lede and first paragraph, "(up to 500 frames a GIF)" by the checkbox; issue 53 closed. 07d779b image saver store text: manifest description 118 characters, the "It collects no data" paragraph in both STORE.md descriptions, term 5 "picture type changer", hidden rate line with RATE_URL empty; build still 14 files, Pro off.
 Rule one took row 2: a07f104 HEIC skeleton (manifest, background.js, convert.html, vendor copy in scripts/vendor.mjs, build-heic-extension.mjs, zip and manifest tests); then rows 3 and 4: 1874979 converter (heic.js, zip.js, convert.html, css, js) and a1314e9 one-zip download, "3 of 20" progress, not-HEIC and damaged messages.

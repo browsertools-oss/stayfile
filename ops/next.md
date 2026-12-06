@@ -1,4 +1,4 @@
-- Row 5 (12-07 morning): `## H5 images`: icon.svg plus icons 16/32/48/128, five 1280x800 screenshots, promo 440x280 and 1400x560, logo-300, all written by test/extension-heic-assets.test.ts; add the icons to the manifest only after the PNGs exist.
-- Row 6 (12-07 evening): `## H6 store text`: extension-heic/STORE.md with the Chrome and Edge sections from the spec, and the search-term test for both STORE.md files.
-- Rows 7 and 8 (12-08): /heic-to-jpg-extension/ and its privacy page, then links from the HEIC pages, footer, iPhone HEIC guide, extension README and root README.
+- HEIC extension 0.1.0 is ready to upload: dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip, with extension-heic/STORE.md for both stores. Owner: same Chrome and Edge accounts as the image saver (hq issues 5 and 7), upload the zip to both.
+- Image saver 0.1.0 is ready too: dist/image-saver/stayfile-image-saver-0.1.0.zip. Pro stays off until the Polar product exists.
+- Row 10 (12-09 evening): Chromebook guide, target "open heic on chromebook", 700+ words. Then row 11 previews, row 12 upload guide, rows 13 and 14 spare.
 - Every item: build then test, thin 0, one commit by path. Never set PRO_ENABLED, never write a store URL, the HEIC extension stays permission-free.
