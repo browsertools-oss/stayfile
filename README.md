@@ -121,6 +121,10 @@ All the guides are at https://stayfile.app/guides/. The chat and fitness guides:
 
 `npm test` runs the unit tests with vitest. After `npm run build`, it also runs real-browser tests on the built pages in Chrome, when Chrome is installed.
 
+## License
+
+The Stayfile code is under the MIT license (see LICENSE). The HEIC decoder libheif-js is LGPL-3.0, shipped unmodified with its own license.
+
 ## Not affiliated
 
 Stayfile is not affiliated with WhatsApp, Telegram, Strava or Garmin. Those names say which file a page reads.

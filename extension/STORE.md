@@ -205,7 +205,7 @@ Describe the add-on:
 - Categories: Photos, Music & Videos, and Download Management.
 - Support website: https://stayfile.app/contact/
 - Homepage: https://stayfile.app/image-saver/
-- License: the one the owner picks in issue 57 (MIT suggested).
+- License: MIT
 - Privacy policy: not needed, it collects nothing. If the form asks, paste the text of https://stayfile.app/image-saver/privacy/
 
 Notes to reviewer:

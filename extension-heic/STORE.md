@@ -169,7 +169,7 @@ Describe the add-on:
 - Categories: Photos, Music & Videos.
 - Support website: https://stayfile.app/contact/
 - Homepage: https://stayfile.app/heic-to-jpg-extension/
-- License: the one the owner picks in issue 57 (MIT suggested).
+- License: MIT
 - Privacy policy: not needed, it collects nothing. If the form asks, paste the text of https://stayfile.app/heic-to-jpg-extension/privacy/
 
 Notes to reviewer:
