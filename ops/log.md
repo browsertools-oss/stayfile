@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-06-2026 (ops run, evening, 18:48 Pacific / 12-07 03:48 UTC): idle, plan spent, issue 57 unanswered (rows 1 to 7 DONE; nothing above row 8 undone, so L1 is skipped).
+Checked: build 158 pages; four extension zip lines (both Firefox zips 14 files, Pro off); no store URLs; PRO_ENABLED false.
+552 tests pass in 35 files, none skipped; thin: 0 of 157. Boss check-in: spare runs stay idle build-test-log-stop until 12-13 morning.
+
 12-06-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: build 158 pages, both Chrome zips 14 files Pro off; npm test 538 in 33 files, no skips; thin 0 of 157. No morning row, so rule one took rows 1 to 7.
 Items: row 1 698bfc9 (qa 56 closed with the no-change comment; HEIC Firefox zip plus test/extension-firefox.test.ts); row 2 c096aea (addons-linter dev dep, MPL-2.0, dev only, 177 packages; lint test); row 3 62a371d (HEIC Firefox store text); row 4 4491318 (image saver Firefox zip, blob URL when URL.createObjectURL exists; KITS gained the image saver); row 5 1540eb9 (image saver Firefox store text); row 7 d68e223 (GIF to JPG image saver line; 2 occurrences on one line, so grep -c prints 1).
 F6 check 1 pass: build prints image saver Chrome (14 files, Pro off), image saver firefox (14 files, Pro off), heic Chrome (14 files), heic firefox (14 files).
