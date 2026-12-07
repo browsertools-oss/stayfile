@@ -1,7 +1,7 @@
-# Foreman report 12-05-2026
+# Foreman report 12-07-2026
 
-**Yesterday's runs:** The last three daily runs succeeded (the 6pm run of 12-04, 3 min; the 6am run of 12-04, 6 min; the 6pm run of 12-03, 36 min). The 12-02 morning run failed on time (1h06m); no failures since. Shipped in the last 26 hours: the row 5 readiness check of the old plan (508 tests, thin 0), a log entry, and ops notes. The workers stopped early because the old plan was spent. Nothing in the new 12-05 plan is marked DONE yet, so there was nothing to un-mark. No ops/discarded.txt. The boss's answer last night said to log and stop; done.
+**Yesterday's runs:** The last six daily runs all succeeded (latest 12-07 02:47 UTC, 33 min; before that 38 and 42 min with work, 3 to 6 min when idle). Shipped since yesterday: the 12-06 evening idle log (358bcd9), the CEO's MIT note, and the boss's new weekly plan. No site code changed. No ops/discarded.txt entries. The boss's answer from last night says to stop when the plan is spent. Nothing new is marked DONE, so nothing to un-mark; LICENSE does not exist yet, which matches row 2 not yet run.
 
-**Plan changes:** Open `qa` issue 53 is already at the top of row 1 as `## QA 53 fixes`. I checked the code: the duplicate store notice (index.astro line 24) and the checkbox label (PdfTool.astro line 97) match the spec, and extension-heic/ does not exist yet, so row 2 starts clean. I added one note to row 1 saying so and to commit (a) before (b). Issue 53 stays open until the fixes are in. No new guardrail: no worker mistake repeated.
+**Plan changes:** Open `qa` issue 60 (deployed 2b51533) was only in row 3 (evening). Moved it to the top of today's morning row 2, before the license work; row 3 now does it only if row 2 didn't finish it, else idle. Issue 60 stays open until its fixes are in. No new guardrail: no repeated worker mistake.
 
-**Needs the boss:** Nothing. Reminder: the issue asks for the privacy date to be the change date; the plan keeps 4 December 2026 (the day it was written), which is the boss's ruling.
+**Needs the boss:** nothing.
