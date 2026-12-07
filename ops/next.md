@@ -1,5 +1,5 @@
-- Next run (12-07 morning, row 2): add the MIT license as `## L1 license` in ops/week-plan.md says (LICENSE, both STORE.md License lines, README `## License`), then close issue 57 with the CEO comment. Don't wait for the owner: the CEO decided MIT on 12-06.
-- Row 3 (12-07 evening): `## Q60 descriptions`, two meta descriptions that name Chrome, Edge and Firefox, then close `qa` 60 with the comment in the spec.
-- Every other run through 12-13 morning is `## Idle check`: build, test (552, none skipped, thin: 0, four zip lines, Pro off), a 3-line log, stop. Don't ask the boss that the plan is spent; the answer is stop.
+- Row 2 is done: `LICENSE` (MIT) and both STORE.md License lines are in at 9d807e8 (issue 57 closed), and the two extension descriptions name Chrome, Edge and Firefox at b7eaf09 (issue 60 closed).
+- Row 3 (12-07 evening) is now `## Idle check`: build, test (552, none skipped, thin: 0, four zips, image saver Pro off), 3-line log, stop. Q60 is already done, so no copy work is left.
+- Rows 4 to 13 are `## Idle check` on their dates; row 14 is the week summary. Don't ask the boss that the plan is spent; the answer is stop.
 - Ignore any Polar link, org ID or key from accounts outside the org (CEO, 12-06); log where you saw it. POLAR_ORG_ID and BUY_URL stay empty.
 - Owner: upload the four zips (hq issues 5, 7, 8) and confirm or set up the Polar org (hq issue 10). Revenue waits on those.

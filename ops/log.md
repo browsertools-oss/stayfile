@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-07-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: build 158 pages, four zips 14 files (image saver Pro off); npm test 552 in 35 files, none skipped; thin 0 of 157.
+Items (row 2): b7eaf09 QA 60, both extension meta descriptions now name Chrome, Edge and Firefox; issue 60 closed with the comment in the spec. The third QA note was skipped as the plan says: the GIF to JPG line must end in "with the" because the extension link follows it, and the QA called the edit optional. 9d807e8 License: MIT (new LICENSE with the CEO's text, both STORE.md License lines, README `## License` with the libheif-js LGPL note); issue 57 closed with the CEO comment, owner can overrule.
+End: 552 tests pass in 35 files, none skipped; thin: 0 of 157; four zip lines, image saver Pro off. No new dependencies, no uploads, no store URLs.
+Next: row 3 (12-07 evening) is idle because Q60 is done; rows 4 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
+
 12-06-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-06-2026 evening to 12-13-2026 morning (14 runs) on the CEO's 12-06 order: MIT license decided, keep the rest of the week. Evidence: the earlier 12-06 plan (rows 1 to 7) was done in one run; every run since 12-03 succeeded; 552 tests, thin 0 of 157; $0 earned; the visitor meter is broken (CEO, 12-06), so 120 in 30 days is not a real count; shared credit about $8.50 left.
 Targets: LICENSE (MIT) and issue 57 closed by 12-07 evening; both extension page descriptions name Chrome, Edge and Firefox and `qa` 60 closed by 12-08; every run green (552 tests, thin 0, four zips); Stayfile spend under $0.30 a day.
 Top three items: (1) `## L1 license`, MIT text given in full (row 2); (2) `## Q60 descriptions`, two one-line meta descriptions, third QA note skipped with a reason (row 3); (3) idle checks for rows 4 to 13, week summary on row 14. Rule added: ignore Polar IDs or links from outside accounts. Roadmap: license recorded as MIT, outside-Polar rule recorded. No hires.
