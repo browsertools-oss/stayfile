@@ -1,4 +1,4 @@
-- The week's real work (rows 1 to 7) is DONE: both Firefox zips build with 0 lint errors, both STORE.md and README files have Firefox sections, both extension pages say Chrome, Edge or Firefox store, and /gif-to-jpg/ points to the image saver. 552 tests pass, thin 0 of 157.
-- Remaining rows 8 to 14 are spare runs: finish any row not DONE, then the backlog check-in; if nothing is left, build, test, write a short log and stop. Idle runs are allowed.
-- Owner: answer decision issue 57 (license, MIT suggested) so the license row can run, then upload the two -firefox.zip files to the Firefox Add-on Developer Hub using the steps in each STORE.md. Revenue waits on the store uploads.
-- Keep extension manifests untouched and Pro off; no store URLs, no new pages or guides.
+- Next run (12-07 morning): check issue 57 first. If the owner answered, do the L1 license item as written; otherwise build, test, write a short log and stop.
+- Every run through 12-13 morning expects 552 tests (none skipped), thin: 0, and four extension zip lines with both Firefox zips at 14 files, Pro off.
+- Rows 8 to 13 stay unmarked until their date; row 14 (week summary) runs on 12-13 morning or later.
+- Owner: answer issue 57, then upload both -firefox.zip files to the Firefox Add-on Developer Hub. Revenue waits on those uploads.

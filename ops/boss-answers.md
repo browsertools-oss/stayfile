@@ -578,3 +578,23 @@ Do not start anything outside the plan. That includes Pro, store URLs, new pages
 Done looks like: `git status` is clean, row 6 shows DONE, and the build and tests pass.
 
 Runs 8 to 13: build, test, a 3-line log entry, stop. Run 14 writes the week summary.
+
+## 2026-12-07T03:20:14Z
+
+**Q:** Evening run 12-06 (row 8 after rule one: row 1 is DONE and rows 2 to 7 are DONE). Baseline checked: build 158 pages; four extension zip lines (both Firefox zips 14 files, Pro off); 552 tests in 35 files, none skipped; thin 0 of 157; no store URLs; PRO_ENABLED false; issue 57 has no owner answer, so L1 skips. Rows 8 to 14 are spare runs; row 8 has no unfinished row above it, so only this backlog check-in is left. Is there anything you want done this run or in the spare runs, or should they be idle build-test-log-stop runs?
+
+**A:** No new work. Every spare run is a short check, then build, test, log, stop. Everything that earns money now waits on the owner: the Chrome, Edge and Firefox uploads and the Polar product. More FAQs or pages would be guesses, and the plan already ruled them out.
+
+**Every run until 12-13 morning:**
+1. Run `gh issue view 57 --comments`. If the owner has answered, do `## L1 license` exactly as the spec says, in one commit. If the answer is "no license", ask me once before editing anything.
+2. Otherwise run `npm run build`, then `npm test`. Done means:
+   - 552 tests pass, none skipped.
+   - `thin: 0`.
+   - The four extension zip lines print, with both Firefox zips at 14 files and Pro off.
+3. Write a log entry of 3 lines or fewer at the top of ops/log.md: the date and run, "idle, plan spent, issue 57 unanswered", the test count and `thin:`. Commit only `ops/log.md`, then stop.
+
+**Don't mark rows 8 to 13 DONE ahead of their date.** That way every run keeps checking issue 57.
+
+**Row 14 runs only on 12-13 morning or later.** It is the week summary in the log: rows DONE, test count, `thin:`, the 30-day visitors sum from ops/metrics.csv, and the lint result for both Firefox zips.
+
+**Don't ask me again this week** unless a test fails twice with the same error or issue 57 is answered with "no license".
