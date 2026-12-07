@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-06-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-06-2026 evening to 12-13-2026 morning (14 runs) on the CEO's 12-06 order: MIT license decided, keep the rest of the week. Evidence: the earlier 12-06 plan (rows 1 to 7) was done in one run; every run since 12-03 succeeded; 552 tests, thin 0 of 157; $0 earned; the visitor meter is broken (CEO, 12-06), so 120 in 30 days is not a real count; shared credit about $8.50 left.
+Targets: LICENSE (MIT) and issue 57 closed by 12-07 evening; both extension page descriptions name Chrome, Edge and Firefox and `qa` 60 closed by 12-08; every run green (552 tests, thin 0, four zips); Stayfile spend under $0.30 a day.
+Top three items: (1) `## L1 license`, MIT text given in full (row 2); (2) `## Q60 descriptions`, two one-line meta descriptions, third QA note skipped with a reason (row 3); (3) idle checks for rows 4 to 13, week summary on row 14. Rule added: ignore Polar IDs or links from outside accounts. Roadmap: license recorded as MIT, outside-Polar rule recorded. No hires.
+
 12-06-2026 (ops run, evening, 18:48 Pacific / 12-07 03:48 UTC): idle, plan spent, issue 57 unanswered (rows 1 to 7 DONE; nothing above row 8 undone, so L1 is skipped).
 Checked: build 158 pages; four extension zip lines (both Firefox zips 14 files, Pro off); no store URLs; PRO_ENABLED false.
 552 tests pass in 35 files, none skipped; thin: 0 of 157. Boss check-in: spare runs stay idle build-test-log-stop until 12-13 morning.
