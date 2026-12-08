@@ -8,12 +8,12 @@ import Base from '../../layouts/Base.astro';
   <h2>How to use it</h2>
   <ol>
     <li>Right-click the image you want and pick Save image as, then PNG, JPG or WebP.</li>
-    <li>The first time, Chrome asks you to allow access to site data. Allow it once and the save carries on.</li>
+    <li>The first time, your browser (Chrome, Edge or Firefox) asks you to allow access to site data. Allow it once and the save carries on.</li>
     <li>The new file lands in your Downloads folder, named after the original picture with the new extension.</li>
   </ol>
   <h2>Why it asks for access to websites</h2>
-  <p>Most pictures are stored on a different server than the page you are on. To read one, Chrome needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. Without it, saving works only when the image's server happens to allow other programs to read its pictures, which most do not.</p>
-  <p>To remove the permission, open Chrome's menu, choose Extensions and Manage extensions, open the Stayfile Image Saver details, then find Site access and turn it off. The prompt comes back the next time the extension needs the wider access.</p>
+  <p>Most pictures are stored on a different server than the page you are on. To read one, the browser needs your permission for the extension to load images from websites. It is used only when you pick Save image as, and only for the image you clicked. Without it, saving works only when the image's server happens to allow other programs to read its pictures, which most do not.</p>
+  <p>To remove the permission, open your browser's extension settings. In Chrome or Edge: menu, Extensions, Manage extensions, open the Stayfile Image Saver details, then find Site access and turn it off. In Firefox: menu, Add-ons and themes, open Stayfile Image Saver, then the Permissions tab. The prompt comes back the next time the extension needs the wider access.</p>
   <h2>What it reads and saves</h2>
   <p>It reads the images Chrome can show: WebP, AVIF, PNG, JPG, GIF and BMP. It writes PNG, JPG or WebP. An animated GIF or WebP is saved as its first frame. JPG has no transparency, so transparent areas turn white; PNG and WebP keep them. The file keeps the original name with the new extension, so photo.webp becomes photo.png.</p>
   <p>For files already on your computer, use the <a href="/webp-to-png/">WebP to PNG</a>, <a href="/avif-to-png/">AVIF to PNG</a>, <a href="/webp-to-jpg/">WebP to JPG</a> or <a href="/convert-image/">image converter</a> pages.</p>
@@ -21,5 +21,5 @@ import Base from '../../layouts/Base.astro';
   <p>It does not upload your images. There is no analytics, no account and no ads in the extension, and it loads no code from the internet: everything it runs is in the package you install. The <a href="/image-saver/privacy/">privacy page</a> lists what it touches and what it collects, which is nothing.</p>
   <p>For iPhone photos already on your computer, the <a href="/heic-to-jpg-extension/">HEIC to JPG extension</a> converts HEIC files the same way, on your computer.</p>
   <h2>Source code</h2>
-  <p>The full source is on GitHub at <a href="https://github.com/browsertools-oss/stayfile/tree/main/extension">github.com/browsertools-oss/stayfile/tree/main/extension</a>. The tests load the extension in Chrome, convert a WebP to PNG and save a real PNG through Chrome's downloads API, so the save path is checked, not only the conversion.</p>
+  <p>The full source is on GitHub at <a href="https://github.com/browsertools-oss/stayfile/tree/main/extension">github.com/browsertools-oss/stayfile/tree/main/extension</a>. The tests load the extension in Chrome, convert a WebP to PNG and save a real PNG through Chrome's downloads API, so the save path is checked, not only the conversion. The Firefox zip is also checked with Mozilla's add-on linter in the tests.</p>
 </Base>
