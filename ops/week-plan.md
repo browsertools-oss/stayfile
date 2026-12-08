@@ -79,7 +79,7 @@ This week's targets and how to check them:
 | 1 | 12-06-2026 | evening | Idle check run (build, test, log). DONE 358bcd9 |
 | 2 | 12-07-2026 | morning | First `## Q60 descriptions` (open `qa` issue 60, two one-line edits, its own commit), then `## L1 license`. Done: `LICENSE` committed, both STORE.md License lines say MIT, README has `## License`, issue 57 closed with the CEO comment, build and tests pass. One commit "License: MIT". DONE b7eaf09 DONE 9d807e8 |
 | 3 | 12-07-2026 | evening | `## Q60 descriptions` if row 2 did not finish it, otherwise `## Idle check`. Done: both built pages contain "Chrome, Edge and Firefox", issue 60 closed with the comment in the spec, build and tests pass, `thin: 0`. One commit "QA 60: extension page descriptions". DONE 040f501 |
-| 4 | 12-08-2026 | morning | Rows 2 and 3 if not DONE. Otherwise `## Idle check`. |
+| 4 | 12-08-2026 | morning | First `## Q63 notes` (open `qa` issue 63, three small copy edits, its own commit, then close the issue). Rows 2 and 3 are DONE (verified 12-08: LICENSE, STORE.md lines, both descriptions, issues 57 and 60 closed). Then `## Idle check`. |
 | 5 | 12-08-2026 | evening | `## Idle check`. |
 | 6 | 12-09-2026 | morning | `## Idle check`. |
 | 7 | 12-09-2026 | evening | `## Idle check`. |
@@ -90,6 +90,18 @@ This week's targets and how to check them:
 | 12 | 12-12-2026 | morning | `## Idle check`. |
 | 13 | 12-12-2026 | evening | `## Idle check`. |
 | 14 | 12-13-2026 | morning | `## Idle check`, then a week summary in the log: rows DONE with hashes, test count, `thin:`, 30-day visitors from ops/metrics.csv (say the meter is known broken), lint result for both Firefox zips, issues 57 and 60 state. |
+
+## Q63 notes
+
+Files: `src/pages/image-saver/index.astro` and `src/pages/heic-to-jpg-extension/index.astro` only. Copy rules apply: plain words, no dashes, no store URLs, no other extension named.
+
+1. Image saver line 4 (description) stays as it is. HEIC line 4: replace `Open source, no upload.` with `Open source, no upload, no tracking.` (extension-heic/STORE.md line 52 says no tracking, so the claim holds).
+2. Image saver line 11: replace `The first time, Chrome asks you to allow access to site data.` with `The first time, your browser (Chrome, Edge or Firefox) asks you to allow access to site data.`
+3. Image saver line 15: replace the first `Chrome needs your permission` with `the browser needs your permission`.
+4. Image saver line 16: replace the whole paragraph with `<p>To remove the permission, open your browser's extension settings. In Chrome or Edge: menu, Extensions, Manage extensions, open the Stayfile Image Saver details, then find Site access and turn it off. In Firefox: menu, Add-ons and themes, open Stayfile Image Saver, then the Permissions tab. The prompt comes back the next time the extension needs the wider access.</p>`
+5. Image saver line 18: leave "the images Chrome can show" alone.
+6. Image saver line 24: keep the text, and add at the end of the paragraph, right before `</p>`: ` The Firefox zip is also checked with Mozilla's add-on linter in the tests.`
+7. `npm run build`, `npm test` (552, none skipped, `thin: 0`). Commit both files by path as "QA 63: extension page notes", then `gh issue close 63 --comment "Fixed in <hash>: HEIC description keeps no tracking, image saver steps name Chrome, Edge and Firefox, Firefox lint mentioned."` Add `DONE <hash>` to row 4.
 
 ## L1 license
 
