@@ -78,7 +78,7 @@ This week's targets and how to check them:
 |---|---|---|---|
 | 1 | 12-06-2026 | evening | Idle check run (build, test, log). DONE 358bcd9 |
 | 2 | 12-07-2026 | morning | First `## Q60 descriptions` (open `qa` issue 60, two one-line edits, its own commit), then `## L1 license`. Done: `LICENSE` committed, both STORE.md License lines say MIT, README has `## License`, issue 57 closed with the CEO comment, build and tests pass. One commit "License: MIT". DONE b7eaf09 DONE 9d807e8 |
-| 3 | 12-07-2026 | evening | `## Q60 descriptions` if row 2 did not finish it, otherwise `## Idle check`. Done: both built pages contain "Chrome, Edge and Firefox", issue 60 closed with the comment in the spec, build and tests pass, `thin: 0`. One commit "QA 60: extension page descriptions". |
+| 3 | 12-07-2026 | evening | `## Q60 descriptions` if row 2 did not finish it, otherwise `## Idle check`. Done: both built pages contain "Chrome, Edge and Firefox", issue 60 closed with the comment in the spec, build and tests pass, `thin: 0`. One commit "QA 60: extension page descriptions". DONE 040f501 |
 | 4 | 12-08-2026 | morning | Rows 2 and 3 if not DONE. Otherwise `## Idle check`. |
 | 5 | 12-08-2026 | evening | `## Idle check`. |
 | 6 | 12-09-2026 | morning | `## Idle check`. |
