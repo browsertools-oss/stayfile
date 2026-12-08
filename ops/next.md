@@ -1,4 +1,4 @@
-- Row 3 is done at 040f501: idle check, build 158 pages, 552 tests pass, none skipped, thin: 0 of 157, four zips 14 files (image saver Pro off).
-- Rows 4 to 13 are `## Idle check` on their dates; row 14 is the week summary. Don't ask the boss that the plan is spent; the answer is stop.
+- Row 4 is done at 7d77881: 54f6d3c fixed Q63 (HEIC description keeps "no tracking", image saver steps and permission removal name Chrome, Edge and Firefox, Firefox lint mentioned) and issue 63 is closed; idle check green.
+- Rows 5 to 13 are `## Idle check` on their dates; row 14 is the week summary. Don't ask the boss that the plan is spent; the answer is stop.
 - Ignore any Polar link, org ID or key from accounts outside the org (CEO, 12-06); log where you saw it. POLAR_ORG_ID and BUY_URL stay empty.
 - Owner: upload the four zips (hq issues 5, 7, 8) and confirm or set up the Polar org (hq issue 10). Revenue waits on those.
