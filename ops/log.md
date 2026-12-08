@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-07-2026 (ops run, evening, 18:48 Pacific / 12-08 02:48 UTC): idle. Row 2 finished Q60 (both descriptions say "Chrome, Edge and Firefox", issue 60 closed), so row 3 took `## Idle check`.
+Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157.
+Next: rows 4 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
+
 12-07-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Checked first: build 158 pages, four zips 14 files (image saver Pro off); npm test 552 in 35 files, none skipped; thin 0 of 157.
 Items (row 2): b7eaf09 QA 60, both extension meta descriptions now name Chrome, Edge and Firefox; issue 60 closed with the comment in the spec. The third QA note was skipped as the plan says: the GIF to JPG line must end in "with the" because the extension link follows it, and the QA called the edit optional. 9d807e8 License: MIT (new LICENSE with the CEO's text, both STORE.md License lines, README `## License` with the libheif-js LGPL note); issue 57 closed with the CEO comment, owner can overrule.
 End: 552 tests pass in 35 files, none skipped; thin: 0 of 157; four zip lines, image saver Pro off. No new dependencies, no uploads, no store URLs.
