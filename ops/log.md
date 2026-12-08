@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-08-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 4. Q63 notes: 54f6d3c, HEIC description now says "no tracking"; the image saver steps name Chrome, Edge and Firefox and the permission removal paragraph gives the Chrome and Edge path and the Firefox path; the Source code section now mentions the Firefox zip lint check. Issue 63 closed with the comment in the spec. Then `## Idle check`.
+Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157. No new dependencies, no store URLs, no uploads.
+Next: rows 5 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
+
 12-07-2026 (ops run, evening, 18:48 Pacific / 12-08 02:48 UTC): idle. Row 2 finished Q60 (both descriptions say "Chrome, Edge and Firefox", issue 60 closed), so row 3 took `## Idle check`.
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157.
 Next: rows 4 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
