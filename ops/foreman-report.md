@@ -1,9 +1,9 @@
-# Foreman report 12-08-2026
+# Foreman report 12-09-2026
 
-**Yesterday's runs:** The last six daily runs all succeeded (12-07 evening run 32 min, 12-07 morning 3 min after a work day, earlier 33 to 42 min). Shipped since yesterday: QA 60 descriptions (b7eaf09), MIT license (9d807e8), idle check log (040f501). No failures, no ops/discarded.txt file.
+**Yesterday's runs:** The last six daily runs all succeeded. 12-08 morning ran 3 min (row 4 work), 12-08 evening ran 2 min (idle check). Shipped: Q63 extension page notes (54f6d3c), idle log (e6e4b54), row and next.md updates. No failures, no ops/discarded.txt file, no boss questions today.
 
-**Checked DONE rows:** Row 2 and row 3 are real: LICENSE exists with the MIT text, both STORE.md files have the License: MIT line, the README has `## License`, both page descriptions say "Chrome, Edge and Firefox", issues 57 and 60 are CLOSED. Row 3 was an idle check by design (Q60 was finished in row 2).
+**Checked DONE rows:** Row 4 is real: the HEIC description says "no upload, no tracking", the image saver has the "Chrome, Edge or Firefox" permission line and the Firefox linter sentence, and issue 63 is CLOSED. Row 5 is real: the log entry exists (build 158 pages, 552 tests, thin 0 of 157). No open `qa` issues.
 
-**Plan changes:** New open `qa` issue 63 (three small copy notes on the extension pages, deployed 3ba79d6). Added `## Q63 notes` to the plan with exact lines and text, and put it at the top of today's morning row 4. The workers close issue 63 when committed; I leave it open until then. No new guardrail: no repeated worker mistake.
+**Plan changes:** None. Row 6 today is an idle check, which is what the plan wants. No repeated worker mistake, so no new guardrail.
 
-**Needs the boss:** nothing. Revenue still waits on the owner (store uploads, Polar); no outside-account IDs were seen.
+**Needs the boss:** nothing. Revenue still waits on the owner (store uploads, hq issues 5, 7, 8; Polar, hq issue 10). Note: the visitor meter is known broken (CEO, 12-06), so ops/metrics.csv visitor counts mean nothing.
