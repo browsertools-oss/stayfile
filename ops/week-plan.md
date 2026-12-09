@@ -81,7 +81,7 @@ This week's targets and how to check them:
 | 3 | 12-07-2026 | evening | `## Q60 descriptions` if row 2 did not finish it, otherwise `## Idle check`. Done: both built pages contain "Chrome, Edge and Firefox", issue 60 closed with the comment in the spec, build and tests pass, `thin: 0`. One commit "QA 60: extension page descriptions". DONE 040f501 |
 | 4 | 12-08-2026 | morning | First `## Q63 notes` (open `qa` issue 63, three small copy edits, its own commit, then close the issue). Rows 2 and 3 are DONE (verified 12-08: LICENSE, STORE.md lines, both descriptions, issues 57 and 60 closed). Then `## Idle check`. DONE 54f6d3c |
 | 5 | 12-08-2026 | evening | `## Idle check`. DONE e6e4b54 |
-| 6 | 12-09-2026 | morning | `## Idle check`. |
+| 6 | 12-09-2026 | morning | `## Idle check`. DONE 9764cb6 |
 | 7 | 12-09-2026 | evening | `## Idle check`. |
 | 8 | 12-10-2026 | morning | `## Idle check`. |
 | 9 | 12-10-2026 | evening | `## Idle check`. |
