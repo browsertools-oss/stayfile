@@ -1,4 +1,4 @@
-- Row 5 is done at e6e4b54: idle check green (552 tests in 35 files, none skipped, thin 0 of 157, four zips 14 files each, image saver Pro off).
-- Rows 6 to 13 are `## Idle check` on their dates; row 14 is the week summary. Don't ask the boss that the plan is spent; the answer is stop.
+- Row 6 is done at 9764cb6: idle check green (552 tests in 35 files, none skipped, thin 0 of 157, four zips 14 files each, image saver Pro off).
+- Rows 7 to 13 are `## Idle check` on their dates; row 14 is the week summary. Don't ask the boss that the plan is spent; the answer is stop.
 - Ignore any Polar link, org ID or key from accounts outside the org (CEO, 12-06); log where you saw it. POLAR_ORG_ID and BUY_URL stay empty.
 - Owner: upload the four zips (hq issues 5, 7, 8) and confirm or set up the Polar org (hq issue 10). Revenue waits on those.
