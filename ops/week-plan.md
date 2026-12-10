@@ -82,7 +82,7 @@ This week's targets and how to check them:
 | 4 | 12-08-2026 | morning | First `## Q63 notes` (open `qa` issue 63, three small copy edits, its own commit, then close the issue). Rows 2 and 3 are DONE (verified 12-08: LICENSE, STORE.md lines, both descriptions, issues 57 and 60 closed). Then `## Idle check`. DONE 54f6d3c |
 | 5 | 12-08-2026 | evening | `## Idle check`. DONE e6e4b54 |
 | 6 | 12-09-2026 | morning | `## Idle check`. DONE 9764cb6 |
-| 7 | 12-09-2026 | evening | `## Idle check`. |
+| 7 | 12-09-2026 | evening | `## Idle check`. DONE b9148b4 |
 | 8 | 12-10-2026 | morning | `## Idle check`. |
 | 9 | 12-10-2026 | evening | `## Idle check`. |
 | 10 | 12-11-2026 | morning | `## Idle check`. |
