@@ -92,7 +92,7 @@ Files: `src/pages/image-saver/index.astro` only. This overrides Q63 item 5 ("lea
 | 5 | 12-08-2026 | evening | `## Idle check`. DONE e6e4b54 |
 | 6 | 12-09-2026 | morning | `## Idle check`. DONE 9764cb6 |
 | 7 | 12-09-2026 | evening | `## Idle check`. DONE b9148b4 |
-| 8 | 12-10-2026 | morning | First `## Q66 notes` (open `qa` issue 66, one line edit, its own commit, then close the issue; CEO 12-09: fix before any listing goes live). Then `## Idle check`. |
+| 8 | 12-10-2026 | morning | First `## Q66 notes` (open `qa` issue 66, one line edit, its own commit, then close the issue; CEO 12-09: fix before any listing goes live). Then `## Idle check`. DONE d2beb18 |
 | 9 | 12-10-2026 | evening | `## Idle check`. |
 | 10 | 12-11-2026 | morning | `## Idle check`. |
 | 11 | 12-11-2026 | evening | `## Idle check`. |

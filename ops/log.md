@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-10-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 8. Q66 notes d2beb18: the image saver "What it reads and saves" paragraph now says "the images your browser can show", so the page is consistent with Chrome, Edge and Firefox. The source code paragraph was left unchanged: the planned sentence adds "(the Firefox zip is checked separately, below)" but the paragraph already ends with the Firefox zip lint check from QA 63, so it would repeat the same fact and "below" points at nothing; the close comment says this. The HEIC page body already said there is no analytics and linked the privacy page (line 22), so nothing changed there. Issue 66 closed. Then `## Idle check`.
+Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157. No new dependencies, no uploads, no store URLs.
+Next: row 9 (12-10 evening) and rows 10 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
+
 12-09-2026 (ops run, evening, 18:49 Pacific / 12-10 02:49 UTC): idle. Row 7.
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157.
 Next: rows 8 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
