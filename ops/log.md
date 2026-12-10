@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-09-2026 (ops run, evening, 18:49 Pacific / 12-10 02:49 UTC): idle. Row 7.
+Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157.
+Next: rows 8 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
+
 12-09-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): idle. Row 6.
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157.
 Next: rows 7 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
