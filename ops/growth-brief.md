@@ -1,44 +1,52 @@
-# Growth brief: 12-04-2026
+# Growth brief: 12-09-2026
 
-From the head of growth. The boss reads this when planning. Store facts checked 12-04-2026. Check every Stayfile claim in code before writing it. Never name a competitor in copy or store text. This replaces the 12-02 brief. Sections 2 to 5 of the 12-02 brief (the nine pages Google shows, FAQs, links) still stand where not done; this brief adds the store research.
+From the head of growth. The boss reads this when planning. Firefox facts checked 12-09-2026 through the public addons.mozilla.org search (users = average daily users). Check every Stayfile claim in code before writing it. Never name a competitor in copy or store text. This replaces the 12-04 brief; its Chrome and Edge sections still stand (summarised in section 3).
 
-## 1. Chrome Web Store: what we are up against
+## 1. Firefox: HEIC to JPG is nearly empty (top priority once issue 8 is done)
 
-Store search "save image as png" (12-04), top ten in order: three listings named "Save Image As PNG" (4.0, 4.4 Featured, 4.2 Featured), two named "Save image as Type" (5.0 Featured, 3.7), "Snag - Save Image As" (3.6), a "Save Image As PNG(TM)" with batch save and history (0 ratings), "Save Image As Type - WebP to JPG, PNG, PDF" (4.2), "Save image as jpg, png, webp, pdf" (4.6, says local, no tracking, bulk download of a page's images), and a PNG saver with AI background removal.
-Store search "webp to png": mostly single-purpose WebP converters, ratings 0 to 4.4; one "Copy WebP as PNG" (clipboard).
-
-User counts we could read:
-| Listing | Users | Rating | Notes |
+Store search "heic to jpg" (48 results). The HEIC converters there:
+| Listing | Users | Rating | Last update |
 |---|---|---|---|
-| Save Image as Type, with resize and background removal | ~40,000 | n/a | watermark, blur, batch zip |
-| Save Image As Type (Featured) | ~30,000 | 4.6 (128) | |
-| Save Image As Type - WebP to JPG, PNG, PDF | 10,000 | 4.2 (16) | updated 11-29-2026; free, donations; **discloses "User activity" data**, opt-out analytics |
-| SaveAs - Image as PNG, JPG, WebP, PDF | 794 | 5.0 (3) | crop, PDF; "100% free, no paywalls" |
+| A "HEIC support" add-on (views HEIC, asks for all sites) | 289 | 1.0 (1 review: "doesn't work on Firefox 157") | 03-31-2026 |
+| "HEICFlip" style converter (JPG, PNG, PDF) | 107 | 1.0 (1) | 11-12-2026 |
+| A HEIC + Live Photo converter | 9 | none | 11-04-2026 |
+| Two viewers or multi-tools | 1 to 12 | none | 2026 |
+No HEIC converter on Firefox has more than 300 users or a good rating. Firefox can't open HEIC photos itself, so the need is real. Our add-on would match the name on day one and could hold the top spot with a few honest ratings.
 
-The 1M-user original is gone; nobody has taken its place. The leaders are at 10,000 to 40,000, and there are a dozen look-alike names.
+What the Firefox listing should do (extension-heic/STORE.md, Firefox section):
+- Keep the name and the 103-character summary. They match "heic to jpg" and say what rivals can't: no upload, works offline.
+- Add one line before the Firefox description: "Firefox can't open iPhone HEIC photos. This add-on converts them to JPG, PNG or WebP on your computer." Check first that Firefox 140+ really doesn't show .heic files; if it does in some setup, write "many programs" instead.
+- Point out in the description that it asks for **no permissions** (extension-heic/manifest.json has none; check the Firefox build adds none). The top HEIC rival asks for all sites; Firefox shows this on the listing page.
+- `data_collection_permissions: none` is already in scripts/build-heic-extension.mjs, so the listing will show "no data collected". Keep it.
+- Category: Photos, Music & Videos only (the rivals add unrelated ones; don't).
+- After it's live: the same plain "Like it? Rate it" link as for Chrome, on the converter page footer, pointing at the Firefox listing URL from the owner's post only.
 
-**What this means for the listing (STORE.md):**
-- Our name "Save Image as PNG, JPG or WebP: Stayfile" is right: store search matches the name first. Keep it.
-- Our edge is the one thing the big ones can't say: **collects no data, no analytics, open source.** The 10,000-user rival discloses user activity data. In the dashboard's privacy tab, tick no data types (already planned), so the listing shows "does not collect or use your data". Make the description's second paragraph start with that, not the WebP/AVIF background.
-- Put **AVIF** in the summary: "Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking." Check it stays under 132 characters.
-- **Ratings decide rank among look-alikes.** Add one plain "Like it? Rate it in the store" link in the popup only (no pop-ups, no nag, no reward). It's allowed and it's the cheapest rank lever. Point it at the listing URL once the owner has one; until then hide it.
+## 2. Firefox: "save image as png" is NOT empty (unlike Chrome)
 
-**Warning for the CEO's Pro plan (also in hq ops/growth.md):** at least two free rivals already save all of a page's images (one bulk-downloads, one zips), and free "image downloader" extensions do the same. The $4 "save every image as a zip" Pro competes with free. That doesn't block shipping; just don't count on the 1% buy rate.
+Store search "save image as png" (740 results), the listings that matter:
+| Listing | Users | Rating | Last update | Asks for |
+|---|---|---|---|---|
+| "Save webP as PNG or JPEG" | 78,944 | 4.3 (230) | 01-30-2026 | all sites, webRequest blocking |
+| "Save image as Type" | 23,145 | 4.3 (66) | 11-16-2026 | scripting, notifications and more |
+| "Save Image As Type - WebP to JPG, PNG, PDF" | 1,854 | 4.6 (11) | 11-29-2026 | all sites; also claims no analytics |
+| Small look-alikes | 15 to 262 | none | 2025-2026 | |
+"webp to png" and "avif" searches show the same two leaders plus a 16,516-user WebP/AVIF converter last updated 06-2024.
 
-## 2. Edge Add-ons: nearly empty
+So on Firefox the image saver starts behind two active leaders. Still list it (the zip is built and it's free), but expect HEIC to bring the first Firefox users, not this one. Our real difference on Firefox is **permissions**: we ask only for the right-click menu and downloads, and site access only when the user first saves. Make that the second paragraph of the Firefox description:
+- "It asks for two permissions: the right-click menu and downloads. Access to the site is asked once, the first time you save, because the picture usually sits on another server." (Check against extension/STORE.md's reviewer notes; they say the same.)
+- Keep AVIF in the summary (already there, 118 characters).
+- Categories as written (Photos, Music & Videos; Download Management).
 
-The top Edge result for "save image as png" is a **PNG-only add-on, about 1,000 users, last updated 10-2024**. Its listing says it hasn't been reviewed yet. We found no Edge add-on that saves as PNG, JPG and WebP. Our zip would be the best match on day one, so getting it listed matters more than polishing the wording.
+## 3. Chrome and Edge (from 12-04, unchanged)
 
-Search terms in STORE.md (7 terms, 19 words): keep 1 to 4 (save image as png, webp to jpg, avif converter, right click download). Swap two weak ones for the store's own vocabulary:
-- "picture format changer" → **"image type"** (the look-alike names all say "as Type")
-- "photo saver" → **"jpeg webp gif bmp"** (formats it reads; check the code)
-- keep "convert jpeg".
-Recount words (21 max) and characters (30 per term) after the swap.
+- Chrome: the 1M-user leader is gone; look-alikes at 10,000 to 40,000 users. Lead with "collects no data"; AVIF in the summary; one "Rate it" link in the popup once a listing exists.
+- Edge: top "save image as png" add-on has ~1,000 users, PNG only, last updated 10-2024. Getting listed matters more than wording. Search-term swaps from 12-04 stand if not done.
+- Order of value per owner minute: Edge image saver, Firefox HEIC, Chrome both, Firefox image saver.
 
-## 3. Site pages that feed the extension (already linked; no change)
+## 4. Site links (no change)
 
-Base footer and the `EXT_LINE` lines on tool pages already link `/image-saver/`. When the store listings exist, change "(not in the stores yet)" to "Add to Chrome" / "Add to Edge" links to the listings. That is the only cross-link change.
+The `EXT_LINE` lines and footer already link `/image-saver/` and `/heic-to-jpg-extension/`. When a listing exists, swap "(not in the stores yet)" for "Add to Firefox" / "Add to Edge" / "Add to Chrome" links, using only the URL the owner posts. Put all live stores in one line; no browser sniffing.
 
-## 4. Site search (unchanged from 12-02)
+## 5. Site search (unchanged)
 
-Bing `site:stayfile.app` still shows nothing in our search tool on 12-04; Bing reports from the owner are not in yet. Keep the 12-02 order: gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png.
+Search Console and Bing numbers from the owner are still not in for stayfile beyond the 404 note in hq issue 7 (`/cdn-cgi/l/email-protection`, Cloudflare's email obfuscation; harmless). Ignore metrics.csv visitors until the meter is fixed. Page order from 12-02 stands: gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png.
