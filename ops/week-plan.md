@@ -79,11 +79,20 @@ This week's targets and how to check them:
 | 1 | 12-06-2026 | evening | Idle check run (build, test, log). DONE 358bcd9 |
 | 2 | 12-07-2026 | morning | First `## Q60 descriptions` (open `qa` issue 60, two one-line edits, its own commit), then `## L1 license`. Done: `LICENSE` committed, both STORE.md License lines say MIT, README has `## License`, issue 57 closed with the CEO comment, build and tests pass. One commit "License: MIT". DONE b7eaf09 DONE 9d807e8 |
 | 3 | 12-07-2026 | evening | `## Q60 descriptions` if row 2 did not finish it, otherwise `## Idle check`. Done: both built pages contain "Chrome, Edge and Firefox", issue 60 closed with the comment in the spec, build and tests pass, `thin: 0`. One commit "QA 60: extension page descriptions". DONE 040f501 |
-| 4 | 12-08-2026 | morning | First `## Q63 notes` (open `qa` issue 63, three small copy edits, its own commit, then close the issue). Rows 2 and 3 are DONE (verified 12-08: LICENSE, STORE.md lines, both descriptions, issues 57 and 60 closed). Then `## Idle check`. DONE 54f6d3c |
+| 4 | 12-08-2026 | morning | First `## Q66 notes
+
+Files: `src/pages/image-saver/index.astro` only. This overrides Q63 item 5 ("leave alone"); the QA and the CEO want the page consistent.
+
+1. Line 18: replace `It reads the images Chrome can show:` with `It reads the images your browser can show:`.
+2. Line 24 (Source code paragraph): replace `The tests load the extension in Chrome, convert` with `The tests load the extension in Chrome (the Firefox zip is checked separately, below), convert`, and leave the rest of the paragraph as it is. If that reads badly, keep the paragraph unchanged and say so in the close comment.
+3. QA note 2 (HEIC page "no tracking" not repeated in the body) is already met: `src/pages/heic-to-jpg-extension/index.astro` line 22 says "There is no analytics, no account and no ads in it" and links the privacy page. Change nothing there (check with `grep -n "no analytics" src/pages/heic-to-jpg-extension/index.astro`).
+4. `npm run build`, `npm test` (552, none skipped, `thin: 0`). Commit the one file by path as "QA 66: image saver browser wording", then `gh issue close 66 --comment "Fixed in <hash>: image saver says 'your browser' and notes the Firefox zip check. The HEIC page body already says there is no analytics (line 22) and links the privacy page."` Add `DONE <hash>` to row 8.
+
+## Q63 notes` (open `qa` issue 63, three small copy edits, its own commit, then close the issue). Rows 2 and 3 are DONE (verified 12-08: LICENSE, STORE.md lines, both descriptions, issues 57 and 60 closed). Then `## Idle check`. DONE 54f6d3c |
 | 5 | 12-08-2026 | evening | `## Idle check`. DONE e6e4b54 |
 | 6 | 12-09-2026 | morning | `## Idle check`. DONE 9764cb6 |
 | 7 | 12-09-2026 | evening | `## Idle check`. DONE b9148b4 |
-| 8 | 12-10-2026 | morning | `## Idle check`. |
+| 8 | 12-10-2026 | morning | First `## Q66 notes` (open `qa` issue 66, one line edit, its own commit, then close the issue; CEO 12-09: fix before any listing goes live). Then `## Idle check`. |
 | 9 | 12-10-2026 | evening | `## Idle check`. |
 | 10 | 12-11-2026 | morning | `## Idle check`. |
 | 11 | 12-11-2026 | evening | `## Idle check`. |
