@@ -32,6 +32,8 @@ English.
 
 ## Description
 
+Don't list image formats in the description. Chrome Web Store rejected 0.1.0 on December 10th, 2026 for keyword spam (reference Yellow Argon) over the line "WebP, AVIF, PNG, JPG, GIF and BMP".
+
 ```
 Right-click any image on a web page and save it as PNG, JPG or WebP.
 
@@ -41,7 +43,7 @@ Many sites now send pictures as WebP or AVIF, which some programs and upload for
 
 What it does
 - Saves the image you right-clicked as PNG, JPG or WebP.
-- Reads the images Chrome can show: WebP, AVIF, PNG, JPG, GIF and BMP. An animated GIF or WebP is saved as its first frame.
+- Works with any image Chrome can display. An animated image is saved as its first frame.
 - JPG has no transparency, so transparent areas turn white in a JPG. PNG and WebP keep them.
 - Names the new file after the original image.
 
@@ -118,7 +120,7 @@ Many sites now send pictures as WebP or AVIF, which some programs and upload for
 
 What it does
 - Saves the image you right-clicked as PNG, JPG or WebP.
-- Reads the images the browser can show: WebP, AVIF, PNG, JPG, GIF and BMP. An animated GIF or WebP is saved as its first frame.
+- Works with any image the browser can display. An animated image is saved as its first frame.
 - JPG has no transparency, so transparent areas turn white in a JPG. PNG and WebP keep them.
 - Names the new file after the original image.
 
@@ -201,7 +203,7 @@ Source code question: answer No. Every file is plain JavaScript written by hand;
 Describe the add-on:
 - Name: comes from the manifest (Save Image as PNG, JPG or WebP: Stayfile).
 - Summary (118 characters): Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking.
-- Description: the text in "## Description" above, with three changes: "the images Chrome can show" becomes "the images Firefox can show"; "runs inside Chrome on your computer" becomes "runs inside Firefox on your computer"; "and Chrome only lets the extension read" becomes "and Firefox only lets the add-on read", and "in Chrome's extension settings" becomes "in Firefox's add-on settings".
+- Description: the text in "## Description" above, with three changes: "any image Chrome can display" becomes "any image Firefox can display"; "runs inside Chrome on your computer" becomes "runs inside Firefox on your computer"; "and Chrome only lets the extension read" becomes "and Firefox only lets the add-on read", and "in Chrome's extension settings" becomes "in Firefox's add-on settings".
 - Categories: Photos, Music & Videos, and Download Management.
 - Support website: https://stayfile.app/contact/
 - Homepage: https://stayfile.app/image-saver/

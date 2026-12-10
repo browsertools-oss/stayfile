@@ -5,7 +5,7 @@ A browser extension for Chrome, Edge and Firefox. Right-click an image and save 
 ## What it does
 
 - Adds one item to the right-click menu on images: Save image as, then PNG, JPG or WebP.
-- Reads the images the browser can show: WebP, AVIF, PNG, JPG, GIF and BMP. An animated GIF or WebP is saved as its first frame.
+- Works with any image the browser can display. An animated image is saved as its first frame.
 - Names the new file after the original image and saves it to your Downloads folder.
 - JPG has no transparency, so transparent areas turn white in a JPG. PNG and WebP keep them.
 
