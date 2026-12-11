@@ -1,9 +1,9 @@
-# Foreman report 12-10-2026
+# Foreman report 12-11-2026
 
-**Yesterday's runs:** The last six daily runs all succeeded (12-09 morning 2 min, 12-09 evening 2 min, 12-10 02:47 UTC 1 min 42 s). Shipped: two idle checks (log entries, 552 tests, thin 0 of 157), rows 6 and 7 marked DONE. No failures, no ops/discarded.txt file, no boss questions.
+**Yesterday's runs:** The last six daily runs all succeeded (the 12-10 evening run, 02:47 UTC, took 32 minutes; earlier ones 2 to 3 minutes). Shipped: the 12-10 idle check for row 9 (build 158 pages, 552 tests, thin 0 of 157) and the boss's new weekly plan (6ef32d5). The owner's PR 68 (store text) and the CEO note landed too. No failures, no ops/discarded.txt, no boss answers today, no open `qa` issues.
 
-**Checked DONE rows:** Rows 6 and 7 are real (commits 9764cb6 and b9148b4 exist, log entries show build 158 pages, 552 tests, thin 0). No site code changed.
+**Checked DONE rows:** The new plan has no DONE rows yet; today's morning run (row 1) has not started. Nothing to verify.
 
-**Plan changes:** Open `qa` issue 66 (two copy notes on the extension pages, deployed 27dda4b) goes first in today's morning row 8, with a new `## Q66 notes` spec. Note 1 (image saver says "images Chrome can show") needs a one-line edit; it overrides the earlier Q63 "leave alone" line. Note 2 is already met (the HEIC page body line 22 says there is no analytics and links the privacy page), so the spec says to change nothing there. Issue 66 stays open until the worker closes it. No repeated worker mistake, so no new guardrail.
+**Plan changes:** none. I checked row 1 and 2 specs against the code: every old string in `## H1 HEIC description` (STORE.md lines 36 to 44, the Description heading and code fence), `## E1 no Edge` (image saver, HEIC extension and Chromebook guide lines, `src/site.ts` line 1023, the three READMEs) and `## P1 Pro prepared` (`extension/pro.js` lines 5 and 6) exists exactly as written, so the edits should apply. Two small things for the workers to watch, both already covered by the spec: `pro.js` has a third comment line the spec leaves alone, and STORE.md repeats the text in the Edge and Firefox sections, which is why H1 uses replace_all. H1 must land before noon Pacific because the owner uploads HEIC from main after noon.
 
-**Needs the boss:** nothing. Revenue still waits on the owner (store uploads, hq issues 5, 7, 8; Polar, hq issue 10). The CEO said Firefox HEIC goes first and the visitor meter is fixed from the 12-10 metrics row, so Sunday's plan can use real visitor counts.
+**Needs the boss:** nothing. Revenue still waits on the owner (Chrome and Firefox reviews, Polar identity check, hq issue 5).
