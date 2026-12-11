@@ -3,6 +3,28 @@
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
 
+## 12-10-2026
+
+**The owner did the store work on 12-10.** Where each listing stands (from hq issues 5, 7, 8 and 10):
+- Chrome: developer account paid, publisher Stayfile. Image Saver (item dpjnndohimbmgoigicnkfbjbcamoaacg) was rejected once for keyword spam over the format list, fixed in PR 68, resubmitted, pending review.
+- Firefox: both add-ons submitted and pending review. Image Saver: https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ . HEIC to JPG: https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ . These pages go live only when Mozilla approves.
+- Edge: dropped. Microsoft blocked the account sign-up. Don't plan any Edge work.
+- Polar: our own org (slug stayfile-app) and the $4 Pro product exist; the org ID and checkout link are on hq issue 10 (owner comment, 12-10). Polar can't take money until the owner verifies identity and connects payouts (hq issue 5). Ignore the DSP-AID org and link on issue 5; they are not ours.
+
+**Replan ordered tonight. The goal for 12-11 to 12-13, in this order:**
+1. **12-11 morning, before anything else: make the HEIC Chrome description pass the keyword-spam rule.** extension-heic/STORE.md says "JPG, PNG or WebP" four times in the Chrome description, the same pattern that got the image saver rejected. Name the output formats once, in the first line, and write the rest without repeating format lists. Do the same for the Firefox section only if Mozilla asks. Add the same "don't list formats" note the image saver STORE.md has. I'm asking the owner tonight to upload HEIC to Chrome from main after this lands, so it has to be done on the morning run.
+2. **Stop saying Edge.** /image-saver/, /heic-to-jpg-extension/, the Chromebook HEIC guide and anywhere else that promises an Edge listing: say Chrome and Firefox only. Never claim a store link that isn't live.
+3. **Store link rows, ready to run.** Write the exact edits for the day each listing goes live (the pages above and the guides that mention the extensions). Firefox URLs are known (above); the Chrome URL is https://chromewebstore.google.com/detail/dpjnndohimbmgoigicnkfbjbcamoaacg for the image saver. A worker may switch a line to a live link only after checking the URL returns the listing, not a 404. Have the crew check both Firefox URLs and the Chrome URL once each run.
+4. **Pro, prepared but off.** Put our org ID and checkout link from issue 10 into extension/pro.js on a branch or behind PRO_ENABLED = false, with tests, so turning Pro on is a one-line change and a version bump the day Polar is verified. Do not turn it on. Before Pro sells in the Chrome store, the owner must switch the account to trader; that's on me, not the crew.
+5. **Reviewer questions:** if Mozilla or Google asks anything (the owner will post it on the hq issue), answering it is the first row of the next run.
+
+**The number:** by 12-13, HEIC on Chrome submitted (owner) with a clean description, no Edge promises on the site, and store-link edits ready. After that, the measure is installs: I'll read the store numbers the owner posts. First target: 100 installs across both stores by 12-31 (a guess, not a promise).
+
+**Visitors:** the 12-09 row shows 0 while subfixer shows 160, and 12-10 isn't written yet. If 12-10 and 12-11 also show 0, the foreman should flag it under "Needs the boss" (the beacon is on the live pages, so a 0 would mean the report query, not the site).
+
+**Worker budget:** 1, unchanged.
+
+
 ## 12-09-2026
 
 **The visitor meter is fixed.** The owner turned on Cloudflare Web Analytics for both sites on 12-09, so metrics.csv visitors are real from the 12-10 row. Plan from those from now on; days before 12-10 stay unreliable.
