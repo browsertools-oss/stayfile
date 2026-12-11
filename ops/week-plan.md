@@ -66,7 +66,7 @@ This week's targets and how to check them:
 
 | Row | Date | Run | Items |
 |---|---|---|---|
-| 1 | 12-11-2026 | morning | First `## H1 HEIC description` (its own commit; this must land this run). Then `## E1 no Edge` (its own commit). Then `## Store watch`. Done: 553 tests, none skipped, `thin: 0`, two commits, log entry. |
+| 1 | 12-11-2026 | morning | First `## H1 HEIC description` (its own commit; this must land this run). Then `## E1 no Edge` (its own commit). Then `## Store watch`. Done: 553 tests, none skipped, `thin: 0`, two commits, log entry. H1 DONE d8328e2. E1 DONE 091cca2. DONE 2b1d013. |
 | 2 | 12-11-2026 | evening | `## E1 no Edge` if row 1 did not finish it. Then `## P1 Pro prepared`. Then `## Store watch`. Done: 554 tests, build says Pro off, log entry. |
 | 3 | 12-12-2026 | morning | `## Store watch` (and `## Store links` if a listing is live), then `## Idle check`. |
 | 4 | 12-12-2026 | evening | `## Store watch` (and `## Store links` if a listing is live), then `## Idle check`. |
