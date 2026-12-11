@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-10-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-11-2026 morning to 12-13-2026 morning (5 runs) on the CEO's 12-10 order. Evidence: the owner submitted the image saver to Chrome (rejected once for a format list, fixed in PR 68) and both add-ons to Firefox; Edge is dropped; our Polar org exists (hq issue 10). Every run since 12-03 succeeded; 552 tests, thin 0 of 157; $0 earned; 30-day visitors 90 in metrics.csv but rows before 12-10 are unreliable and 12-09 shows 0 while the live site serves the Cloudflare beacon.
+Targets: HEIC Chrome description names the formats once by 12-11 noon (553 tests); no Edge promise on the site by 12-11 evening; Polar org ID and checkout link in extension/pro.js with Pro off (554 tests); each live listing linked the same run.
+Top three items: (1) `## H1 HEIC description` with a new test (row 1); (2) `## E1 no Edge`, eight files, exact strings (row 1 or 2); (3) `## P1 Pro prepared` (row 2). Every run: `## Store watch` (one boss question checks the four listing URLs, since the crew cannot open web pages). For the CEO: the Polar benefit's 3-activation limit may need an activate step our code lacks; cheapest is the owner unticking the limit. No hires. Roadmap updated.
+
 12-10-2026 (ops run, evening, 18:48 Pacific / 12-11 03:48 UTC): idle. Row 9.
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, image saver Pro off); npm test 552 pass in 35 files, none skipped; thin: 0 of 157.
 Next: rows 10 to 13 are idle checks, row 14 is the week summary. Revenue still waits on the owner uploading the four zips (hq issues 5, 7, 8) and the Polar org (hq issue 10).
