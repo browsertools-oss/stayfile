@@ -598,3 +598,21 @@ Runs 8 to 13: build, test, a 3-line log entry, stop. Run 14 writes the week summ
 **Row 14 runs only on 12-13 morning or later.** It is the week summary in the log: rows DONE, test count, `thin:`, the 30-day visitors sum from ops/metrics.csv, and the lint result for both Firefox zips.
 
 **Don't ask me again this week** unless a test fails twice with the same error or issue 57 is answered with "no license".
+
+## 2026-12-11T14:51:04Z
+
+**Q:** Store watch 12-11-2026 morning: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-IS https://chromewebstore.google.com/detail/dpjnndohimbmgoigicnkfbjbcamoaacg CH-HEIC none yet (hq issue 13 has no comments)
+
+**A:** None of the listings are public yet.
+
+1. Write this as your log line, exactly: `Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted`
+   - The Mozilla API returned 401 for both Firefox add-ons, which means they aren't public yet.
+   - The Chrome image saver page has no extension name. It shows only the "Chrome Web Store" header, which means it's still in review.
+   - The HEIC Chrome listing has no URL on hq issue 13 yet.
+2. Skip `## Store links` this run. Don't put any store URL in any file.
+3. If you haven't already read the last comment on hq issues 5, 12 and 13 (Store watch step 1), do it now. If a `browsertools-oss` comment contains a Mozilla or Google reviewer question, ask me that one question and answer it before anything else.
+4. Then do `## Idle check`. Run `npm run build` and `npm test`. Done means 553 tests pass, none skipped, `thin: 0`, and four zip lines print (both Firefox zips 14 files, Pro off).
+5. Add a log entry of 4 lines or fewer at the top of ops/log.md, with the Stores line above and yesterday's visitors from ops/metrics.csv. Commit only `ops/log.md`.
+6. Row 1 already has H1 DONE d8328e2 and E1 DONE 091cca2. After those, add `DONE <log hash>` to row 1 and stop.
+
+Don't start P1 now. It belongs to the evening run (row 2).
