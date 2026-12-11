@@ -50,4 +50,11 @@ describe('HEIC store name', () => {
     const quoted = nameSection.match(/"([^"]+)"/)?.[1];
     expect(quoted).toBe(manifest.name);
   });
+
+  test('HEIC Chrome description names the output formats once', () => {
+    const store = readFileSync(resolve('extension-heic/STORE.md'), 'utf8');
+    const desc = store.split('## Description')[1].split('## Single purpose')[0];
+    expect(desc.split('JPG, PNG or WebP').length - 1).toBe(1);
+    expect(desc).not.toMatch(/JPG and WebP|PNG and WebP/);
+  });
 });

@@ -32,16 +32,18 @@ English.
 
 ## Description
 
+Name the output formats once, in the first line, and nowhere else in the description. Chrome Web Store rejected the image saver on 12-10-2026 for keyword spam over a list of formats.
+
 ```
 Convert iPhone HEIC photos to JPG, PNG or WebP, on your computer.
 
-It collects no data: no upload, no analytics, no account and no ads. The HEIC decoder is inside the extension, so your photos never leave your computer and it works without an internet connection.
+It collects no data: no upload, no analytics, no account and no ads. The decoder is inside the extension, so your photos never leave your computer and it works without an internet connection.
 
-iPhones save photos as HEIC, which many Windows programs, some Chromebooks and many upload forms do not open. Click the toolbar button, drop your .heic or .heif files on the page that opens, and get JPG, PNG or WebP back, one by one or all in one zip.
+iPhones save photos as HEIC, which many Windows programs, some Chromebooks and many upload forms do not open. Click the toolbar button, drop your .heic or .heif files on the page that opens, pick the format you need, and save the copies one by one or all in one zip.
 
 What it does
-- Converts HEIC and HEIF photos to JPG, PNG or WebP.
-- Lets you set the quality for JPG and WebP (92 by default).
+- Converts HEIC and HEIF photos from an iPhone or any other phone.
+- Lets you set the quality for smaller or sharper files (92 by default).
 - Saves each photo on its own, or all of them as one zip.
 - Keeps the file name: IMG_0042.HEIC becomes IMG_0042.jpg.
 - Leaves location and other photo data out of the new file.
@@ -52,7 +54,7 @@ What it does not do
 - No analytics, no tracking, no ads, and no code loaded from the internet.
 
 Open source
-The HEIC decoder is libheif (LGPL-3.0), included unmodified. The full source is on GitHub: https://github.com/browsertools-oss/stayfile/tree/main/extension-heic
+The decoder is libheif (LGPL-3.0), included unmodified. The full source is on GitHub: https://github.com/browsertools-oss/stayfile/tree/main/extension-heic
 
 Made by Stayfile, free file tools that run in your browser: https://stayfile.app/
 ```
@@ -110,13 +112,13 @@ Store listing, English (Details for English):
 ```
 Convert iPhone HEIC photos to JPG, PNG or WebP, on your computer.
 
-It collects no data: no upload, no analytics, no account and no ads. The HEIC decoder is inside the extension, so your photos never leave your computer and it works without an internet connection.
+It collects no data: no upload, no analytics, no account and no ads. The decoder is inside the extension, so your photos never leave your computer and it works without an internet connection.
 
-iPhones save photos as HEIC, which many Windows programs, some Chromebooks and many upload forms do not open. Click the toolbar button, drop your .heic or .heif files on the page that opens, and get JPG, PNG or WebP back, one by one or all in one zip.
+iPhones save photos as HEIC, which many Windows programs, some Chromebooks and many upload forms do not open. Click the toolbar button, drop your .heic or .heif files on the page that opens, pick the format you need, and save the copies one by one or all in one zip.
 
 What it does
-- Converts HEIC and HEIF photos to JPG, PNG or WebP.
-- Lets you set the quality for JPG and WebP (92 by default).
+- Converts HEIC and HEIF photos from an iPhone or any other phone.
+- Lets you set the quality for smaller or sharper files (92 by default).
 - Saves each photo on its own, or all of them as one zip.
 - Keeps the file name: IMG_0042.HEIC becomes IMG_0042.jpg.
 - Leaves location and other photo data out of the new file.
@@ -127,7 +129,7 @@ What it does not do
 - No analytics, no tracking, no ads, and no code loaded from the internet.
 
 Open source
-The HEIC decoder is libheif (LGPL-3.0), included unmodified. The full source is on GitHub: https://github.com/browsertools-oss/stayfile/tree/main/extension-heic
+The decoder is libheif (LGPL-3.0), included unmodified. The full source is on GitHub: https://github.com/browsertools-oss/stayfile/tree/main/extension-heic
 
 Made by Stayfile, free file tools that run in your browser: https://stayfile.app/
 ```
