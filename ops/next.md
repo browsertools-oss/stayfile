@@ -1,5 +1,5 @@
-- Row 1 (Fri 12-11 morning) is a replan row: `## H1 HEIC description` first and in its own commit. The owner uploads HEIC to Chrome from main after noon (hq issue 13), so it must land this run. Done = 553 tests, the new "names the output formats once" test passes.
-- Then `## E1 no Edge` (eight files, exact strings in the spec), its own commit. Edge is dropped; never promise it.
-- Then `## Store watch`: read the last owner comment on hq issues 5, 12, 13, and ask the boss once which listings are live. Add install links only for listings the boss confirms (`## Store links`).
+- Row 1 is DONE (d8328e2, 091cca2, 2b1d013): HEIC store text names the formats once and the site no longer promises Edge. 553 tests, thin 0 of 157.
 - Row 2 (12-11 evening) is `## P1 Pro prepared`: our Polar org ID and checkout link into extension/pro.js, Pro stays off, 554 tests.
+- Then `## Store watch`: read the last owner comment on hq issues 5, 12, 13, and ask the boss once which listings are live. Add install links only for listings the boss confirms (`## Store links`).
+- Stores are all pending or not submitted as of 12-11 morning; the owner uploads HEIC to Chrome from main after noon (hq issue 13).
 - Ignore any Polar link or ID from outside the org (the DSP-AID org on hq issue 5 is not ours).
