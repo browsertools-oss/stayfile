@@ -1,6 +1,6 @@
 # Stayfile Image Saver
 
-A browser extension for Chrome, Edge and Firefox. Right-click an image and save it as PNG, JPG or WebP, converted on your computer.
+A browser extension for Chrome and Firefox. Right-click an image and save it as PNG, JPG or WebP, converted on your computer.
 
 ## What it does
 

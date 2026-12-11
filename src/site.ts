@@ -1020,7 +1020,7 @@ export const PAGES: ToolPage[] = [
       },
       {
         q: 'Can I convert HEIC without internet?',
-        a: 'This page needs a connection the first time you use it, because it downloads the HEIC decoder (about 2 MB). The Stayfile HEIC to JPG extension carries the decoder inside it, so it converts without a connection. It is not in the Chrome or Edge store yet.',
+        a: 'This page needs a connection the first time you use it, because it downloads the HEIC decoder (about 2 MB). The Stayfile HEIC to JPG extension carries the decoder inside it, so it converts without a connection. It is not in the Chrome or Firefox store yet.',
       },
       PRIVATE,
     ],

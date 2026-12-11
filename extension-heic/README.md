@@ -1,6 +1,6 @@
 # Stayfile HEIC to JPG
 
-A browser extension for Chrome, Edge and Firefox. Click the toolbar button, drop iPhone HEIC or HEIF photos on the page that opens, and save them as JPG, PNG or WebP, converted on your computer.
+A browser extension for Chrome and Firefox. Click the toolbar button, drop iPhone HEIC or HEIF photos on the page that opens, and save them as JPG, PNG or WebP, converted on your computer.
 
 ## What it does
 
