@@ -22,7 +22,7 @@ describe.skipIf(!ready)('image saver Pro in real Chrome', () => {
     const ext = mkdtempSync(join(tmpdir(), 'stayfile-pro-'));
     cpSync(resolve('extension'), ext, { recursive: true });
     const pro = join(ext, 'pro.js');
-    writeFileSync(pro, readFileSync(pro, 'utf8').replace('PRO_ENABLED = false', 'PRO_ENABLED = true').replace("POLAR_ORG_ID = ''", "POLAR_ORG_ID = 'org_test'"));
+    writeFileSync(pro, readFileSync(pro, 'utf8').replace('PRO_ENABLED = false', 'PRO_ENABLED = true').replace(/POLAR_ORG_ID = '[^']*'/, "POLAR_ORG_ID = 'org_test'"));
     const mf = JSON.parse(readFileSync(join(ext, 'manifest.json'), 'utf8'));
     mf.permissions.push('scripting', 'storage');
     mf.host_permissions = ['<all_urls>'];

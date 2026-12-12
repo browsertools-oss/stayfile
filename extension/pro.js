@@ -1,9 +1,9 @@
-// Pro unlock for the Stayfile Image Saver. Off until the owner creates the Polar product.
-// Turning Pro on: set PRO_ENABLED to true, fill POLAR_ORG_ID and BUY_URL, raise the version in manifest.json.
+// Pro unlock for the Stayfile Image Saver. Our Polar org and $4 product exist (owner, 12-10-2026); Pro stays off until Polar can take payments.
+// Turning Pro on: set PRO_ENABLED to true and raise the version in manifest.json. The two constants below are already filled.
 // scripts/build-extension.mjs then adds the Pro permissions to the zip's manifest.
 export const PRO_ENABLED = false;
-export const POLAR_ORG_ID = ''; // the owner's Polar organization ID
-export const BUY_URL = ''; // the Polar checkout link for the $4 product
+export const POLAR_ORG_ID = '694b6b67-38cb-46b8-8661-975aef496af9'; // Polar org Stayfile, slug stayfile-app
+export const BUY_URL = 'https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH'; // Stayfile Image Saver Pro, $4 one time
 export const PRO_PERMISSIONS = ['scripting', 'storage'];
 const VALIDATE = 'https://api.polar.sh/v1/customer-portal/license-keys/validate';
 
