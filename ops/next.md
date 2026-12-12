@@ -1,5 +1,5 @@
-- Row 2 is DONE (626998a, 86b7814): our Polar org and checkout link are in extension/pro.js with Pro still off; 554 tests, thin 0 of 157.
-- Rows 3 (12-12 morning) and 4 (12-12 evening) are `## Store watch` then `## Idle check`: read the last comment on hq issues 5, 12 and 13, ask the boss once which listings are live, and add install links only for confirmed live ones (`## Store links`).
-- Stores as of 12-11 evening: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted.
-- Pro still waits on the owner: Polar identity check and payouts, then the Chrome listing approved and the account switched to trader.
-- Ignore any Polar link or ID from outside the org (the DSP-AID org on hq issue 5 is not ours).
+- Row 3 is DONE: Q71 wording 33060d5 (554 tests), log 1ff07b3.
+- Row 4 (12-12 evening) is `## Store watch` then `## Idle check`: ask the boss once which of the four listings are live, and add links only for confirmed live ones (`## Store links`).
+- Stores as of 12-12 morning: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted.
+- Pro still waits on the owner: Polar identity check and payouts, the Chrome listing approved, and the account switched to trader.
+- Row 5 (12-13 morning) is store watch, idle check and the week summary in the log.
