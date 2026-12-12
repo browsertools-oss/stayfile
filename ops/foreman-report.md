@@ -1,9 +1,9 @@
-# Foreman report 12-11-2026
+# Foreman report 12-12-2026
 
-**Yesterday's runs:** The last six daily runs all succeeded (the 12-10 evening run, 02:47 UTC, took 32 minutes; earlier ones 2 to 3 minutes). Shipped: the 12-10 idle check for row 9 (build 158 pages, 552 tests, thin 0 of 157) and the boss's new weekly plan (6ef32d5). The owner's PR 68 (store text) and the CEO note landed too. No failures, no ops/discarded.txt, no boss answers today, no open `qa` issues.
+**Yesterday's runs:** All six recent daily runs succeeded (12-11 evening, 02:47 UTC, took 2m44s; 12-11 morning 4m40s). Shipped: H1 (d8328e2), E1 (091cca2), P1 (626998a) plus log and plan commits; also Growth and CEO notes. No failures, no discarded file, no worker questions beyond the fixed store-watch one (answer: nothing live).
 
-**Checked DONE rows:** The new plan has no DONE rows yet; today's morning run (row 1) has not started. Nothing to verify.
+**Checked DONE rows:** Rows 1 and 2 verified in code: `extension/pro.js` holds our Polar org ID and checkout link with `PRO_ENABLED = false`; the three commits exist. The log shows 554 tests, none skipped, `thin: 0`.
 
-**Plan changes:** none. I checked row 1 and 2 specs against the code: every old string in `## H1 HEIC description` (STORE.md lines 36 to 44, the Description heading and code fence), `## E1 no Edge` (image saver, HEIC extension and Chromebook guide lines, `src/site.ts` line 1023, the three READMEs) and `## P1 Pro prepared` (`extension/pro.js` lines 5 and 6) exists exactly as written, so the edits should apply. Two small things for the workers to watch, both already covered by the spec: `pro.js` has a third comment line the spec leaves alone, and STORE.md repeats the text in the Edge and Firefox sections, which is why H1 uses replace_all. H1 must land before noon Pacific because the owner uploads HEIC from main after noon.
+**Plan changes:** qa issue 71 (minor, two wording items) goes first in today's morning row 3 as new `## Q71 wording` (exact files and strings): same "Chrome or Firefox store" line on the Chromebook guide, and "(store listings coming)" in the two extension page descriptions. I updated the Store links spec so its old Chromebook string matches the new wording, and added a step to drop the "(store listings coming)" words when a listing goes live. Issue 71 stays open until the commit lands; I'll close it tomorrow.
 
-**Needs the boss:** nothing. Revenue still waits on the owner (Chrome and Firefox reviews, Polar identity check, hq issue 5).
+**Needs the boss:** The CEO's 12-11 direction (Pro activation by 12-16, HEIC Pro behind the same key, Firefox HEIC guide) needs a replan; Sunday's plan covers it. Row 5 is the last row of the current plan. Nothing else: no listing is live yet, so revenue still waits on the owner and the store reviews.

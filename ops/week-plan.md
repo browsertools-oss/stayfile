@@ -68,7 +68,7 @@ This week's targets and how to check them:
 |---|---|---|---|
 | 1 | 12-11-2026 | morning | First `## H1 HEIC description` (its own commit; this must land this run). Then `## E1 no Edge` (its own commit). Then `## Store watch`. Done: 553 tests, none skipped, `thin: 0`, two commits, log entry. H1 DONE d8328e2. E1 DONE 091cca2. DONE 2b1d013. |
 | 2 | 12-11-2026 | evening | `## E1 no Edge` if row 1 did not finish it. Then `## P1 Pro prepared`. Then `## Store watch`. Done: 554 tests, build says Pro off, log entry. E1 already DONE by row 1. P1 DONE 626998a. DONE 86b7814. |
-| 3 | 12-12-2026 | morning | `## Store watch` (and `## Store links` if a listing is live), then `## Idle check`. |
+| 3 | 12-12-2026 | morning | FIRST `## Q71 wording` (qa issue 71, its own commit; the foreman closes the issue). Then `## Store watch` (and `## Store links` if a listing is live), then `## Idle check`. |
 | 4 | 12-12-2026 | evening | `## Store watch` (and `## Store links` if a listing is live), then `## Idle check`. |
 | 5 | 12-13-2026 | morning | `## Store watch` (and `## Store links` if a listing is live), then `## Idle check`, then a summary in the log: rows DONE with hashes, test count, `thin:`, which listings are live, the 12-10 to 12-12 visitor rows from ops/metrics.csv as they stand. |
 
@@ -141,6 +141,15 @@ Our own Polar org (owner, hq issue 10, 12-10; the comment is by browsertools-oss
 6. `npm run build` must print `Pro off` on both image saver zip lines. `npm test`: 554 pass, none skipped, `thin: 0`.
 7. `git add extension/pro.js test/extension-pro.test.ts test/extension-pro-chrome.test.ts`, commit "Image saver: our Polar org and checkout link, Pro still off". Mark row 2 `DONE <hash>`.
 
+## Q71 wording
+
+Fixes for qa issue 71, two exact edits, one commit "Store wording: same line on every page". No new tests needed.
+
+1. `src/pages/guides/open-heic-photos-on-chromebook/index.astro` line 37: replace `It is not in the Chrome Web Store yet, so the install link will be on that page when it is.` with `It is not in the Chrome or Firefox store yet, so the install link will be on that page when it is.`
+2. `src/pages/heic-to-jpg-extension/index.astro` line 4 and `src/pages/image-saver/index.astro` line 4: in the description, replace `A browser extension for Chrome and Firefox that` with `A browser extension for Chrome and Firefox (store listings coming) that`. Leave line 7 as it is.
+3. `npm run build`, `npm test` (554, none skipped, `thin: 0`). `git add` the three files by path and commit.
+4. Store links: when `## Store links` later says to change the Chromebook line `It is not in the Chrome Web Store yet, ...`, the old text is now the one from step 1 above. When the first listing of an extension goes live, also change `(store listings coming) ` out of that page's line 4 description (delete those words and the space before them).
+
 ## Store watch
 
 Once per run, before anything else after your row's first item. Takes one boss question and three `gh issue` reads.
@@ -172,7 +181,7 @@ HEIC only, on the first HEIC listing that goes live:
 - `src/pages/guides/website-wont-accept-iphone-photo/index.astro` line 30: `it is not in the store yet, so the install link will appear on that page when it is.` becomes `its install links are on that page.`
 - `src/site.ts` line 1023: `It is not in the Chrome or Firefox store yet.` becomes `Its install links are on stayfile.app/heic-to-jpg-extension/.`
 
-CH-HEIC only: `src/pages/guides/open-heic-photos-on-chromebook/index.astro` line 37: `It is not in the Chrome Web Store yet, so the install link will be on that page when it is.` becomes `Install it from the <a href="CHURL">Chrome Web Store</a>.`
+CH-HEIC only: `src/pages/guides/open-heic-photos-on-chromebook/index.astro` line 37: `It is not in the Chrome or Firefox store yet, so the install link will be on that page when it is.` becomes `Install it from the <a href="CHURL">Chrome Web Store</a>.`
 
 Then `npm run build`, `npm test` (same count, none skipped, `thin: 0`), then `grep -c "<the store URL you used>" dist/heic-to-jpg-extension/index.html` (or `dist/image-saver/index.html`) prints 1 or more. Commit the changed files by path. Never add a store link to the popup, a manifest or STORE.md (that needs a new upload).
 
