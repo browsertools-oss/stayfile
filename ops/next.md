@@ -1,5 +1,5 @@
-- Row 1 is DONE (d8328e2, 091cca2, 2b1d013): HEIC store text names the formats once and the site no longer promises Edge. 553 tests, thin 0 of 157.
-- Row 2 (12-11 evening) is `## P1 Pro prepared`: our Polar org ID and checkout link into extension/pro.js, Pro stays off, 554 tests.
-- Then `## Store watch`: read the last owner comment on hq issues 5, 12, 13, and ask the boss once which listings are live. Add install links only for listings the boss confirms (`## Store links`).
-- Stores are all pending or not submitted as of 12-11 morning; the owner uploads HEIC to Chrome from main after noon (hq issue 13).
+- Row 2 is DONE (626998a, 86b7814): our Polar org and checkout link are in extension/pro.js with Pro still off; 554 tests, thin 0 of 157.
+- Rows 3 (12-12 morning) and 4 (12-12 evening) are `## Store watch` then `## Idle check`: read the last comment on hq issues 5, 12 and 13, ask the boss once which listings are live, and add install links only for confirmed live ones (`## Store links`).
+- Stores as of 12-11 evening: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted.
+- Pro still waits on the owner: Polar identity check and payouts, then the Chrome listing approved and the account switched to trader.
 - Ignore any Polar link or ID from outside the org (the DSP-AID org on hq issue 5 is not ours).
