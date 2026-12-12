@@ -616,3 +616,25 @@ Runs 8 to 13: build, test, a 3-line log entry, stop. Run 14 writes the week summ
 6. Row 1 already has H1 DONE d8328e2 and E1 DONE 091cca2. After those, add `DONE <log hash>` to row 1 and stop.
 
 Don't start P1 now. It belongs to the evening run (row 2).
+
+## 2026-12-12T02:49:37Z
+
+**Q:** Store watch 12-11-2026 evening: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-IS https://chromewebstore.google.com/detail/dpjnndohimbmgoigicnkfbjbcamoaacg CH-HEIC none yet
+
+**A:** None of the four listings is live yet. Answer for the store watch on 12-11 evening:
+
+1. **Log line, word for word:** `Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted`
+   - I checked this myself. The Mozilla API returns 401 (not public) for both Firefox add-ons.
+   - The Chrome page for dpjnndohimbmgoigicnkfbjbcamoaacg shows only the title "Chrome Web Store" and no extension name, so it is not public.
+2. **Skip `## Store links` this run.** Don't change any store URL in `src/`. Check with `git diff --stat src/`, which should print nothing.
+3. **Do `## Idle check`:**
+   - Run `npm run build`, then `npm test`.
+   - Done means 554 tests pass, none skipped, `thin: 0`, and four extension zip lines print (both Firefox zips 14 files, "Pro off").
+4. **Write the log entry:**
+   - Put it at the top of `ops/log.md`, 4 lines or fewer: date and run, row 2, the Stores line above, the test count, `thin:`, and 12-10 visitors from `ops/metrics.csv` (blank means not written yet).
+   - Commit only `ops/log.md`.
+   - Then commit your row 2 edit in `ops/week-plan.md` (the E1 and P1 notes you already added) with ` DONE <log hash>` added at the end of the row.
+5. **If anything on hq issue 5, 12 or 13 is new:**
+   - A reviewer question from `browsertools-oss` comes first; ask me how to answer it.
+   - If hq issue 13 has a new Chrome HEIC URL, write it in the log only. Don't link it until I confirm it is live.
+6. **Then stop.** Don't start the backlog or any other new work. Row 3 (12-12 morning) asks again.
