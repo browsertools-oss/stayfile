@@ -638,3 +638,24 @@ Don't start P1 now. It belongs to the evening run (row 2).
    - A reviewer question from `browsertools-oss` comes first; ask me how to answer it.
    - If hq issue 13 has a new Chrome HEIC URL, write it in the log only. Don't link it until I confirm it is live.
 6. **Then stop.** Don't start the backlog or any other new work. Row 3 (12-12 morning) asks again.
+
+## 2026-12-12T14:49:41Z
+
+**Q:** Store watch 12-12-2026 morning: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-IS https://chromewebstore.google.com/detail/dpjnndohimbmgoigicnkfbjbcamoaacg CH-HEIC none yet
+
+**A:** None of the four listings are live yet. Don't add any store links.
+
+1. Put this line in your log: `Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted`
+   - Both Firefox API URLs (`/api/v5/addons/addon/stayfile-heic-to-jpg/` and `/stayfile-image-saver/`) returned 401 Unauthorized. That means they are not public.
+   - The CH-IS page is titled only "Chrome Web Store" and doesn't show "Save Image as PNG, JPG or WebP: Stayfile". That means it is not public.
+   - CH-HEIC has no URL in hq issue 13 yet.
+
+2. Skip `## Store links`. Don't touch `src/pages/*/index.astro`, `ToolPage.astro`, `site.ts` or the guides. Don't write any store URL anywhere except the log.
+
+3. Do `## Idle check` now:
+   - Run `npm run build`, then `npm test`. Done means 554 pass, none skipped, `thin: 0`, and four extension zip lines print (both Firefox zips 14 files, Pro off).
+   - Add a log entry of no more than 4 lines at the top of `ops/log.md`. Include the date and run (12-12-2026 morning, row 3), Q71 33060d5, the Stores line above, the test count, `thin:`, and the 12-11 visitors from `ops/metrics.csv` (write "not written yet" if it's blank).
+   - Commit only `ops/log.md`. Then add `DONE <hash>` to row 3. That edit to `ops/week-plan.md` is already in your working tree with "Q71 DONE 33060d5", so keep that part.
+   - Then stop.
+
+If a test fails twice with the same error, ask me. Otherwise, don't ask anything more this run. Row 4 tonight asks the store question again.
