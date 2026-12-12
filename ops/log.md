@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-11-2026 (ops run, evening, 18:48 Pacific / 12-12 02:48 UTC): Row 2. P1: 626998a put our Polar org and checkout link in extension/pro.js with Pro still off, and the new test checks both constants plus that an empty key never calls Polar (554). E1 was already DONE by row 1. Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is the owner's 12-10 Polar update, no new URL.
+Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.
+Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, Pro off); npm test 554 pass in 35 files, none skipped; thin: 0 of 157. 12-10 visitors 0; 12-11 not written yet.
+Next: rows 3 and 4 (12-12) store watch plus idle check; store links only when the boss confirms a listing live.
+
 12-11-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 1. H1: d8328e2 HEIC store text names the output formats once (new test, 553). E1: 091cca2 dropped Edge from both extension pages, the Chromebook guide, site.ts and three READMEs; the two required greps print nothing.
 Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. No reviewer questions (hq issues 12 and 13 have no comments).
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, Pro off); npm test 553 pass in 35 files, none skipped; thin: 0 of 157. Yesterday (12-10) visitors not written yet.
