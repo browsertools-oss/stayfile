@@ -1,0 +1,555 @@
+diff --git a/extension-heic/convert.html b/extension-heic/convert.html
+index 3ca6fea..990cf42 100644
+--- a/extension-heic/convert.html
++++ b/extension-heic/convert.html
+@@ -24,6 +24,20 @@
+   <label>Save as <select id="format"><option value="jpg" selected>JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+   <label>Quality for JPG and WebP <input type="number" id="quality" min="50" max="100" value="92"></label>
+ </div>
++<section id="pro" hidden>
++  <h2>Pro</h2>
++  <div id="proLocked">
++    <p>Pro adds three things for big batches of photos: shrink them to a set size, name each file by the date it was taken, and keep the date taken inside JPG copies. The location is never copied. One Stayfile Pro key, $4 once, unlocks Pro here and in Stayfile Image Saver.</p>
++    <p><a id="buy" target="_blank">Buy Stayfile Pro for $4</a></p>
++    <label>License key <input type="text" id="key" autocomplete="off" spellcheck="false"></label> <button type="button" id="check">Check key</button>
++    <p id="proStatus" aria-live="polite"></p>
++  </div>
++  <div id="proOptions" class="row" hidden>
++    <label>Longest side <select id="maxSide"><option value="0" selected>Keep the size</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1600">1600 px</option><option value="1024">1024 px</option></select></label>
++    <label><input type="checkbox" id="byDate"> Name files by date taken</label>
++    <label><input type="checkbox" id="keepDate" checked> Keep the date taken in JPG files</label>
++  </div>
++</section>
+ <p id="status" role="status" aria-live="polite"></p>
+ <ul id="results"></ul>
+ <button id="all" hidden>Download all as one zip</button>
+diff --git a/extension-heic/convert.js b/extension-heic/convert.js
+index 2798641..2671630 100644
+--- a/extension-heic/convert.js
++++ b/extension-heic/convert.js
+@@ -1,10 +1,13 @@
+ import { loadLib, isHeic, outName, decodeHeic, encode } from './heic.js';
+ import { uniqueName, makeZip } from './zip.js';
++import { PRO_ENABLED } from './pro.js';
+ 
+ const $ = (id) => document.getElementById(id);
+ const TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+ const done = []; // { name, blob }
+ const used = new Set();
++const pro = PRO_ENABLED ? await import('./pro-ui.js') : null;
++pro?.setup();
+ 
+ function addRow(name, blob, error, px) {
+   const li = document.createElement('li');
+@@ -39,9 +42,16 @@ async function run(files) {
+     n++;
+     $('status').textContent = `Converting ${n} of ${total}: ${f.name}`;
+     try {
+-      const px = await decodeHeic(await loadLib(), new Uint8Array(await f.arrayBuffer()));
+-      const blob = await encode(px, type, quality);
+-      const name = uniqueName(outName(f.name, ext), used);
++      const bytes = new Uint8Array(await f.arrayBuffer());
++      const opt = pro?.options();
++      const tiff = opt && (opt.byDate || opt.keepDate) ? pro.heicExif(bytes) : null;
++      const info = tiff ? pro.readExif(tiff) : null;
++      const px = await decodeHeic(await loadLib(), bytes);
++      let blob = await encode(px, type, quality, opt?.max || 0);
++      if (info?.date && opt.keepDate && type === 'image/jpeg') {
++        blob = new Blob([pro.addExifToJpeg(new Uint8Array(await blob.arrayBuffer()), pro.dateExif(info))], { type });
++      }
++      const name = uniqueName((info?.date && opt.byDate && pro.dateName(info.date, ext)) || outName(f.name, ext), used);
+       done.push({ name, blob });
+       addRow(name, blob, null, px);
+     } catch (e) {
+diff --git a/extension-heic/heic.js b/extension-heic/heic.js
+index 509827c..97b66f4 100644
+--- a/extension-heic/heic.js
++++ b/extension-heic/heic.js
+@@ -36,8 +36,17 @@ export function decodeHeic(mod, bytes) {
+   });
+ }
+ 
++// The size to draw at so the longest side is at most max. max 0 keeps the size. Never enlarges.
++export function fitSize(width, height, max) {
++  const long = Math.max(width, height);
++  if (!max || long <= max) return { width, height };
++  const k = max / long;
++  return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
++}
++
+ // type is image/jpeg, image/png or image/webp. JPG gets a white background under any transparent pixel.
+-export async function encode(px, type, quality) {
++// max (Pro) shrinks the photo so its longest side is at most max pixels; 0 keeps the size.
++export async function encode(px, type, quality, max = 0) {
+   const c = new OffscreenCanvas(px.width, px.height);
+   const x = c.getContext('2d');
+   x.putImageData(new ImageData(px.data, px.width, px.height), 0, 0);
+@@ -46,5 +55,11 @@ export async function encode(px, type, quality) {
+     x.fillStyle = '#fff';
+     x.fillRect(0, 0, px.width, px.height);
+   }
+-  return c.convertToBlob({ type, quality });
++  const size = fitSize(px.width, px.height, max);
++  if (size.width === px.width && size.height === px.height) return c.convertToBlob({ type, quality });
++  const s = new OffscreenCanvas(size.width, size.height);
++  const sx = s.getContext('2d');
++  sx.imageSmoothingQuality = 'high';
++  sx.drawImage(c, 0, 0, size.width, size.height);
++  return s.convertToBlob({ type, quality });
+ }
+diff --git a/extension-heic/license.js b/extension-heic/license.js
+new file mode 100644
+index 0000000..e0d0e7e
+--- /dev/null
++++ b/extension-heic/license.js
+@@ -0,0 +1,43 @@
++// Stayfile Pro license keys, checked with Polar. One $4 key unlocks Pro in every Stayfile extension.
++// The same file is in extension/ and extension-heic/; test/extension-license.test.ts keeps the two copies identical.
++export const POLAR_ORG_ID = '694b6b67-38cb-46b8-8661-975aef496af9'; // Polar org Stayfile, slug stayfile-app
++export const BUY_URL = 'https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH'; // Stayfile Pro, $4 one time
++const API = 'https://api.polar.sh/v1/customer-portal/license-keys/';
++
++// POSTs to Polar. status 0 means no answer (offline). Never throws.
++async function post(fetchFn, path, body) {
++  try {
++    const res = await fetchFn(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
++    return { status: res.status, data: res.ok ? await res.json() : null };
++  } catch {
++    return { status: 0, data: null };
++  }
++}
++
++// Unlocks Pro on this install. saved is what the last call returned ({} the first time).
++// Activates the key once per install (Polar counts installs when the key has an activation limit),
++// then validates with that activation. Returns { ok, key, activationId }: save all three.
++export async function unlock(key, saved = {}, label = 'Stayfile', orgId = POLAR_ORG_ID, fetchFn = fetch) {
++  const k = String(key || '').trim();
++  const no = { ok: false, key: k, activationId: '' };
++  if (!k || !orgId) return no;
++  const validate = async (activationId) => {
++    const body = { key: k, organization_id: orgId };
++    if (activationId) body.activation_id = activationId;
++    const r = await post(fetchFn, 'validate', body);
++    return { granted: r.status === 200 && r.data?.status === 'granted', status: r.status };
++  };
++  if (saved.key === k && saved.activationId) {
++    const v = await validate(saved.activationId);
++    if (v.granted) return { ok: true, key: k, activationId: saved.activationId };
++    if (v.status === 0) return { ...no, activationId: saved.activationId };
++  }
++  const a = await post(fetchFn, 'activate', { key: k, organization_id: orgId, label });
++  if (a.status === 200 && a.data?.id) {
++    const v = await validate(a.data.id);
++    return v.granted ? { ok: true, key: k, activationId: a.data.id } : no;
++  }
++  // 403: this key has no activation limit, or every activation is used. Plain validation decides.
++  if (a.status === 403) return { ...no, ok: (await validate('')).granted };
++  return no;
++}
+diff --git a/extension-heic/photo-date.js b/extension-heic/photo-date.js
+new file mode 100644
+index 0000000..a5161a8
+--- /dev/null
++++ b/extension-heic/photo-date.js
+@@ -0,0 +1,155 @@
++// Photo date tools for HEIC to JPG Pro: read the date taken from a HEIC, name files by it, and write it into a JPG.
++// Plain functions, no browser APIs, nothing fetched. Shipped only when pro.js turns Pro on.
++
++function boxes(u, dv, start, end) {
++  const out = [];
++  let p = start;
++  while (p + 8 <= end) {
++    let size = dv.getUint32(p);
++    const type = String.fromCharCode(u[p + 4], u[p + 5], u[p + 6], u[p + 7]);
++    let hdr = 8;
++    if (size === 1) { size = Number(dv.getBigUint64(p + 8)); hdr = 16; }
++    else if (size === 0) size = end - p;
++    if (size < hdr || p + size > end) break;
++    out.push({ type, body: p + hdr, end: p + size });
++    p += size;
++  }
++  return out;
++}
++
++// The Exif block inside a HEIC file, as TIFF bytes (starting with MM or II). null when there is none.
++export function heicExif(bytes) {
++  try {
++    const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
++    const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
++    const meta = boxes(u, dv, 0, u.length).find((b) => b.type === 'meta');
++    if (!meta) return null;
++    const inner = boxes(u, dv, meta.body + 4, meta.end);
++    const iinf = inner.find((b) => b.type === 'iinf');
++    const iloc = inner.find((b) => b.type === 'iloc');
++    if (!iinf || !iloc) return null;
++    let exifId = null;
++    for (const b of boxes(u, dv, iinf.body + 4 + (u[iinf.body] === 0 ? 2 : 4), iinf.end)) {
++      const v = u[b.body];
++      if (b.type !== 'infe' || v < 2) continue;
++      const at = b.body + 4 + (v === 2 ? 2 : 4) + 2;
++      if (String.fromCharCode(u[at], u[at + 1], u[at + 2], u[at + 3]) === 'Exif') {
++        exifId = v === 2 ? dv.getUint16(b.body + 4) : dv.getUint32(b.body + 4);
++        break;
++      }
++    }
++    if (exifId === null) return null;
++    const lv = u[iloc.body];
++    let p = iloc.body + 4;
++    const read = (n) => { let x = 0; for (let i = 0; i < n; i++) x = x * 256 + u[p + i]; p += n; return x; };
++    const offSize = u[p] >> 4, lenSize = u[p] & 15, baseSize = u[p + 1] >> 4;
++    const idxSize = lv === 1 || lv === 2 ? u[p + 1] & 15 : 0;
++    p += 2;
++    const count = lv < 2 ? read(2) : read(4);
++    for (let i = 0; i < count; i++) {
++      const id = lv < 2 ? read(2) : read(4);
++      const method = lv === 1 || lv === 2 ? read(2) & 15 : 0;
++      read(2);
++      const base = read(baseSize);
++      const extents = read(2);
++      let first = null;
++      for (let e = 0; e < extents; e++) {
++        if (idxSize) read(idxSize);
++        const off = read(offSize), len = read(lenSize);
++        first ??= { off: base + off, len };
++      }
++      if (id !== exifId) continue;
++      if (method !== 0 || !first || first.len < 8 || first.off + first.len > u.length) return null;
++      const t = first.off + 4 + dv.getUint32(first.off);
++      return t + 8 <= first.off + first.len ? u.slice(t, first.off + first.len) : null;
++    }
++    return null;
++  } catch {
++    return null;
++  }
++}
++
++// Reads the date taken and the camera from TIFF bytes. Missing fields are ''.
++export function readExif(tiff) {
++  const out = { date: '', make: '', model: '' };
++  try {
++    const dv = new DataView(tiff.buffer, tiff.byteOffset, tiff.byteLength);
++    const le = tiff[0] === 0x49;
++    const u16 = (o) => dv.getUint16(o, le), u32 = (o) => dv.getUint32(o, le);
++    const ascii = (e) => {
++      const n = u32(e + 4), at = n <= 4 ? e + 8 : u32(e + 8);
++      let s = '';
++      for (let i = 0; i < n && tiff[at + i]; i++) s += String.fromCharCode(tiff[at + i]);
++      return s.trim();
++    };
++    const ifd = (o, fn) => { const n = u16(o); for (let i = 0; i < n; i++) fn(u16(o + 2 + i * 12), o + 2 + i * 12); };
++    let exifAt = 0;
++    ifd(u32(4), (tag, e) => {
++      if (tag === 0x010f) out.make = ascii(e);
++      if (tag === 0x0110) out.model = ascii(e);
++      if (tag === 0x8769) exifAt = u32(e + 8);
++    });
++    if (exifAt) ifd(exifAt, (tag, e) => { if (tag === 0x9003) out.date = ascii(e); });
++    if (!/^\d{4}:\d\d:\d\d \d\d:\d\d:\d\d$/.test(out.date) || out.date.startsWith('0000')) out.date = '';
++  } catch { /* unreadable: keep what we have */ }
++  return out;
++}
++
++// 2019:08:21 10:57:23 and jpg give 2019-08-21_10-57-23.jpg. '' when there is no date.
++export function dateName(date, ext) {
++  if (!date) return '';
++  return `${date.slice(0, 10).replace(/:/g, '-')}_${date.slice(11).replace(/:/g, '-')}.${ext}`;
++}
++
++// A small new Exif block: camera make and model, orientation 1 (the pixels are already turned), date taken twice.
++// Never anything else, so location and other details are left out.
++export function dateExif({ date, make, model }) {
++  const enc = (s) => [...String(s).slice(0, 60)].map((c) => c.charCodeAt(0) & 0x7f).concat(0);
++  const ifd0 = [];
++  if (make) ifd0.push([0x010f, 2, enc(make)]);
++  if (model) ifd0.push([0x0110, 2, enc(model)]);
++  ifd0.push([0x0112, 3, 1]);
++  ifd0.push([0x8769, 4, 0]);
++  const exif = [[0x9003, 2, enc(date)], [0x9004, 2, enc(date)]];
++  const ifdLen = (list) => 2 + list.length * 12 + 4;
++  const data = (list) => list.reduce((n, [, t, v]) => n + (t === 2 && v.length > 4 ? v.length + (v.length & 1) : 0), 0);
++  const exifStart = 8 + ifdLen(ifd0) + data(ifd0);
++  const size = exifStart + ifdLen(exif) + data(exif);
++  const out = new Uint8Array(size);
++  const dv = new DataView(out.buffer);
++  out.set([0x4d, 0x4d, 0, 42, 0, 0, 0, 8]);
++  ifd0[ifd0.length - 1][2] = exifStart;
++  const write = (list, at) => {
++    let dataAt = at + ifdLen(list);
++    dv.setUint16(at, list.length);
++    list.forEach(([tag, type, v], i) => {
++      const e = at + 2 + i * 12;
++      dv.setUint16(e, tag);
++      dv.setUint16(e + 2, type);
++      if (type === 2) {
++        dv.setUint32(e + 4, v.length);
++        if (v.length <= 4) out.set(v, e + 8);
++        else { dv.setUint32(e + 8, dataAt); out.set(v, dataAt); dataAt += v.length + (v.length & 1); }
++      } else if (type === 3) { dv.setUint32(e + 4, 1); dv.setUint16(e + 8, v); }
++      else { dv.setUint32(e + 4, 1); dv.setUint32(e + 8, v); }
++    });
++    dv.setUint32(at + 2 + list.length * 12, 0);
++  };
++  write(ifd0, 8);
++  write(exif, exifStart);
++  return out;
++}
++
++// The JPG with an Exif block put right after its start marker.
++export function addExifToJpeg(jpeg, tiff) {
++  if (jpeg[0] !== 0xff || jpeg[1] !== 0xd8) return jpeg;
++  const len = tiff.length + 8;
++  const app1 = new Uint8Array(len + 2);
++  app1.set([0xff, 0xe1, len >> 8, len & 255, 0x45, 0x78, 0x69, 0x66, 0, 0]);
++  app1.set(tiff, 10);
++  const out = new Uint8Array(jpeg.length + app1.length);
++  out.set(jpeg.subarray(0, 2));
++  out.set(app1, 2);
++  out.set(jpeg.subarray(2), 2 + app1.length);
++  return out;
++}
+diff --git a/extension-heic/pro-ui.js b/extension-heic/pro-ui.js
+new file mode 100644
+index 0000000..f3c6552
+--- /dev/null
++++ b/extension-heic/pro-ui.js
+@@ -0,0 +1,33 @@
++// HEIC to JPG Pro: the key check and the three batch options on the converter page. Loaded only when pro.js turns Pro on.
++import { BUY_URL, unlock } from './license.js';
++export { heicExif, readExif, dateName, dateExif, addExifToJpeg } from './photo-date.js';
++
++const $ = (id) => document.getElementById(id);
++const SAVED = 'stayfile-pro'; // localStorage of the extension page: { ok, key, activationId }
++const load = () => { try { return JSON.parse(localStorage.getItem(SAVED) || '{}'); } catch { return {}; } };
++
++function show(ok) {
++  $('proOptions').hidden = !ok;
++  $('proLocked').hidden = ok;
++}
++
++export function setup() {
++  $('pro').hidden = false;
++  $('buy').href = BUY_URL;
++  const saved = load();
++  $('key').value = saved.key || '';
++  show(!!saved.ok);
++  $('check').addEventListener('click', async () => {
++    $('proStatus').textContent = 'Checking the key...';
++    const r = await unlock($('key').value, load(), 'Stayfile HEIC to JPG');
++    localStorage.setItem(SAVED, JSON.stringify(r));
++    $('proStatus').textContent = r.ok ? '' : 'That key was not accepted. Check it against your receipt email, or write to us through stayfile.app/contact.';
++    show(r.ok);
++  });
++}
++
++// This batch's Pro options, or null when Pro is not unlocked on this install.
++export function options() {
++  if (!load().ok) return null;
++  return { max: Number($('maxSide').value) || 0, byDate: $('byDate').checked, keepDate: $('keepDate').checked };
++}
+diff --git a/extension-heic/pro.js b/extension-heic/pro.js
+new file mode 100644
+index 0000000..888b64f
+--- /dev/null
++++ b/extension-heic/pro.js
+@@ -0,0 +1,4 @@
++// Pro switch for HEIC to JPG. One Stayfile Pro key ($4 once, Polar) unlocks Pro here and in the image saver.
++// Off until Polar can take payments. Turning Pro on: set PRO_ENABLED to true and raise the version in manifest.json.
++// scripts/build-heic-extension.mjs then adds license.js, photo-date.js and pro-ui.js to the zips.
++export const PRO_ENABLED = false;
+diff --git a/scripts/build-heic-extension.mjs b/scripts/build-heic-extension.mjs
+index 82bca74..44a5e9f 100644
+--- a/scripts/build-heic-extension.mjs
++++ b/scripts/build-heic-extension.mjs
+@@ -7,14 +7,17 @@ import { zipSync, strToU8 } from 'fflate';
+ const SRC = 'extension-heic';
+ const manifest = JSON.parse(readFileSync(join(SRC, 'manifest.json'), 'utf8'));
+ const files = {};
+-for (const name of readdirSync(SRC)) if (/\.(json|js|html|css)$/.test(name)) files[name] = readFileSync(join(SRC, name));
++// Pro: license.js, photo-date.js and pro-ui.js go in only when extension-heic/pro.js says PRO_ENABLED = true.
++const PRO_ONLY = ['license.js', 'photo-date.js', 'pro-ui.js'];
++const pro = /export const PRO_ENABLED = true;/.test(readFileSync(join(SRC, 'pro.js'), 'utf8'));
++for (const name of readdirSync(SRC)) if (/\.(json|js|html|css)$/.test(name) && (pro || !PRO_ONLY.includes(name))) files[name] = readFileSync(join(SRC, name));
+ if (existsSync(join(SRC, 'icons'))) for (const name of readdirSync(join(SRC, 'icons'))) if (name.endsWith('.png')) files[`icons/${name}`] = readFileSync(join(SRC, 'icons', name));
+ for (const name of ['libheif-bundle.js', 'LICENSE', 'NOTICE.txt']) files[`vendor/${name}`] = readFileSync(join(SRC, 'vendor', name));
+ const out = join('dist', 'heic-to-jpg-extension');
+ mkdirSync(out, { recursive: true });
+ const zip = join(out, `stayfile-heic-to-jpg-${manifest.version}.zip`);
+ writeFileSync(zip, zipSync(files, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
+-console.log(`heic extension: ${zip} (${Object.keys(files).length} files)`);
++console.log(`heic extension: ${zip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
+ 
+ // Firefox gets its own zip with the same files. Only the manifest differs: Firefox runs a background
+ // script, not a service worker, and needs an add-on id and the data collection answer (none).
+@@ -28,4 +31,4 @@ const firefox = {
+ };
+ const ffZip = join(out, `stayfile-heic-to-jpg-${manifest.version}-firefox.zip`);
+ writeFileSync(ffZip, zipSync({ ...files, 'manifest.json': strToU8(JSON.stringify(firefox, null, 2) + '\n') }, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
+-console.log(`heic extension firefox: ${ffZip} (${Object.keys(files).length} files)`);
++console.log(`heic extension firefox: ${ffZip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
+diff --git a/test/extension-heic-pro-chrome.test.ts b/test/extension-heic-pro-chrome.test.ts
+new file mode 100644
+index 0000000..7186e75
+--- /dev/null
++++ b/test/extension-heic-pro-chrome.test.ts
+@@ -0,0 +1,68 @@
++// Loads a copy of extension-heic/ with Pro switched on in real Chrome: the Pro section shows, a saved key unlocks the
++// options, a big photo shrinks to the chosen longest side, and a converted photo still downloads.
++import { describe, test, expect, beforeAll, afterAll } from 'vitest';
++import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
++import { join, resolve } from 'node:path';
++import { tmpdir } from 'node:os';
++import puppeteer, { type Browser, type Page } from 'puppeteer-core';
++
++const CHROME = '/usr/bin/google-chrome';
++const ready = existsSync(CHROME) && existsSync(resolve('extension-heic', 'vendor', 'libheif-bundle.js'));
++
++describe.skipIf(!ready)('HEIC to JPG Pro in real Chrome', () => {
++  let browser: Browser;
++  let page: Page;
++  let id = '';
++
++  beforeAll(async () => {
++    const ext = mkdtempSync(join(tmpdir(), 'stayfile-heic-pro-'));
++    cpSync(resolve('extension-heic'), ext, { recursive: true });
++    const flag = join(ext, 'pro.js');
++    writeFileSync(flag, readFileSync(flag, 'utf8').replace('PRO_ENABLED = false', 'PRO_ENABLED = true'));
++    browser = await puppeteer.launch({ executablePath: CHROME, headless: true, pipe: true, enableExtensions: [ext], args: ['--no-sandbox', '--disable-dev-shm-usage'] });
++    const target = await browser.waitForTarget((t) => t.type() === 'service_worker' && t.url().endsWith('/background.js'), { timeout: 15000 });
++    id = new URL(target.url()).host;
++    page = await browser.newPage();
++  }, 60000);
++
++  afterAll(async () => {
++    await browser?.close();
++  });
++
++  test('shows the Pro section with the buy link, options locked until a key is accepted', async () => {
++    await page.goto(`chrome-extension://${id}/convert.html`);
++    await page.evaluate(() => localStorage.clear());
++    await page.reload();
++    await page.waitForFunction(() => !document.getElementById('pro')!.hidden);
++    expect(await page.$eval('#buy', (a) => (a as HTMLAnchorElement).href)).toContain('https://buy.polar.sh/');
++    expect(await page.$eval('#proOptions', (e) => (e as HTMLElement).hidden)).toBe(true);
++  });
++
++  test('a saved accepted key shows the options', async () => {
++    await page.evaluate(() => localStorage.setItem('stayfile-pro', JSON.stringify({ ok: true, key: 'TEST', activationId: 'a1' })));
++    await page.reload();
++    await page.waitForFunction(() => !document.getElementById('pro')!.hidden);
++    expect(await page.$eval('#proOptions', (e) => (e as HTMLElement).hidden)).toBe(false);
++    expect(await page.$eval('#proLocked', (e) => (e as HTMLElement).hidden)).toBe(true);
++  });
++
++  test('a 3000 by 2000 photo saved at longest side 1024 comes out 1024 by 683', async () => {
++    // A string, not a function: vitest rewrites import() inside test functions, and the page has no such helper.
++    const size = await page.evaluate(`(async () => {
++      const { encode } = await import('./heic.js');
++      const px = { data: new Uint8ClampedArray(3000 * 2000 * 4).fill(200), width: 3000, height: 2000 };
++      const bmp = await createImageBitmap(await encode(px, 'image/jpeg', 0.9, 1024));
++      return [bmp.width, bmp.height];
++    })()`);
++    expect(size).toEqual([1024, 683]);
++  });
++
++  test('with Pro on and the options set, a HEIC without a date still converts under its own name', async () => {
++    await page.select('#maxSide', '1024');
++    await page.$eval('#byDate', (e) => ((e as HTMLInputElement).checked = true));
++    const input = await page.$('#file');
++    await input!.uploadFile(resolve('test/fixtures/sample.heic'));
++    await page.waitForFunction(() => document.querySelectorAll('#results li').length === 1, { timeout: 30000 });
++    expect(await page.$eval('#results li', (li) => li.textContent)).toMatch(/^sample\.jpg/);
++  }, 40000);
++});
+diff --git a/test/extension-heic-pro.test.ts b/test/extension-heic-pro.test.ts
+new file mode 100644
+index 0000000..43f2baa
+--- /dev/null
++++ b/test/extension-heic-pro.test.ts
+@@ -0,0 +1,87 @@
++import { describe, test, expect } from 'vitest';
++import { existsSync, readFileSync } from 'node:fs';
++import { resolve } from 'node:path';
++import { unzipSync } from 'fflate';
++// @ts-expect-error plain JS module without types
++import { heicExif, readExif, dateName, dateExif, addExifToJpeg } from '../extension-heic/photo-date.js';
++// @ts-expect-error plain JS module without types
++import { fitSize } from '../extension-heic/heic.js';
++// @ts-expect-error plain JS module without types
++import { PRO_ENABLED } from '../extension-heic/pro.js';
++
++// The smallest HEIC-shaped file that holds one Exif item (ftyp, meta with iinf and iloc, mdat). Tests only.
++function box(type: string, ...parts: ArrayLike<number>[]) {
++  const body = parts.flatMap((p) => Array.from(p));
++  const n = body.length + 8;
++  return Uint8Array.from([n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255, ...Array.from(type, (c) => c.charCodeAt(0)), ...body]);
++}
++function fakeHeic(tiff: Uint8Array) {
++  const ascii = (s: string) => Array.from(s, (c) => c.charCodeAt(0));
++  const be = (n: number) => [n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255];
++  const ftyp = box('ftyp', ascii('heic'), [0, 0, 0, 0]);
++  const hdlr = box('hdlr', [0, 0, 0, 0, 0, 0, 0, 0], ascii('pict'), new Array(13).fill(0));
++  const iinf = box('iinf', [0, 0, 0, 0, 0, 1], box('infe', [2, 0, 0, 0, 0, 1, 0, 0], ascii('Exif'), [0]));
++  const payload = Uint8Array.from([0, 0, 0, 0, ...tiff]);
++  const ilocSize = 8 + 22;
++  const offset = ftyp.length + 8 + 4 + hdlr.length + iinf.length + ilocSize + 8;
++  const iloc = box('iloc', [0, 0, 0, 0, 0x44, 0x00, 0, 1, 0, 1, 0, 0, 0, 1], be(offset), be(payload.length));
++  return Uint8Array.from([...ftyp, ...box('meta', [0, 0, 0, 0], hdlr, iinf, iloc), ...box('mdat', payload)]);
++}
++const PHOTO = { date: '2026:07:14 15:32:10', make: 'Apple', model: 'iPhone 15' };
++
++describe('HEIC Pro photo dates', () => {
++  test('reads the date taken and camera from a HEIC', () => {
++    expect(readExif(heicExif(fakeHeic(dateExif(PHOTO))))).toEqual(PHOTO);
++  });
++
++  test('a HEIC without Exif, or not a HEIC at all, gives null', () => {
++    expect(heicExif(new Uint8Array(readFileSync(resolve('test/fixtures/sample.heic'))))).toBeNull();
++    expect(heicExif(new Uint8Array(64))).toBeNull();
++    expect(readExif(new Uint8Array([1, 2, 3]))).toEqual({ date: '', make: '', model: '' });
++  });
++
++  test('names a file by its date taken, safe on Windows', () => {
++    expect(dateName('2026:07:14 15:32:10', 'jpg')).toBe('2026-07-14_15-32-10.jpg');
++    expect(dateName('', 'jpg')).toBe('');
++  });
++
++  test('the new Exif block holds the date and camera only, never a location', () => {
++    const tiff = dateExif(PHOTO);
++    expect(readExif(tiff)).toEqual(PHOTO);
++    const text = Buffer.from(tiff).toString('latin1');
++    expect(tiff.length).toBeLessThan(200);
++    expect(text.includes('\x88\x25')).toBe(false); // the GPS pointer tag
++  });
++
++  test('puts the Exif block right after the JPG start marker, and leaves other files alone', () => {
++    const jpg = Uint8Array.from([0xff, 0xd8, 0xff, 0xdb, 0, 4, 1, 2, 0xff, 0xd9]);
++    const out = addExifToJpeg(jpg, dateExif(PHOTO));
++    expect(Array.from(out.slice(0, 4))).toEqual([0xff, 0xd8, 0xff, 0xe1]);
++    expect(Buffer.from(out.slice(6, 10)).toString('latin1')).toBe('Exif');
++    expect(Array.from(out.slice(-8))).toEqual(Array.from(jpg.slice(2)));
++    const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47]);
++    expect(addExifToJpeg(png, dateExif(PHOTO))).toBe(png);
++  });
++
++  test('shrinks to the longest side and never enlarges', () => {
++    expect(fitSize(4032, 3024, 2048)).toEqual({ width: 2048, height: 1536 });
++    expect(fitSize(3024, 4032, 1600)).toEqual({ width: 1200, height: 1600 });
++    expect(fitSize(800, 600, 2048)).toEqual({ width: 800, height: 600 });
++    expect(fitSize(4032, 3024, 0)).toEqual({ width: 4032, height: 3024 });
++  });
++
++  test('both extensions carry the same license file', () => {
++    expect(readFileSync(resolve('extension-heic/license.js'), 'utf8')).toBe(readFileSync(resolve('extension/license.js'), 'utf8'));
++  });
++
++  const zip = resolve('dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip');
++  test.skipIf(!existsSync(zip))('with Pro off, the zips leave the Pro files out and the Pro section stays hidden', () => {
++    expect(PRO_ENABLED).toBe(false);
++    for (const z of [zip, zip.replace('.zip', '-firefox.zip')]) {
++      const files = unzipSync(readFileSync(z));
++      expect('pro.js' in files).toBe(true);
++      for (const name of ['license.js', 'photo-date.js', 'pro-ui.js']) expect(name in files).toBe(false);
++      expect(Buffer.from(files['convert.html']).toString()).toContain('<section id="pro" hidden>');
++    }
++  });
++});

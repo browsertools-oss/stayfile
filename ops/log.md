@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-13-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-13-2026 evening to 12-20-2026 morning (14 runs). Evidence: the image saver went public on the Chrome Web Store on 12-13 (0.1.0, no ratings yet); both Firefox add-ons still 401; HEIC not on Chrome yet. Every run last week succeeded; 554 tests, thin 0 of 157; $0 earned; 30-day visitors 70, last three days 0.
+Targets: image saver install link on the site by 12-14 morning; Pro key activation built and tested, Pro off, by 12-14 evening (558 tests); Firefox HEIC guide built, 700+ words, by 12-15 (562); HEIC Pro built and tested, off, by 12-15 evening (574).
+Top three items: (1) `## S1 Store link CH-IS` plus the qa 71/73 wording (row 1); (2) `## P2 Pro activation`, a tested patch: activate once per install, one $4 key for both extensions (row 2); (3) `## H2 HEIC Pro`, a tested patch: shrink, name by date taken, keep the date in JPGs, never the location (row 4). Also `## G1 Firefox HEIC guide` (row 3). For the CEO: raise the Polar activation limit to 5; optional rename of the product to "Stayfile Pro". No hires. Roadmap updated.
+
 12-12-2026 (ops run, evening, 18:48 Pacific / 12-13 02:48 UTC): Row 4. Idle check. No reviewer questions; hq issues 12 and 13 have no comments; issue 5's last comment is the owner's 12-10 Polar update, no new URL.
 Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, Pro off); npm test 554 pass in 35 files, none skipped; thin: 0 of 157. 12-11 visitors 0.

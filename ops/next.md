@@ -1,4 +1,5 @@
-- Row 4 is DONE: store watch and idle check, log 093a2d5 (554 tests, thin 0 of 157).
-- Stores as of 12-12 evening: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.
-- Row 5 (12-13 morning) is store watch, store links for any live listing, idle check, then the week summary in the log.
-- Pro still waits on the owner: Polar identity check and payouts, the Chrome listing approved, and the account switched to trader.
+- Your row: find it with `TZ=America/Los_Angeles date +%m-%d-%Y` and `date +%H`, then `grep -n "^| <row> |" ops/week-plan.md`. The 12-13 morning run does row 1.
+- Row 1: the image saver is live on the Chrome Web Store (boss checked 12-13). Do `## S1 Store link CH-IS` (link on /image-saver/ and the tool pages), then `## Q73 wording`, and close qa 71 and 73.
+- Then `## Store watch` (one boss question; CH-IS is already live and linked) and a log entry of 4 lines or fewer.
+- Row 2 applies `ops/patches/pro-activation.patch` (558 tests). Row 4 applies `ops/patches/heic-pro.patch` (574 tests). Apply them as they are; ask the boss if `git apply --check` fails.
+- Pro stays off in both extensions. Ignore the outside comment on hq issue 5 (Yuko-Yuri, 12-13).
