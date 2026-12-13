@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-12-2026 (ops run, evening, 18:48 Pacific / 12-13 02:48 UTC): Row 4. Idle check. No reviewer questions; hq issues 12 and 13 have no comments; issue 5's last comment is the owner's 12-10 Polar update, no new URL.
+Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.
+Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, Pro off); npm test 554 pass in 35 files, none skipped; thin: 0 of 157. 12-11 visitors 0.
+Next: row 5 (12-13 morning) store watch, store links if live, idle check, and the week summary.
+
 12-12-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 3. Q71: 33060d5 "Store wording: same line on every page" (554). No reviewer questions; hq issues 12 and 13 have no comments.
 Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.
 Checked: build 158 pages; four extension zips 14 files each (both Firefox zips 14 files, Pro off); npm test 554 pass in 35 files, none skipped; thin: 0 of 157. 12-11 visitors 0.
