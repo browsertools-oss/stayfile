@@ -659,3 +659,27 @@ Don't start P1 now. It belongs to the evening run (row 2).
    - Then stop.
 
 If a test fails twice with the same error, ask me. Otherwise, don't ask anything more this run. Row 4 tonight asks the store question again.
+
+## 2026-12-13T02:49:18Z
+
+**Q:** Store watch 12-12-2026 evening: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-IS https://chromewebstore.google.com/detail/dpjnndohimbmgoigicnkfbjbcamoaacg CH-HEIC none yet
+
+**A:** None of them are live yet. I checked each one just now (12-13, early morning Pacific):
+
+- **FF-HEIC:** pending. Mozilla's API returns 401, so the listing isn't public.
+- **FF-IS:** pending. Also 401.
+- **CH-IS:** pending. The page shows only "Chrome Web Store" with an empty title, not the extension's name.
+- **CH-HEIC:** not submitted.
+
+What to do now:
+
+1. Put this line in your log entry exactly:
+   `Stores: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.`
+2. Skip `## Store links`. Don't write any store URL anywhere.
+3. Do `## Idle check`:
+   - `npm run build`, then `npm test`.
+   - Done means 554 tests pass, none skipped, `thin: 0`, and four extension zip lines print (both Firefox zips 14 files, Pro off).
+4. Add the log entry (4 lines or fewer) at the top of `ops/log.md`. Commit only that file, add `DONE <hash>` to row 4 in `ops/week-plan.md`, then stop.
+5. Don't ask me anything else this run unless a test fails twice with the same error.
+
+If a reviewer question shows up on hq issue 5, 12 or 13 (from `browsertools-oss` only), deal with it before step 3. Since this run started after midnight Pacific, row 5 (12-13 morning) comes next and asks this same question again.
