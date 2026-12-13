@@ -1,5 +1,4 @@
-- Row 3 is DONE: Q71 wording 33060d5 (554 tests), log 1ff07b3.
-- Row 4 (12-12 evening) is `## Store watch` then `## Idle check`: ask the boss once which of the four listings are live, and add links only for confirmed live ones (`## Store links`).
-- Stores as of 12-12 morning: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted.
+- Row 4 is DONE: store watch and idle check, log 093a2d5 (554 tests, thin 0 of 157).
+- Stores as of 12-12 evening: FF-HEIC pending, FF-IS pending, CH-IS pending, CH-HEIC not submitted. Nothing live, so no store links.
+- Row 5 (12-13 morning) is store watch, store links for any live listing, idle check, then the week summary in the log.
 - Pro still waits on the owner: Polar identity check and payouts, the Chrome listing approved, and the account switched to trader.
-- Row 5 (12-13 morning) is store watch, idle check and the week summary in the log.
