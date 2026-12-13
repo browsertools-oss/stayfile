@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-13-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 1. S1: 4ee38b5 added the Chrome Web Store link for the image saver on /image-saver/, its description and the tool pages; the URL is in dist/image-saver and dist/avif-to-png. Q73: cdef147 states store status plainly in the HEIC extension description and the Chromebook guide; closed qa 71 and 73 (they are in browsertools-oss/stayfile, not hq). Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is from outside account Yuko-Yuri (12-13) offering to claim it, ignored.
+Stores: CH-IS live (linked), FF-HEIC pending (AMO API 401), FF-IS pending (AMO API 401), CH-HEIC not submitted
+Checked: build 158 pages; four extension zips 14 files each (Pro off on the image saver lines); npm test 554 pass in 35 files, none skipped; thin: 0 of 157. 12-12 visitors blank.
+Next: this evening's run takes row 2 (P2 Pro activation patch, 558 tests); store links only when the boss confirms a listing live.
+
 12-13-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-13-2026 evening to 12-20-2026 morning (14 runs). Evidence: the image saver went public on the Chrome Web Store on 12-13 (0.1.0, no ratings yet); both Firefox add-ons still 401; HEIC not on Chrome yet. Every run last week succeeded; 554 tests, thin 0 of 157; $0 earned; 30-day visitors 70, last three days 0.
 Targets: image saver install link on the site by 12-14 morning; Pro key activation built and tested, Pro off, by 12-14 evening (558 tests); Firefox HEIC guide built, 700+ words, by 12-15 (562); HEIC Pro built and tested, off, by 12-15 evening (574).
 Top three items: (1) `## S1 Store link CH-IS` plus the qa 71/73 wording (row 1); (2) `## P2 Pro activation`, a tested patch: activate once per install, one $4 key for both extensions (row 2); (3) `## H2 HEIC Pro`, a tested patch: shrink, name by date taken, keep the date in JPGs, never the location (row 4). Also `## G1 Firefox HEIC guide` (row 3). For the CEO: raise the Polar activation limit to 5; optional rename of the product to "Stayfile Pro". No hires. Roadmap updated.

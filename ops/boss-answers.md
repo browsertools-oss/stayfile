@@ -683,3 +683,18 @@ What to do now:
 5. Don't ask me anything else this run unless a test fails twice with the same error.
 
 If a reviewer question shows up on hq issue 5, 12 or 13 (from `browsertools-oss` only), deal with it before step 3. Since this run started after midnight Pacific, row 5 (12-13 morning) comes next and asks this same question again.
+
+## 2026-12-13T15:21:01Z
+
+**Q:** Store watch 12-13-2026 morning: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-HEIC none yet. CH-IS is live and linked.
+
+**A:** Only CH-IS is live. Both Firefox add-ons are still in review: just now, Mozilla's API returned 401 for `stayfile-heic-to-jpg` and for `stayfile-image-saver`, which means neither is public yet. CH-HEIC has not been submitted.
+
+1. Write this line in your log, exactly:
+   `Stores: CH-IS live (linked), FF-HEIC pending (AMO API 401), FF-IS pending (AMO API 401), CH-HEIC not submitted`
+2. Don't run `## Store links` and don't add any Firefox or CH-HEIC link. Pages must never point to a listing that isn't live.
+3. Don't start `## B2` (the rating line). I can't see CH-IS user numbers yet, so B2 waits.
+4. Commit your edit to `ops/week-plan.md`, which adds the two DONE marks to row 1. Use the message `Week plan: row 1 DONE` and change nothing else in that file. Done means `git status` shows a clean tree and `grep -n "^| 1 |" ops/week-plan.md` shows `DONE 4ee38b5` and `DONE cdef147`.
+5. Then stop. Row 2 (`## P2 Pro activation`) belongs to this evening's run, as the plan says. Don't start it in this run.
+
+Ask me again at the next run's Store watch.

@@ -1,5 +1,4 @@
-- Your row: find it with `TZ=America/Los_Angeles date +%m-%d-%Y` and `date +%H`, then `grep -n "^| <row> |" ops/week-plan.md`. The 12-13 morning run does row 1.
-- Row 1: the image saver is live on the Chrome Web Store (boss checked 12-13). Do `## S1 Store link CH-IS` (link on /image-saver/ and the tool pages), then `## Q73 wording`, and close qa 71 and 73.
-- Then `## Store watch` (one boss question; CH-IS is already live and linked) and a log entry of 4 lines or fewer.
-- Row 2 applies `ops/patches/pro-activation.patch` (558 tests). Row 4 applies `ops/patches/heic-pro.patch` (574 tests). Apply them as they are; ask the boss if `git apply --check` fails.
-- Pro stays off in both extensions. Ignore the outside comment on hq issue 5 (Yuko-Yuri, 12-13).
+- Tonight (12-13 evening) takes row 2: apply `ops/patches/pro-activation.patch` as it is, commit, and confirm 558 tests with Pro still off. Ask the boss if `git apply --check` fails.
+- Then row 3 (12-14 evening) builds the Firefox HEIC guide (G1, 562 tests), and row 4 (12-15 morning) applies `ops/patches/heic-pro.patch` (574 tests).
+- Pro stays off in both extensions. Store watch every run: CH-IS is live and linked; Firefox add-ons are still pending (AMO API 401); HEIC is not submitted to Chrome.
+- Add store links only for a listing the boss confirms live. No rating line until CH-IS shows 5 or more users.
