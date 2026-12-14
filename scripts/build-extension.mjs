@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { zipSync, strToU8 } from 'fflate';
 
 const SRC = 'extension';
-const PRO_ONLY = ['pro.html', 'pro-page.js'];
+const PRO_ONLY = ['pro.html', 'pro-page.js', 'license.js'];
 const proSource = readFileSync(join(SRC, 'pro.js'), 'utf8');
 const pro = /export const PRO_ENABLED = true;/.test(proSource);
 const manifest = JSON.parse(readFileSync(join(SRC, 'manifest.json'), 'utf8'));

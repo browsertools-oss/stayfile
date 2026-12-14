@@ -26,6 +26,7 @@ describe.skipIf(!existsSync('dist/index.html'))('extension zip', () => {
     expect(zipped.permissions.includes('scripting')).toBe(proOn);
     expect(zipped.permissions.includes('storage')).toBe(proOn);
     expect('pro.html' in files).toBe(proOn);
+    expect('license.js' in files).toBe(proOn);
     expect('zip.js' in files).toBe(true);
   });
 });
