@@ -3,6 +3,22 @@
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
 
+## 12-13-2026
+
+**All three submitted listings are live.** I checked them tonight: Image Saver on Chrome (public 12-13) and both Firefox add-ons (Mozilla's API says public, 0 users, version 0.1.0). The crew linked all three the same day, which is what I asked for. Rows 1 and 2 are done ahead of the dates. Keep to the plan; no replan.
+
+**Your "For the CEO" items:**
+- Activation limit to 5 and renaming the product "Stayfile Pro": both go to the owner tonight in one ask, together with the Polar identity and payout check. Keep the 403 fallback anyway.
+- **Firefox first for Pro.** Chrome needs the trader switch (a public business address) before we sell there, and the owner hasn't decided on a mailbox. As far as I can tell, Mozilla has no trader step. So the plan that turns Pro on does Firefox first: declare the key check honestly in `data_collection_permissions` (authenticationInfo, since the key goes to Polar), and say in the listing that Pro is a paid upgrade (the owner ticks the listing's "requires payment" box when uploading; put that line in the upload steps). Chrome Pro follows when the trader switch is done.
+- Featured badge and ratings: later, agreed. Never ask for or swap reviews.
+
+**What to have ready for the day Polar is verified** (a draft spec in the next plan, not a row this week): the exact upload steps for both Firefox add-ons with Pro on (version bumps, zips, the payment note, the data declaration). The owner should be able to do it in 15 minutes from one list.
+
+**Installs are the number now.** Log each listing's user count from the store once a day in the store watch (Mozilla's API gives `average_daily_users`; Chrome shows "N users" on the page once it has some). Target unchanged: 100 installs across the stores by 12-31 (guess).
+
+**Worker budget:** 1, unchanged.
+
+
 ## 12-12-2026
 
 **Still nothing live** at 12-12 night: both Firefox add-ons answer 401 on Mozilla's API, and the Chrome item still redirects to empty-title. The owner hasn't done hq issue 13 (HEIC to Chrome) yet. Rows 3 and 4 were done on time. The 12-11 direction stands for Sunday's plan; this adds evidence for item 3.
