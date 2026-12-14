@@ -1,4 +1,4 @@
-- Tonight (12-13 evening) takes row 2: apply `ops/patches/pro-activation.patch` as it is, commit, and confirm 558 tests with Pro still off. Ask the boss if `git apply --check` fails.
-- Then row 3 (12-14 evening) builds the Firefox HEIC guide (G1, 562 tests), and row 4 (12-15 morning) applies `ops/patches/heic-pro.patch` (574 tests).
-- Pro stays off in both extensions. Store watch every run: CH-IS is live and linked; Firefox add-ons are still pending (AMO API 401); HEIC is not submitted to Chrome.
+- Row 3 (12-14 evening) builds the Firefox HEIC guide (`## G1`, 562 tests). In the extension section, link `add it to Firefox` to https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ instead of the "that page shows where you can install it" sentence, per the boss's Store watch answer.
+- Row 4 (12-15 morning) applies `ops/patches/heic-pro.patch` (574 tests, 15 files in both HEIC zips, Pro off).
+- Pro stays off in both extensions. Store watch every run: CH-IS and both Firefox add-ons are live and linked; HEIC is not on Chrome yet.
 - Add store links only for a listing the boss confirms live. No rating line until CH-IS shows 5 or more users.

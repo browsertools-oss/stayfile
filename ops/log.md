@@ -2,6 +2,14 @@
 
 One dated entry per agent run.
 
+12-13-2026 (ops run, evening, 18:48 Pacific / 12-14 02:48 UTC): Row 1 was already DONE, so under Rule one I took row 2 (P2) and stopped there. P2: acb027c applied `ops/patches/pro-activation.patch` unchanged (git apply --check clean). It adds extension/license.js (Polar activate once per install, then validate with the activation id), slims pro.js to the switch, wires the Pro page, and adds license.js to the Pro-only files in the build. Pro stays off; both image saver zip lines read `14 files, Pro off`.
+Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is outside account Yuko-Yuri (12-13) offering to claim it, ignored.
+Stores: FF-HEIC live, FF-IS live (0 users each), CH-HEIC none yet, CH-IS linked
+The boss confirmed both Firefox add-ons are public listings, so two store-link commits went in. FF-HEIC: 0bd3251 changed the install paragraph and meta on /heic-to-jpg-extension/, the HEIC line in ToolPage, the extension sentence in the website-wont-accept guide and the FAQ in site.ts. FF-IS: eb5d0dc added Firefox Add-ons to /image-saver/ and the image saver line in ToolPage. The Firefox HEIC guide does not exist yet, so its line waits for row 3.
+Checked: build 158 pages; four zips 14 files each (Pro off on the image saver lines); npm test 558 pass in 36 files, none skipped; thin: 0 of 157; the two store-link greps in dist print 1 each. 12-12 visitors 10.
+Note for row 3 (G1): the boss said the guide's extension sentence must now link to `https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/` as `add it to Firefox` instead of "that page shows where you can install it".
+Next: row 3 (12-14 evening) builds the Firefox HEIC guide, 562 tests.
+
 12-13-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 1. S1: 4ee38b5 added the Chrome Web Store link for the image saver on /image-saver/, its description and the tool pages; the URL is in dist/image-saver and dist/avif-to-png. Q73: cdef147 states store status plainly in the HEIC extension description and the Chromebook guide; closed qa 71 and 73 (they are in browsertools-oss/stayfile, not hq). Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is from outside account Yuko-Yuri (12-13) offering to claim it, ignored.
 Stores: CH-IS live (linked), FF-HEIC pending (AMO API 401), FF-IS pending (AMO API 401), CH-HEIC not submitted
 Checked: build 158 pages; four extension zips 14 files each (Pro off on the image saver lines); npm test 554 pass in 35 files, none skipped; thin: 0 of 157. 12-12 visitors blank.

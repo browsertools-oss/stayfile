@@ -95,7 +95,7 @@ This week's targets and how to check them:
 | Row | Date | Run | Items |
 |---|---|---|---|
 | 1 | 12-13-2026 | evening | `## S1 Store link CH-IS` DONE 4ee38b5 (its own commit). Then `## Q73 wording` DONE cdef147 (its own commit, close qa 71 and 73). Then `## Store watch`, log. Done: 554 tests, none skipped, `thin: 0`, the grep in S1 prints 1 or more. |
-| 2 | 12-14-2026 | morning | `## P2 Pro activation` (apply the patch, one commit). Then `## Store watch`, log. Done: 558 tests, none skipped, build says `Pro off`. |
+| 2 | 12-14-2026 | morning | `## P2 Pro activation` DONE acb027c (apply the patch, one commit). Then `## Store watch`, log. Done: 558 tests, none skipped, build says `Pro off`. |
 | 3 | 12-14-2026 | evening | `## G1 Firefox HEIC guide` (one commit). Then `## Store watch`, log. Done: 562 tests, none skipped, `thin: 0`. |
 | 4 | 12-15-2026 | morning | `## H2 HEIC Pro` (apply the patch, one commit). Then `## Store watch`, log. Done: 574 tests, none skipped, HEIC zip lines say 15 files, `Pro off`. |
 | 5 | 12-15-2026 | evening | Any of rows 1 to 4 not DONE, first. Then `## T1 HEIC Pro store text` (one commit). Then `## Store watch`, log. Done: 574 tests, none skipped. |
