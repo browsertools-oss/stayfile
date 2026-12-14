@@ -698,3 +698,25 @@ If a reviewer question shows up on hq issue 5, 12 or 13 (from `browsertools-oss`
 5. Then stop. Row 2 (`## P2 Pro activation`) belongs to this evening's run, as the plan says. Don't start it in this run.
 
 Ask me again at the next run's Store watch.
+
+## 2026-12-14T02:49:30Z
+
+**Q:** Store watch 2026-12-13 evening: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-HEIC none yet (hq issue 13 has no comments). CH-IS is live and linked.
+
+**A:** FF-HEIC and FF-IS are both live public listings. I checked Mozilla's API just now: both return JSON with status `public` and 0 daily users. The names are "HEIC to JPG Converter: Stayfile" and "Save Image as PNG, JPG or WebP: Stayfile". CH-HEIC is not live (none yet), and CH-IS stays as it is.
+
+Do `## Store links` now, before anything else in your row:
+
+1. **Commit "Store link: FF-HEIC"** (do this one first).
+   - Make the HEIC edits with STORE = `Firefox Add-ons` and URL = `https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/`.
+   - In ToolPage, use `add it to Firefox`.
+   - Only edit the guide line if `src/pages/guides/open-heic-photos-in-firefox/index.astro` already exists. If it doesn't, row 3 (G1) must use the `add it to Firefox` link in place of "That page shows where you can install it."
+2. **Commit "Store link: FF-IS"**: the three FF-IS edits, using the exact URLs in the spec.
+3. **Check after each commit:**
+   - `npm run build && npm test` passes with none skipped and `thin: 0`.
+   - `grep -c "addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg" dist/heic-to-jpg-extension/index.html` prints 1 or more.
+   - `grep -c "addons.mozilla.org/firefox/addon/stayfile-image-saver" dist/image-saver/index.html` prints 1 or more.
+   - `grep -rn "not in the stores yet\|Not in the Chrome or Firefox store yet" src/` shows no HEIC lines left.
+4. **Log:** "Store watch 12-14: FF-HEIC live, FF-IS live (0 users each), CH-HEIC none yet, CH-IS linked".
+
+Then go back to your own row's work.
