@@ -95,7 +95,7 @@ This week's targets and how to check them:
 | Row | Date | Run | Items |
 |---|---|---|---|
 | 1 | 12-13-2026 | evening | `## S1 Store link CH-IS` DONE 4ee38b5 (its own commit). Then `## Q73 wording` DONE cdef147 (its own commit, close qa 71 and 73). Then `## Store watch`, log. Done: 554 tests, none skipped, `thin: 0`, the grep in S1 prints 1 or more. |
-| 2 | 12-14-2026 | morning | `## P2 Pro activation` DONE acb027c (apply the patch, one commit). Then `## Store watch`, log. Done: 558 tests, none skipped, build says `Pro off`. |
+| 2 | 12-14-2026 | morning | FIRST, `qa` issue 76 (its own commit, then `gh issue close 76 --comment "Fixed in <hash>"`): in `src/pages/heic-to-jpg-extension/index.astro` line 7 replace `It is not in the other store yet; that link will appear here when it is.` with `A Chrome Web Store listing is not available yet.` (no promise, no link). Check: `grep -c "other store yet" dist/heic-to-jpg-extension/index.html` prints 0 after build. The plain-text page address in the `src/site.ts` FAQ (line 1023) stays as it is. Then `## P2 Pro activation` DONE acb027c (apply the patch, one commit). Then `## Store watch`, log. Done: 558 tests, none skipped, build says `Pro off`. |
 | 3 | 12-14-2026 | evening | `## G1 Firefox HEIC guide` (one commit). Then `## Store watch`, log. Done: 562 tests, none skipped, `thin: 0`. |
 | 4 | 12-15-2026 | morning | `## H2 HEIC Pro` (apply the patch, one commit). Then `## Store watch`, log. Done: 574 tests, none skipped, HEIC zip lines say 15 files, `Pro off`. |
 | 5 | 12-15-2026 | evening | Any of rows 1 to 4 not DONE, first. Then `## T1 HEIC Pro store text` (one commit). Then `## Store watch`, log. Done: 574 tests, none skipped. |
@@ -281,6 +281,7 @@ Then `npm run build`, `npm test` (same count, none skipped, `thin: 0`), and `gre
 ## Guardrails
 
 - Allowed commands: `date`, `npm test`, `npm run build`, `npm install`, `git` (including `git apply` and `git apply --check`), `gh issue` (with `-R browsertools-oss/hq` and `--json ... --jq ...`), `node scripts/ask-boss.mjs`, plus Read, Edit, Write, Glob, Grep. Nothing else runs (`ls`, `cat`, `curl`, `npx`, `python`, `node <other script>`). You can't open web pages; Store watch asks the boss.
+- The `## Store links` spec's HEIC line 7 text (`It is not in the other store yet; that link will appear here when it is.`) is retired (qa 76). For any HEIC listing, write only `A Chrome Web Store listing is not available yet.` or nothing, never a promise of a future link.
 - Run `npm run build` before `npm test`; without `dist/` and `extension-heic/vendor/` several tests skip. A skip is not a pass.
 - `extension-heic/vendor/` is made by the build and git-ignored. Never commit it. Never delete or remake PNGs under extension*/.
 - An Edit whose old text appears twice fails unless replace_all is true. Add more of the line to make it unique. ToolPage.astro lines 108 and 109 both end in `(not in the stores yet).`; include the link text before it.

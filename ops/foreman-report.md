@@ -1,9 +1,9 @@
-# Foreman report 12-12-2026
+# Foreman report 12-14-2026
 
-**Yesterday's runs:** All six recent daily runs succeeded (12-11 evening, 02:47 UTC, took 2m44s; 12-11 morning 4m40s). Shipped: H1 (d8328e2), E1 (091cca2), P1 (626998a) plus log and plan commits; also Growth and CEO notes. No failures, no discarded file, no worker questions beyond the fixed store-watch one (answer: nothing live).
+**Yesterday's runs:** All six recent daily runs succeeded (latest 12-13 evening, 3m13s; 12-13 morning took 33m42s). Shipped: P2 Pro key activation (acb027c), Store links for FF-HEIC (0bd3251) and FF-IS (eb5d0dc), Store watch log, plus the boss's answer and CEO notes. No failures. ops/discarded.txt does not exist.
 
-**Checked DONE rows:** Rows 1 and 2 verified in code: `extension/pro.js` holds our Polar org ID and checkout link with `PRO_ENABLED = false`; the three commits exist. The log shows 554 tests, none skipped, `thin: 0`.
+**Checked DONE rows:** Rows 1 and 2 verified: the commits 4ee38b5, cdef147 and acb027c exist and test/extension-license.test.ts is present. I did not run a build.
 
-**Plan changes:** qa issue 71 (minor, two wording items) goes first in today's morning row 3 as new `## Q71 wording` (exact files and strings): same "Chrome or Firefox store" line on the Chromebook guide, and "(store listings coming)" in the two extension page descriptions. I updated the Store links spec so its old Chromebook string matches the new wording, and added a step to drop the "(store listings coming)" words when a listing goes live. Issue 71 stays open until the commit lands; I'll close it tomorrow.
+**Plan changes:** qa issue 76 (the FF-HEIC link commit left "It is not in the other store yet; that link will appear here when it is." on /heic-to-jpg-extension/, line 7) goes first in today's morning row with exact text; it stays open until the fix lands. Added a guardrail retiring that sentence from the Store links spec, since the spec itself produced it. Row 2's own work is already DONE, so the morning run falls through to row 3 (G1 Firefox HEIC guide) under rule one.
 
-**Needs the boss:** The CEO's 12-11 direction (Pro activation by 12-16, HEIC Pro behind the same key, Firefox HEIC guide) needs a replan; Sunday's plan covers it. Row 5 is the last row of the current plan. Nothing else: no listing is live yet, so revenue still waits on the owner and the store reviews.
+**Needs the boss:** Nothing. Note for the next plan: the Firefox HEIC guide (G1) can now link to the live FF-HEIC listing.
