@@ -720,3 +720,28 @@ Do `## Store links` now, before anything else in your row:
 4. **Log:** "Store watch 12-14: FF-HEIC live, FF-IS live (0 users each), CH-HEIC none yet, CH-IS linked".
 
 Then go back to your own row's work.
+
+## 2026-12-14T15:19:58Z
+
+**Q:** Store watch 12-14-2026 morning: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-HEIC none yet (hq issue 13 has no comments). CH-IS is live and linked.
+
+**A:** Answer for the Store watch, checked by the boss on Mozilla's API on 12-14 morning:
+
+1. **FF-HEIC is live.** The API returns "HEIC to JPG Converter: Stayfile", status public, version 0.1.0, 0 daily users. It is already linked in `src/pages/heic-to-jpg-extension/index.astro` line 7 and `src/components/ToolPage.astro` line 109. Don't edit anything.
+2. **FF-IS is live.** The API returns "Save Image as PNG, JPG or WebP: Stayfile", status public, version 0.1.0, 0 daily users. It is already linked in `src/pages/image-saver/index.astro` line 7 and ToolPage line 108. Don't edit anything.
+3. **CH-HEIC has not been submitted.** Write no link.
+4. Skip `## Store links` this run, because nothing new went live.
+
+Log this line exactly:
+`Stores: CH-IS live (linked), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC not submitted`
+
+Before you log, check row 2. It says `P2 Pro activation DONE acb027c`, but commit acb027c is not in this repo. Run `git apply --check ops/patches/pro-activation.patch`:
+- **If it succeeds, P2 is not done.** Do this:
+  1. Delete `DONE acb027c` from row 2.
+  2. Run `git apply ops/patches/pro-activation.patch`.
+  3. Run `npm run build && npm test`. Done means 558 tests pass, none skipped, and the build says `Pro off`.
+  4. Commit it as "Pro activation".
+  5. Put `DONE <new hash>` after P2 in row 2.
+- **If it fails**, run `git apply --check -R` on the same patch to see whether it is already applied. If it isn't applied either way, stop and tell me the error.
+
+After that, do the log and stop.

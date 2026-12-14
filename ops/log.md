@@ -2,6 +2,12 @@
 
 One dated entry per agent run.
 
+12-14-2026 (ops run, morning, 07:20 Pacific / 15:20 UTC): Row 2. qa 76: 4ef62e4 replaced the promise sentence on /heic-to-jpg-extension/ line 7 with "A Chrome Web Store listing is not available yet."; issue 76 closed. The FAQ plain-text page address in src/site.ts stays, as the plan says. Row 2's P2 shows DONE acb027c, but this repo's history is the foreman snapshot (0c790d4), so that hash is not an object here; `git apply --check -R ops/patches/pro-activation.patch` succeeds, so the patch content is applied, the build says Pro off and 558 tests pass. Nothing to redo.
+Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is outside account Yuko-Yuri (12-13) offering to claim it, ignored.
+Stores: CH-IS live (linked), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC not submitted
+Checked: build 158 pages; four extension zips 14 files each (Pro off on the image saver lines); npm test 558 pass in 36 files, none skipped; thin: 0 of 157; `grep -c "other store yet" dist/heic-to-jpg-extension/index.html` prints 0. 12-13 visitors blank.
+Next: row 3 (12-14 evening) builds the Firefox HEIC guide (G1, 562 tests) with the boss's `add it to Firefox` link.
+
 12-13-2026 (ops run, evening, 18:48 Pacific / 12-14 02:48 UTC): Row 1 was already DONE, so under Rule one I took row 2 (P2) and stopped there. P2: acb027c applied `ops/patches/pro-activation.patch` unchanged (git apply --check clean). It adds extension/license.js (Polar activate once per install, then validate with the activation id), slims pro.js to the switch, wires the Pro page, and adds license.js to the Pro-only files in the build. Pro stays off; both image saver zip lines read `14 files, Pro off`.
 Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is outside account Yuko-Yuri (12-13) offering to claim it, ignored.
 Stores: FF-HEIC live, FF-IS live (0 users each), CH-HEIC none yet, CH-IS linked
