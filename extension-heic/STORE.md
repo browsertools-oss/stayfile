@@ -180,3 +180,37 @@ vendor/libheif-bundle.js is libheif-js 1.23.5 from npm, the file libheif-wasm/li
 ```
 
 Images (Edit Product Page, after the first upload): screenshots extension-heic/store/screenshot-1.png to screenshot-5.png, in that order. The icon comes from the zip.
+
+## Version 0.2.0 with Pro (paste when Pro ships)
+
+Nothing in this section is used until the boss plans the row that turns Pro on. Pro needs the owner's Polar identity check and payouts first.
+
+1. In extension-heic/pro.js set `PRO_ENABLED = true`. In extension-heic/manifest.json set `"version": "0.2.0"`. No permission changes: the key is kept in the converter page's own storage.
+2. Add the Pro text to /heic-to-jpg-extension/ and the license key text to /heic-to-jpg-extension/privacy/ (below).
+3. `npm run build && npm test`. The zips are dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.2.0.zip and -firefox.zip, 18 files each.
+4. The owner uploads them and pastes the texts below (ops/owner-upload.md, Part B).
+
+Description, first line: replace the first line with this one (it names the formats once, as before):
+
+```
+A HEIC converter: turn iPhone HEIC photos into JPG, PNG or WebP on your computer.
+```
+
+Description: add this block after the "What it does" list, in both stores.
+
+```
+Pro, $4 once
+- Shrink a whole batch to a set size: pick the longest side, from 1024 to 4000 pixels.
+- Name each file by the date the photo was taken, such as 2026-07-14_15-32-10.
+- Keep the date taken and the camera model inside JPG copies, so photos stay in order in your photo library. The location is never copied.
+- One Stayfile Pro key also unlocks Pro in the other Stayfile extensions.
+Converting single photos and whole batches stays free.
+```
+
+Data usage: still tick none of the data types on Chrome. The license key is a code bought from us, and it is sent only to the payment provider's key check when you press Check key. On Firefox the Pro build declares it as optional authenticationInfo and asks first.
+
+Notes for review, add: "Pro (shrink, name by date, keep the date) needs a license key. Test key: <the owner pastes a key made in Polar for the reviewers>."
+
+Text for /heic-to-jpg-extension/ (a new section titled "Pro"): "Pro costs $4 once and adds three things for big batches: shrink every photo to a set longest side, name each file by the date it was taken, and keep the date taken inside JPG copies. The location is never copied. The same key unlocks Pro in the other Stayfile extensions. Converting single photos and whole batches stays free."
+
+Text for /heic-to-jpg-extension/privacy/ (a new section titled "License key"): "If you buy Pro, the extension sends your license key and our organization ID to Polar, the payment provider, when you press Check key, to confirm the key and register this install. In Firefox it asks your permission first. Nothing else is sent: no photos, no file names, no browsing history. The key is kept in the extension's own storage on your computer."
