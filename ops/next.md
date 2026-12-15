@@ -1,5 +1,5 @@
-- Row 4 (12-15 morning): `## Q78 guide wording` first, its own commit, then close qa 78 (574 tests)
-- Then `## T1 HEIC Pro store text`, its own commit (574 tests)
-- Then `## Store watch`: read hq issues 15 and 13, ask the boss the one Store watch question, log the Stores line with user counts
-- Row 5 (12-15 evening) applies ops/patches/photo-info.patch (`## PI1 Photo Info build`, 598 tests); rows 6 and 7 finish Photo Info
-- Never redo work because a DONE hash is missing from your snapshot; check the work itself
+- Row 4 is done: qa 78 and the HEIC Pro store text are committed (574 tests, thin 0)
+- Row 5 (12-15 evening) applies ops/patches/photo-info.patch (`## PI1 Photo Info build`, 598 tests, 13-file zips Pro off)
+- Row 6 (12-16 morning) applies the key-consent patch (KC, 603 tests), then the Photo Info store kit (PI2, 605 tests)
+- Row 7 (12-16 evening) builds the Photo Info page and privacy page (PI4, 605 tests, thin 0)
+- Store watch each run; no store links until the boss confirms a listing live
