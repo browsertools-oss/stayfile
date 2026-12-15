@@ -975,7 +975,7 @@ export const PAGES: ToolPage[] = [
   {
     slug: 'heic-to-jpg',
     tool: 'img-convert',
-    guide: ['iphone-heic-photos-to-jpg', 'photo-under-100kb-for-a-form'],
+    guide: ['iphone-heic-photos-to-jpg', 'photo-under-100kb-for-a-form', 'open-heic-photos-in-firefox'],
     group: 'Images',
     card: 'HEIC to JPG',
     blurb: 'Turn iPhone photos into JPG',
@@ -4033,6 +4033,12 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     topic: 'Photos and images',
     title: 'Open iPhone HEIC photos on a Chromebook',
     blurb: 'Why a Chromebook may not show iPhone photos, and three ways to get JPGs: on the phone, in the browser, or offline.',
+  },
+  {
+    slug: 'open-heic-photos-in-firefox',
+    topic: 'Photos and images',
+    title: 'Open HEIC photos in Firefox: why it fails and the fixes',
+    blurb: "Why Firefox can't show iPhone HEIC photos, why they download instead, and four ways to get a usable photo.",
   },
   {
     slug: 'website-wont-accept-iphone-photo',

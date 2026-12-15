@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../site';
+const title = 'Open HEIC photos in Firefox: why it fails and the fixes';
+const description = "Firefox can't show iPhone HEIC photos in any version. Why, what happens when you open one, and four ways to get a photo you can use.";
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    author: { '@type': 'Organization', name: 'Stayfile' },
+    publisher: { '@type': 'Organization', name: 'Stayfile' },
+  },
+];
+---
+<Base title={`${title} | ${SITE.name}`} description={description} path="/guides/open-heic-photos-in-firefox/" jsonld={jsonld}>
+  <h1>How to open iPhone HEIC photos in Firefox</h1>
+  <p class="lede">You opened a .heic photo in Firefox and it downloaded instead of showing, or the page stayed empty. The file is fine. Firefox cannot display HEIC photos, whatever version you are on.</p>
+
+  <h2>Why Firefox can't show HEIC</h2>
+  <p>iPhones save photos as HEIC when the camera is set to High Efficiency. The format keeps a photo small without giving up much quality, which is why Apple made it the default. Reading it takes a decoder, and browsers have to build that decoder in.</p>
+  <p>Firefox does not display HEIC or HEIF in any version, and Chrome does not either. On the web, only Safari 17 and later shows a HEIC photo in the page. Mozilla's request to add HEIF support has been open since 2017. The reasons given for the delay are patent licensing and how complex the format is, and neither has gone away.</p>
+  <p>When a HEIC file reaches Firefox, the browser knows the type of the file but has nothing that can turn its contents into pixels. A JPG or a PNG arrives with a decoder already built into the browser, so the tab can draw it as soon as the bytes land. HEIC has no such decoder here, and the browser will not guess.</p>
+
+  <h2>Why does my HEIC download instead of opening?</h2>
+  <p>Firefox has no viewer for the format, so it does the safe thing with a file it cannot display: it saves the file to your downloads. That is why a click on a HEIC link ends with a file on disk instead of a picture in the tab.</p>
+  <p>You can see and change how Firefox handles saved file types under Settings, then General, then Applications. That list may hold an entry for HEIC, and you can point it at a program on your computer. The program still has to read HEIC on its own, so this setting moves the problem to another app rather than fixing it in the browser.</p>
+  <p>Dragging a HEIC file into a Firefox tab behaves the same way. The tab cannot show the picture, so the file ends up saved or the drop does nothing useful. The download is not a sign of a broken link or a damaged photo, and the same file will appear as soon as something that reads HEIC has it.</p>
+
+  <h2>A site took the photo but shows nothing</h2>
+  <p>Since Firefox 123, HEIC files are no longer greyed out in upload pickers. A form can now accept a file that the browser then cannot show or use, so you may pick a photo and see a blank thumbnail, or meet an error only after the upload. If a site has refused the photo outright, the guide on <a href="/guides/website-wont-accept-iphone-photo/">when a website won't accept an iPhone photo</a> covers the size and format rules behind it.</p>
+  <p>The fix on the form side is the same as everywhere else on this page: convert the photo to JPG first, then upload the copy the form can read. The original HEIC stays on your computer, so nothing is lost.</p>
+
+  <h2>Convert the photo in this tab</h2>
+  <p>You can <a href="/heic-to-jpg/">convert the HEIC to JPG in this tab</a>, and the page works in Firefox. Drop your photos on it or click to pick them, then save each JPG or all of them as one zip. The conversion runs in the tab, so nothing is uploaded and no account is needed.</p>
+  <p>The first time you convert, the page downloads the HEIC decoder, about 2 MB, from this site. Later conversions use the copy already loaded. If you want PNG output, which keeps every pixel exactly for editing work, the <a href="/heic-to-png/">HEIC to PNG</a> page does the same job and takes the same input.</p>
+  <p>Both pages take .heic and .heif files and handle a single photo or a whole batch in one go. The JPG files land in your downloads folder with the same name as the photo they came from, and the zip keeps the batch together when you have more than a few.</p>
+
+  <h2>Convert without opening a website</h2>
+  <p>The <a href="/heic-to-jpg-extension/">Stayfile HEIC to JPG extension</a> does the same job from the toolbar and works with no connection, because the decoder travels inside the package. You can <a href="https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/">add it to Firefox</a>, click its button, and drop photos on the page that opens.</p>
+
+  <h2>On Windows</h2>
+  <p>The HEIF Image Extensions from the Microsoft Store let the Photos app open HEIC files on a Windows PC. They do not make Firefox or any other browser show HEIC inside a page. The browser and the photo viewer are separate programs, and that extension only teaches the second one.</p>
+
+  <h2>Stop the iPhone making HEIC</h2>
+  <p>If you would rather not convert every photo, change what the camera saves. On the iPhone, open Settings, then Camera, then Formats, and choose Most Compatible instead of High Efficiency. New photos are saved as JPG from then on, and a JPG opens in Firefox and everywhere else.</p>
+  <p>Photos you already took stay HEIC, so you still need to convert those once. The <a href="/guides/iphone-heic-photos-to-jpg/">iPhone HEIC to JPG guide</a> walks through the phone setting and the routes on a computer in more detail.</p>
+
+  <h2>The short version</h2>
+  <p>Firefox cannot show HEIC, so convert the photo before you try to open it. Drop it on the HEIC to JPG page in this tab, or add the extension to Firefox and convert with no connection. To stop new photos arriving as HEIC, set the iPhone camera to Most Compatible.</p>
+</Base>
