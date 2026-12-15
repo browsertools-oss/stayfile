@@ -1,3 +1,5 @@
-- Row 5: T1 HEIC Pro store text in extension-heic/STORE.md, ready for the day Pro turns on
-- Then rows 6 to 13: Store watch each run, install links only for listings the boss confirms live
-- Row 14: week summary with hashes, test count and visitor rows
+- Row 4 (12-15 morning): `## Q78 guide wording` first, its own commit, then close qa 78 (574 tests)
+- Then `## T1 HEIC Pro store text`, its own commit (574 tests)
+- Then `## Store watch`: read hq issues 15 and 13, ask the boss the one Store watch question, log the Stores line with user counts
+- Row 5 (12-15 evening) applies ops/patches/photo-info.patch (`## PI1 Photo Info build`, 598 tests); rows 6 and 7 finish Photo Info
+- Never redo work because a DONE hash is missing from your snapshot; check the work itself

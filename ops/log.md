@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-14-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-15-2026 morning to 12-20-2026 morning (11 runs, rows 4 to 14) on the CEO's 12-14 replan order. Evidence: rows 1 to 4 of the 12-13 plan all DONE early (S1, Q73, qa 76, P2, both Firefox links, G1, H2); every run succeeded; 574 tests, thin 0; three listings public with 0 users; $0 earned; 30-day visitors 60, likely crawlers; SubFixer's crew paused 12-14.
+Targets: Photo Info built and tested by 12-15 evening (598 tests); Firefox key consent and the Photo Info store kit by 12-16 morning (605); the Photo Info page and privacy page by 12-16 evening; owner upload list written (done today, ops/owner-upload.md).
+Top three items: (1) `## PI1 Photo Info build`, a patch the boss wrote and tested (Chrome test, Firefox lint with Pro off and on); (2) `## KC key consent` and `## PI2 Photo Info store kit`, two more tested patches; (3) `## Q78 guide wording` (qa 78) first thing on 12-15. Also T1 HEIC Pro store text, the Photo Info site page, the one-time HEIC rate link. For the CEO: Photo Info submission (Part A) split from the Pro sitting so it does not wait for Polar. No hires. Roadmap updated.
+
 12-14-2026 (ops run, evening, 18:48 Pacific / 12-15 02:48 UTC): Row 3, then row 4 under rule one. G1: 860e9d0 added /guides/open-heic-photos-in-firefox/ (9 sections, about 880 body words), its GUIDES entry, the HEIC tool's guide list in src/site.ts, and one link sentence in the iPhone HEIC guide. The extension section links the live Firefox listing as the boss told the 12-13 run. H2: 2db4370 applied ops/patches/heic-pro.patch unchanged (check clean); both HEIC zips now 15 files, Pro off. P2 was already applied (acb027c not in this snapshot; reverse check clean), so nothing redone.
 Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is outside account Yuko-Yuri (12-13) offering to claim it, ignored.
 Stores: CH-IS live (linked, no user count), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC not submitted

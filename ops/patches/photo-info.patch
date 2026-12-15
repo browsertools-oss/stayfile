@@ -1,0 +1,1110 @@
+diff --git a/.gitignore b/.gitignore
+index 8aa9004..552d9cb 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,3 +5,4 @@ dist
+ public/vendor
+ extension-heic/vendor
+ .scratch
++extension-photo/exif.js
+diff --git a/extension-photo/background.js b/extension-photo/background.js
+new file mode 100644
+index 0000000..cc8e114
+--- /dev/null
++++ b/extension-photo/background.js
+@@ -0,0 +1,39 @@
++// Stayfile Photo Info. Right-click an image and choose "Photo info and location": the info page opens for it.
++// The toolbar button opens the same page empty, to open a photo from your computer.
++// Site access is asked for one site at a time (the site the image comes from), only when you click.
++
++chrome.runtime.onInstalled.addListener(() => {
++  chrome.contextMenus.removeAll(() => {
++    chrome.contextMenus.create({ id: 'info', title: 'Photo info and location', contexts: ['image'] });
++  });
++});
++
++// https://cdn.example.com/a/b.jpg gives https://cdn.example.com/* ; data:, blob: and other kinds give ''.
++export function originPattern(src) {
++  try {
++    const u = new URL(src);
++    return u.protocol === 'https:' || u.protocol === 'http:' ? `${u.protocol}//${u.hostname}/*` : '';
++  } catch {
++    return '';
++  }
++}
++
++function openInfo(params) {
++  const q = params ? '?' + new URLSearchParams(params) : '';
++  chrome.tabs.create({ url: chrome.runtime.getURL('info.html') + q });
++}
++
++chrome.contextMenus.onClicked.addListener((info) => {
++  if (info.menuItemId !== 'info' || !info.srcUrl) return;
++  const pattern = originPattern(info.srcUrl);
++  if (!pattern) {
++    openInfo({ reason: 'local' });
++    return;
++  }
++  // Ask before any await: the menu click is the user gesture the prompt needs.
++  // The browser answers at once, with no prompt, when access to that site was already given.
++  chrome.permissions.request({ origins: [pattern] }).catch(() => false)
++    .then((granted) => openInfo(granted ? { src: info.srcUrl } : { reason: 'permission' }));
++});
++
++chrome.action.onClicked.addListener(() => openInfo());
+diff --git a/extension-photo/exif-write.js b/extension-photo/exif-write.js
+new file mode 100644
+index 0000000..4c02628
+--- /dev/null
++++ b/extension-photo/exif-write.js
+@@ -0,0 +1,54 @@
++// Writes a small new Exif block for Stayfile Photo Info: camera make and model, the orientation, and the date taken.
++// Never anything else, so the location and every other detail stay out of the copy.
++const DATE = /^\d{4}:\d\d:\d\d \d\d:\d\d:\d\d$/;
++
++export function cleanExif({ date = '', make = '', model = '', orientation = 1 } = {}) {
++  const enc = (s) => [...String(s).slice(0, 60)].map((c) => c.charCodeAt(0) & 0x7f).concat(0);
++  const ifd0 = [];
++  if (make) ifd0.push([0x010f, 2, enc(make)]);
++  if (model) ifd0.push([0x0110, 2, enc(model)]);
++  ifd0.push([0x0112, 3, orientation >= 1 && orientation <= 8 ? orientation : 1]);
++  const exif = DATE.test(date) ? [[0x9003, 2, enc(date)], [0x9004, 2, enc(date)]] : [];
++  if (exif.length) ifd0.push([0x8769, 4, 0]);
++  const ifdLen = (list) => 2 + list.length * 12 + 4;
++  const data = (list) => list.reduce((n, [, t, v]) => n + (t === 2 && v.length > 4 ? v.length + (v.length & 1) : 0), 0);
++  const exifStart = 8 + ifdLen(ifd0) + data(ifd0);
++  const size = exifStart + (exif.length ? ifdLen(exif) + data(exif) : 0);
++  const out = new Uint8Array(size);
++  const dv = new DataView(out.buffer);
++  out.set([0x4d, 0x4d, 0, 42, 0, 0, 0, 8]);
++  if (exif.length) ifd0[ifd0.length - 1][2] = exifStart;
++  const write = (list, at) => {
++    let dataAt = at + ifdLen(list);
++    dv.setUint16(at, list.length);
++    list.forEach(([tag, type, v], i) => {
++      const e = at + 2 + i * 12;
++      dv.setUint16(e, tag);
++      dv.setUint16(e + 2, type);
++      if (type === 2) {
++        dv.setUint32(e + 4, v.length);
++        if (v.length <= 4) out.set(v, e + 8);
++        else { dv.setUint32(e + 8, dataAt); out.set(v, dataAt); dataAt += v.length + (v.length & 1); }
++      } else if (type === 3) { dv.setUint32(e + 4, 1); dv.setUint16(e + 8, v); }
++      else { dv.setUint32(e + 4, 1); dv.setUint32(e + 8, v); }
++    });
++    dv.setUint32(at + 2 + list.length * 12, 0);
++  };
++  write(ifd0, 8);
++  if (exif.length) write(exif, exifStart);
++  return out;
++}
++
++// The JPG with an Exif block put right after its start marker.
++export function addExifToJpeg(jpeg, tiff) {
++  if (jpeg[0] !== 0xff || jpeg[1] !== 0xd8) return jpeg;
++  const len = tiff.length + 8;
++  const app1 = new Uint8Array(len + 2);
++  app1.set([0xff, 0xe1, len >> 8, len & 255, 0x45, 0x78, 0x69, 0x66, 0, 0]);
++  app1.set(tiff, 10);
++  const out = new Uint8Array(jpeg.length + app1.length);
++  out.set(jpeg.subarray(0, 2));
++  out.set(app1, 2);
++  out.set(jpeg.subarray(2), 2 + app1.length);
++  return out;
++}
+diff --git a/extension-photo/icons/128.png b/extension-photo/icons/128.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b56915f3849f4f0639aadb0513d86d1f00327aa
+GIT binary patch
+literal 3148
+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
+PeFR`_VQ)?}^}_uJvD*GS
+
+literal 0
+HcmV?d00001
+
+diff --git a/extension-photo/icons/16.png b/extension-photo/icons/16.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..8097fc3cdd62c8ed6ef86e8a1f718f640552e4fe
+GIT binary patch
+literal 540
+zcmV+%0^|LOP)<h;3K|Lk000e1NJLTq000mG000mO1^@s6AM^iV0005eNkl<Zc$}P5
+zTPSQ%82;9tH94J2Q>RWdbvo)?9!{r2vhjjM5ycy&<V8w}2PH}#JW%eQ+)Bg)<-xcl
+zlO&WVmuW)C7%vlzOBrLXF3Z|`nsJ#%o3B=_wZ8Rz>tE~tfBLO7UKhdC&4eHWAX+E_
+zvoVHQFS)6rADFrWgyiE*AX<K5A=j!YUuEI_$fEpqjWp{ksYm>usIVv3%v&h#t$h&)
+z(FlRLBzAgT7+o>I;dX`?gfkbOE{sRJXc+6pj@1mMcxI6FSA@Q@6Ka75_pUwe5Ya~l
+zMBlPd0}1PvZ4~v?U~oYXoBaa0?d4eB-;lW+F;yN-E`oF7KTm#?CdyW(mI)Y)OQ;@h
+z3z}&@eSzKS!1u3OOjdP)swjN3<2Z9UkZ&~L%5{xktkau|m{^~K`0Ia2$gw~F$>PS|
+zI;0<3AT|#n&Ths0_UfZS%}6`K!Q=CwEVBT4))Sag(joFa+vT~;Q7C|v74vX6B2#nl
+zJ1twTi9n_VB?ggq45w?0V96Qq-uTcu)gR<27_$eeF&s4fn=4dq#0=Eq_Wllg#}+@q
+zwbB!2_;|IMwx~a6s|Ti+)Ql=3LAR`8g4A6)p4HD#1i78{yqzl_00030{|yiv-~a#s
+e21!IgR09AyXQEy0hg~cH0000<MNUMnLSTaPnDll4
+
+literal 0
+HcmV?d00001
+
+diff --git a/extension-photo/icons/32.png b/extension-photo/icons/32.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..5be36917fb1dec4b0ea0030b9233bcb2bc745ff3
+GIT binary patch
+literal 984
+zcmV;}11J26P)<h;3K|Lk000e1NJLTq001BW001Be1^@s6b9#F8000AxNkl<Zc$~zS
+zTSyd97{~u-cDAInlr`<PMP>ES^`WS?f*#6@qRT@?MOP}yk|H7r>Phh-A*J$?54K@u
+z1f@Pit0F0erd`aukSSWqYKqsgT-(_>oipOP+pe~&uKr+l&i(t(neY3~tOy(CoYNg8
+z0@+J|^{hG@V@neS-cXrl7!wOq1{w+fnRP)oU!+K4)nJSZG+QD#+Z<Q;P2g2gCaL3R
+zoI`>|N**aC?Rniv5R#0EfYMU}doKquL2%n5Ay|zGg4-6^Ezq_xc-1C^1|P<PfH@cm
+z^{qz4XFo=E*=rX@lR)9$rqLMZ@VR^qR}q{oU`uCDH`;%8!Ces}7GR6vV*$2Bo>DGe
+z_5{NUcv@tD*&@LrTa@y+3plVL1ZtHCm7r3}o<JO~Gi3E<tP5HRnNnzceBlX%{|)f-
+zo~{_z=cOYt=ZVuXpBk#+3O9aH<#I~^C*xf%VqWNxke!ByOo%NBIcYd{FC3-yRl}~a
+z$3(H+3<Svb0*E$rqg_i`bf(>a{HhXM(nqnhJvi*j&J#GkWuGGEHWS9tc>Ch{)w}SW
+zI!&opG}d6A|170!toscAJCTYrAMqh*QxWT0!}>r;Z8@%{+_E#y;YN#U%24#B)Y{hG
+z(}ioP(MUQQq12aa7Y`cAeF;gH@nP)-wAB>btu^E;sBWr9SaJmZNM@(~w#EnO>HW<P
+zm_e~TiFF#DK`MU>am89}J{^u_+910*4m-eeIUy8hl5WCe?t?pQU8!SVIQ`qp6IX0%
+z4D?+RCacx(J{k&vh4a=GI#f2+4lRHmBui$_$06NLxJw8-$Ohnv>vE5TDZD&$22T5F
+zl=h{w7ud~l5Wr6{*G@7=G(LXTgcar;h(%I4iqr&icOS8iF?O`t&2cFVUFB6}zk|u0
+z?FcGn4>8FLYp%yA32lI^vI5TuC}xpS`@I3Clz7lS6TJ4Hghsp2+Ryvm*HwB>0FU#$
+zq$sP`PujA>+Q&mVD*e7gNRO!ie+$K~Mk6FqgctLATlD$q?CC2U=8UO;D<&|nCy1Ra
+zqqg^lwY{eKE8+~PPUkQIv;|{?nI)kdHAN=7c=|SWw4kZ86=4q|mG25iXbYKpUS}YL
+zY=;L3nBE`zt=;WT`<Xvv2?R6|9)cSl$~cGHR`RANcVTE~W@CKeUd0Jz3%$&4?j`=w
+zm}cjetg>9>Wn$Yg5r5DB0ssL2|FtcBW&i*H21!IgR09BzmSuwJfHP(Q0000<MNUMn
+GLSTZ0!NlAE
+
+literal 0
+HcmV?d00001
+
+diff --git a/extension-photo/icons/48.png b/extension-photo/icons/48.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..3e951dde47068df04eabad9b4226166dbd173d91
+GIT binary patch
+literal 1639
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/extension-photo/info.css b/extension-photo/info.css
+new file mode 100644
+index 0000000..019c4dd
+--- /dev/null
++++ b/extension-photo/info.css
+@@ -0,0 +1,17 @@
++body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1b1f1d; background: #f6f8f6; }
++main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
++h1 { margin: 0 0 8px; font-size: 28px; }
++.lead { margin: 0 0 20px; color: #3d4741; }
++.drop { display: block; padding: 32px 16px; border: 2px dashed #8aa597; border-radius: 12px; background: #fff; text-align: center; cursor: pointer; }
++.drop.over { border-color: #1d6a3b; background: #eef5ec; }
++.drop input { display: block; margin: 12px auto 0; }
++#status { min-height: 1.5em; font-weight: 600; }
++table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
++th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #e3e8e4; vertical-align: top; }
++th { width: 34%; color: #3d4741; font-weight: 600; }
++.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 4px; }
++.button { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #1d6a3b; color: #fff; text-decoration: none; font-weight: 600; }
++.button.secondary { background: #fff; color: #1d6a3b; border: 2px solid #1d6a3b; }
++.note { color: #3d4741; font-size: 14px; }
++.foot { margin-top: 32px; font-size: 14px; }
++[hidden] { display: none !important; }
+diff --git a/extension-photo/info.html b/extension-photo/info.html
+new file mode 100644
+index 0000000..ea9824c
+--- /dev/null
++++ b/extension-photo/info.html
+@@ -0,0 +1,46 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Stayfile Photo Info</title>
++<link rel="stylesheet" href="info.css">
++</head>
++<body>
++<main>
++  <h1>Photo info</h1>
++  <p class="lead">See when and where a photo was taken, and save a copy without the location. Reads JPG and PNG. Everything happens on your computer; nothing is uploaded.</p>
++  <label id="drop" class="drop">Drop a photo here, or click to pick one
++    <input id="file" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
++  </label>
++  <p id="status" role="status" aria-live="polite"></p>
++  <section id="result" hidden>
++    <h2 id="name"></h2>
++    <table id="info"><tbody></tbody></table>
++    <p class="actions">
++      <a id="noLocation" class="button" download>Save a copy without the location</a>
++      <a id="noMeta" class="button secondary" download>Save a copy with no metadata</a>
++    </p>
++    <p id="keepNote" class="note">The copy without the location keeps the date taken, the camera and the rotation. The picture itself is not changed.</p>
++  </section>
++  <section id="pro" hidden>
++    <h2>Pro</h2>
++    <div id="proLocked">
++      <p>Pro removes the location from many photos at once and saves the copies as one zip. One Stayfile Pro key, $4 once, unlocks Pro here and in the other Stayfile extensions.</p>
++      <p><a id="buy" target="_blank" rel="noopener">Buy Stayfile Pro for $4</a></p>
++      <p><input id="key" type="text" placeholder="Your license key" aria-label="License key"> <button id="check" type="button">Check key</button></p>
++      <p id="proStatus" aria-live="polite"></p>
++    </div>
++    <div id="proOptions" hidden>
++      <label class="drop">Pick photos (as many as you like)
++        <input id="many" type="file" multiple accept="image/jpeg,image/png,.jpg,.jpeg,.png">
++      </label>
++      <p id="batchStatus" aria-live="polite"></p>
++      <p><a id="zip" class="button" hidden download="photos-no-location.zip">Save the zip</a></p>
++    </div>
++  </section>
++  <p class="foot"><a href="https://stayfile.app/photo-info-extension/" target="_blank" rel="noopener">About Stayfile Photo Info</a> | <a href="https://stayfile.app/photo-info-extension/privacy/" target="_blank" rel="noopener">Privacy</a></p>
++</main>
++<script type="module" src="info.js"></script>
++</body>
++</html>
+diff --git a/extension-photo/info.js b/extension-photo/info.js
+new file mode 100644
+index 0000000..41dc574
+--- /dev/null
++++ b/extension-photo/info.js
+@@ -0,0 +1,100 @@
++// The Photo Info page: open a photo (from your computer, or the image you right-clicked), show what it holds,
++// and offer two cleaned copies. Nothing leaves the computer: the copies are made here and saved as links.
++import { kind, readMeta, rows, withoutLocation, withoutAll, baseName, copyName } from './photo.js';
++import { PRO_ENABLED } from './pro.js';
++
++const $ = (id) => document.getElementById(id);
++const MESSAGES = {
++  permission: 'Photo info needs your permission to read images from that site. Right-click the image again and choose Allow, or save the image and open it here.',
++  local: "This image can't be read from the page. Save it to your computer and open it here.",
++  fetch: 'The image could not be downloaded from the site. Save it to your computer and open it here.',
++  heic: 'This is a HEIC photo. Photo info reads JPG and PNG. Convert it to JPG first, for example at stayfile.app/heic-to-jpg/.',
++  other: 'Photo info reads JPG and PNG photos. This file is neither.',
++};
++let urls = [];
++
++function status(text) {
++  $('status').textContent = text;
++}
++
++async function pixelSize(blob) {
++  try {
++    const bmp = await createImageBitmap(blob);
++    const s = { width: bmp.width, height: bmp.height };
++    bmp.close();
++    return s;
++  } catch {
++    return {};
++  }
++}
++
++function setLink(a, bytes, name, type) {
++  const url = URL.createObjectURL(new Blob([bytes], { type }));
++  urls.push(url);
++  a.href = url;
++  a.download = name;
++}
++
++export async function show(bytes, name) {
++  urls.forEach((u) => URL.revokeObjectURL(u));
++  urls = [];
++  $('result').hidden = true;
++  const k = kind(bytes);
++  if (k !== 'jpg' && k !== 'png') {
++    status(k === 'heic' ? MESSAGES.heic : MESSAGES.other);
++    return;
++  }
++  const type = k === 'png' ? 'image/png' : 'image/jpeg';
++  const meta = readMeta(bytes);
++  const size = await pixelSize(new Blob([bytes], { type }));
++  $('info').tBodies[0].replaceChildren(...rows(meta, { bytes: bytes.length, ...size }).map(([label, text]) => {
++    const tr = document.createElement('tr');
++    const th = document.createElement('th');
++    const td = document.createElement('td');
++    th.textContent = label;
++    td.textContent = text;
++    tr.append(th, td);
++    return tr;
++  }));
++  $('name').textContent = baseName(name);
++  setLink($('noLocation'), withoutLocation(bytes), copyName(name, 'no-location', k), type);
++  setLink($('noMeta'), withoutAll(bytes), copyName(name, 'no-metadata', k), type);
++  // A PNG's two copies are the same, so it gets one button.
++  $('noLocation').hidden = k === 'png';
++  $('keepNote').hidden = k === 'png';
++  status(meta.gps ? 'This photo holds a location.' : 'No location found in this photo.');
++  $('result').hidden = false;
++}
++
++async function openFile(file) {
++  if (!file) return;
++  status('Reading the photo...');
++  await show(new Uint8Array(await file.arrayBuffer()), file.name);
++}
++
++async function openUrl(src) {
++  status('Reading the image...');
++  try {
++    const res = await fetch(src);
++    if (!res.ok) throw new Error(String(res.status));
++    await show(new Uint8Array(await res.arrayBuffer()), src);
++  } catch {
++    status(MESSAGES.fetch);
++  }
++}
++
++const drop = $('drop');
++$('file').addEventListener('change', () => openFile($('file').files[0]));
++drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
++drop.addEventListener('dragleave', () => drop.classList.remove('over'));
++drop.addEventListener('drop', (e) => {
++  e.preventDefault();
++  drop.classList.remove('over');
++  openFile(e.dataTransfer.files[0]);
++});
++
++if (PRO_ENABLED) (await import('./pro-ui.js')).setup();
++
++const q = new URLSearchParams(location.search);
++if (q.get('reason')) status(MESSAGES[q.get('reason')] || MESSAGES.fetch);
++else if (q.get('src')) openUrl(q.get('src'));
+diff --git a/extension-photo/license.js b/extension-photo/license.js
+new file mode 100644
+index 0000000..e0d0e7e
+--- /dev/null
++++ b/extension-photo/license.js
+@@ -0,0 +1,43 @@
++// Stayfile Pro license keys, checked with Polar. One $4 key unlocks Pro in every Stayfile extension.
++// The same file is in extension/ and extension-heic/; test/extension-license.test.ts keeps the two copies identical.
++export const POLAR_ORG_ID = '694b6b67-38cb-46b8-8661-975aef496af9'; // Polar org Stayfile, slug stayfile-app
++export const BUY_URL = 'https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH'; // Stayfile Pro, $4 one time
++const API = 'https://api.polar.sh/v1/customer-portal/license-keys/';
++
++// POSTs to Polar. status 0 means no answer (offline). Never throws.
++async function post(fetchFn, path, body) {
++  try {
++    const res = await fetchFn(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
++    return { status: res.status, data: res.ok ? await res.json() : null };
++  } catch {
++    return { status: 0, data: null };
++  }
++}
++
++// Unlocks Pro on this install. saved is what the last call returned ({} the first time).
++// Activates the key once per install (Polar counts installs when the key has an activation limit),
++// then validates with that activation. Returns { ok, key, activationId }: save all three.
++export async function unlock(key, saved = {}, label = 'Stayfile', orgId = POLAR_ORG_ID, fetchFn = fetch) {
++  const k = String(key || '').trim();
++  const no = { ok: false, key: k, activationId: '' };
++  if (!k || !orgId) return no;
++  const validate = async (activationId) => {
++    const body = { key: k, organization_id: orgId };
++    if (activationId) body.activation_id = activationId;
++    const r = await post(fetchFn, 'validate', body);
++    return { granted: r.status === 200 && r.data?.status === 'granted', status: r.status };
++  };
++  if (saved.key === k && saved.activationId) {
++    const v = await validate(saved.activationId);
++    if (v.granted) return { ok: true, key: k, activationId: saved.activationId };
++    if (v.status === 0) return { ...no, activationId: saved.activationId };
++  }
++  const a = await post(fetchFn, 'activate', { key: k, organization_id: orgId, label });
++  if (a.status === 200 && a.data?.id) {
++    const v = await validate(a.data.id);
++    return v.granted ? { ok: true, key: k, activationId: a.data.id } : no;
++  }
++  // 403: this key has no activation limit, or every activation is used. Plain validation decides.
++  if (a.status === 403) return { ...no, ok: (await validate('')).granted };
++  return no;
++}
+diff --git a/extension-photo/manifest.json b/extension-photo/manifest.json
+new file mode 100644
+index 0000000..34cd886
+--- /dev/null
++++ b/extension-photo/manifest.json
+@@ -0,0 +1,13 @@
++{
++  "manifest_version": 3,
++  "name": "Exif Info and Location Remover: Stayfile",
++  "short_name": "Stayfile Photo Info",
++  "version": "0.1.0",
++  "description": "See when and where a photo was taken, and save a copy without the location. On your computer: no upload, no tracking.",
++  "homepage_url": "https://stayfile.app/photo-info-extension/",
++  "permissions": ["contextMenus"],
++  "optional_host_permissions": ["<all_urls>"],
++  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
++  "action": { "default_title": "Open Stayfile Photo Info", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
++  "background": { "service_worker": "background.js", "type": "module" }
++}
+diff --git a/extension-photo/photo.js b/extension-photo/photo.js
+new file mode 100644
+index 0000000..2077cab
+--- /dev/null
++++ b/extension-photo/photo.js
+@@ -0,0 +1,67 @@
++// Plain functions for Stayfile Photo Info: what kind of file, what it holds, and the cleaned copies.
++// No browser APIs, nothing fetched. exif.js is made from src/lib/exif.ts by the build.
++import { readJpegMeta, stripJpeg, readPngMeta, stripPng } from './exif.js';
++import { cleanExif, addExifToJpeg } from './exif-write.js';
++
++export function kind(b) {
++  if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
++  if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'png';
++  const brand = b.length > 12 ? String.fromCharCode(...b.subarray(4, 12)) : '';
++  if (/^ftyp(heic|heix|mif1|msf1|hevc)/.test(brand)) return 'heic';
++  return '';
++}
++
++export function readMeta(b) {
++  const k = kind(b);
++  if (k === 'jpg') return readJpegMeta(b);
++  if (k === 'png') return readPngMeta(b);
++  return { found: [] };
++}
++
++// 2026:11:20 10:30:00 becomes 2026-11-20 10:30:00.
++export function showDate(taken) {
++  return /^\d{4}:\d\d:\d\d /.test(taken || '') ? taken.slice(0, 10).replace(/:/g, '-') + taken.slice(10) : '';
++}
++
++// Rows for the info table, in order. Every row is [label, text].
++export function rows(meta, { bytes = 0, width = 0, height = 0 } = {}) {
++  const out = [];
++  out.push(['Date taken', showDate(meta.taken) || 'Not recorded']);
++  out.push(['Camera', [meta.make, meta.model].filter(Boolean).join(' ') || 'Not recorded']);
++  if (meta.software) out.push(['Software', meta.software]);
++  out.push(['Location', meta.gps ? `Yes: ${meta.gps.lat.toFixed(5)}, ${meta.gps.lon.toFixed(5)}` : 'None found']);
++  if (width && height) out.push(['Size', `${width} x ${height} pixels`]);
++  if (bytes) out.push(['File size', bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`]);
++  out.push(['Metadata found', meta.found.length ? meta.found.join(', ') : 'None']);
++  return out;
++}
++
++// A copy without the location: date taken, camera and rotation kept, everything else left out.
++// The picture data is copied byte for byte. PNG: every metadata chunk goes.
++export function withoutLocation(b) {
++  const k = kind(b);
++  if (k === 'png') return stripPng(b).bytes;
++  if (k !== 'jpg') return null;
++  const m = readJpegMeta(b);
++  const bare = stripJpeg(b, false).bytes;
++  if (!m.taken && !m.make && !m.model && !(m.orientation > 1)) return bare;
++  return addExifToJpeg(bare, cleanExif({ date: m.taken, make: m.make, model: m.model, orientation: m.orientation }));
++}
++
++// A copy with no metadata at all. JPG keeps only the rotation so the photo stays upright.
++export function withoutAll(b) {
++  const k = kind(b);
++  if (k === 'png') return stripPng(b).bytes;
++  if (k === 'jpg') return stripJpeg(b, true).bytes;
++  return null;
++}
++
++// https://example.com/a/IMG_0042.JPG?w=300 gives IMG_0042. '' gives photo.
++export function baseName(name) {
++  return String(name || '').replace(/[?#].*$/, '').split('/').pop().replace(/\.[^.]*$/, '') || 'photo';
++}
++
++// IMG_0042.JPG and 'no-location' give IMG_0042-no-location.jpg.
++export function copyName(name, suffix, k) {
++  return `${baseName(name)}-${suffix}.${k === 'png' ? 'png' : 'jpg'}`;
++}
+diff --git a/extension-photo/pro-ui.js b/extension-photo/pro-ui.js
+new file mode 100644
+index 0000000..68d5d2c
+--- /dev/null
++++ b/extension-photo/pro-ui.js
+@@ -0,0 +1,60 @@
++// Photo Info Pro: the key check, then many photos at once, each without its location, in one zip.
++// Loaded only when pro.js turns Pro on.
++import { BUY_URL, unlock } from './license.js';
++import { makeZip, uniqueName } from './zip.js';
++import { kind, withoutLocation, copyName } from './photo.js';
++
++const $ = (id) => document.getElementById(id);
++const SAVED = 'stayfile-pro'; // localStorage of the extension page: { ok, key, activationId }
++const load = () => { try { return JSON.parse(localStorage.getItem(SAVED) || '{}'); } catch { return {}; } };
++let zipUrl = '';
++
++function show(ok) {
++  $('proOptions').hidden = !ok;
++  $('proLocked').hidden = ok;
++}
++
++// Every JPG and PNG in files, without its location. Returns { files, skipped } for makeZip.
++export async function batch(files) {
++  const out = [];
++  const used = new Set();
++  let skipped = 0;
++  for (const f of files) {
++    const bytes = new Uint8Array(await f.arrayBuffer());
++    const k = kind(bytes);
++    const clean = k === 'jpg' || k === 'png' ? withoutLocation(bytes) : null;
++    if (!clean) { skipped++; continue; }
++    out.push({ name: uniqueName(copyName(f.name, 'no-location', k), used), bytes: clean });
++  }
++  return { files: out, skipped };
++}
++
++export function setup() {
++  $('pro').hidden = false;
++  $('buy').href = BUY_URL;
++  const saved = load();
++  $('key').value = saved.key || '';
++  show(!!saved.ok);
++  $('check').addEventListener('click', async () => {
++    $('proStatus').textContent = 'Checking the key...';
++    const r = await unlock($('key').value, load(), 'Stayfile Photo Info');
++    localStorage.setItem(SAVED, JSON.stringify(r));
++    $('proStatus').textContent = r.ok ? '' : 'That key was not accepted. Check it against your receipt email, or write to us through stayfile.app/contact.';
++    show(r.ok);
++  });
++  $('many').addEventListener('change', async () => {
++    if (!load().ok) return show(false);
++    $('zip').hidden = true;
++    if (zipUrl) URL.revokeObjectURL(zipUrl);
++    $('batchStatus').textContent = 'Removing the location...';
++    const { files, skipped } = await batch([...$('many').files]);
++    if (!files.length) {
++      $('batchStatus').textContent = 'None of those files is a JPG or PNG photo.';
++      return;
++    }
++    zipUrl = URL.createObjectURL(new Blob([makeZip(files)], { type: 'application/zip' }));
++    $('zip').href = zipUrl;
++    $('zip').hidden = false;
++    $('batchStatus').textContent = `${files.length} photos ready without their location` + (skipped ? `, ${skipped} skipped (not JPG or PNG).` : '.');
++  });
++}
+diff --git a/extension-photo/pro.js b/extension-photo/pro.js
+new file mode 100644
+index 0000000..8e4f3c2
+--- /dev/null
++++ b/extension-photo/pro.js
+@@ -0,0 +1,4 @@
++// Pro switch for Stayfile Photo Info. One Stayfile Pro key ($4 once, Polar) unlocks Pro in every Stayfile extension.
++// Off until Polar can take payments. Turning Pro on: set PRO_ENABLED to true and raise the version in manifest.json.
++// scripts/build-photo-extension.mjs then adds license.js, pro-ui.js and zip.js to the zips.
++export const PRO_ENABLED = false;
+diff --git a/extension-photo/store/icon.svg b/extension-photo/store/icon.svg
+new file mode 100644
+index 0000000..c29366c
+--- /dev/null
++++ b/extension-photo/store/icon.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#1d6a3b"/><rect x="16" y="24" width="72" height="56" rx="8" fill="#eef5ec"/><circle cx="36" cy="42" r="7" fill="#1d6a3b"/><path d="M20 78l24-26 14 14 12-12 18 24z" fill="#1d6a3b"/><path d="M96 60c-11 0-19 8-19 18 0 14 19 32 19 32s19-18 19-32c0-10-8-18-19-18z" fill="#eef5ec"/><circle cx="96" cy="78" r="7" fill="#1d6a3b"/><path d="M80 104l32-48" stroke="#e05a3a" stroke-width="7" stroke-linecap="round"/></svg>
+diff --git a/extension-photo/zip.js b/extension-photo/zip.js
+new file mode 100644
+index 0000000..06a96ef
+--- /dev/null
++++ b/extension-photo/zip.js
+@@ -0,0 +1,76 @@
++// A small zip writer for the converted photos. Stored entries, no compression:
++// PNG, JPG and WebP are already compressed, so deflate would add time and save almost nothing.
++const CRC_TABLE = new Uint32Array(256).map((_, n) => {
++  let c = n;
++  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
++  return c >>> 0;
++});
++
++export function crc32(bytes) {
++  let c = 0xffffffff;
++  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
++  return (c ^ 0xffffffff) >>> 0;
++}
++
++// files: [{ name: 'photo.png', bytes: Uint8Array }]. Returns the zip as one Uint8Array.
++export function makeZip(files) {
++  const enc = new TextEncoder();
++  const parts = [];
++  const central = [];
++  let offset = 0;
++  for (const f of files) {
++    const name = enc.encode(f.name);
++    const crc = crc32(f.bytes);
++    const size = f.bytes.length;
++    const local = new DataView(new ArrayBuffer(30));
++    local.setUint32(0, 0x04034b50, true);
++    local.setUint16(4, 20, true);
++    local.setUint16(6, 0x0800, true); // UTF-8 names
++    local.setUint16(8, 0, true); // stored
++    local.setUint16(10, 0, true);
++    local.setUint16(12, 0x5c21, true); // 01-01-2026
++    local.setUint32(14, crc, true);
++    local.setUint32(18, size, true);
++    local.setUint32(22, size, true);
++    local.setUint16(26, name.length, true);
++    local.setUint16(28, 0, true);
++    parts.push(new Uint8Array(local.buffer), name, f.bytes);
++    const cen = new DataView(new ArrayBuffer(46));
++    cen.setUint32(0, 0x02014b50, true);
++    cen.setUint16(4, 20, true);
++    cen.setUint16(6, 20, true);
++    cen.setUint16(8, 0x0800, true);
++    cen.setUint16(10, 0, true);
++    cen.setUint16(12, 0, true);
++    cen.setUint16(14, 0x5c21, true);
++    cen.setUint32(16, crc, true);
++    cen.setUint32(20, size, true);
++    cen.setUint32(24, size, true);
++    cen.setUint16(28, name.length, true);
++    cen.setUint32(42, offset, true);
++    central.push(new Uint8Array(cen.buffer), name);
++    offset += 30 + name.length + size;
++  }
++  const cenSize = central.reduce((n, p) => n + p.length, 0);
++  const end = new DataView(new ArrayBuffer(22));
++  end.setUint32(0, 0x06054b50, true);
++  end.setUint16(8, files.length, true);
++  end.setUint16(10, files.length, true);
++  end.setUint32(12, cenSize, true);
++  end.setUint32(16, offset, true);
++  const all = [...parts, ...central, new Uint8Array(end.buffer)];
++  const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0));
++  let at = 0;
++  for (const p of all) { out.set(p, at); at += p.length; }
++  return out;
++}
++
++// "photo.png" twice becomes "photo.png" and "photo-2.png".
++export function uniqueName(name, used) {
++  if (!used.has(name)) { used.add(name); return name; }
++  const dot = name.lastIndexOf('.');
++  for (let i = 2; ; i++) {
++    const next = `${name.slice(0, dot)}-${i}${name.slice(dot)}`;
++    if (!used.has(next)) { used.add(next); return next; }
++  }
++}
+diff --git a/package.json b/package.json
+index c26064c..8192067 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "vendor": "node scripts/vendor.mjs",
+     "predev": "node scripts/vendor.mjs",
+     "prebuild": "node scripts/vendor.mjs",
+-    "build": "astro build && node scripts/build-extension.mjs && node scripts/build-heic-extension.mjs",
++    "build": "astro build && node scripts/build-extension.mjs && node scripts/build-heic-extension.mjs && node scripts/build-photo-extension.mjs",
+     "build:extension": "node scripts/build-extension.mjs",
+     "dev": "astro dev",
+     "preview": "astro preview"
+diff --git a/scripts/build-photo-extension.mjs b/scripts/build-photo-extension.mjs
+new file mode 100644
+index 0000000..da9fe0b
+--- /dev/null
++++ b/scripts/build-photo-extension.mjs
+@@ -0,0 +1,34 @@
++// Zips extension-photo/ into dist/photo-info-extension/stayfile-photo-info-<version>.zip (Chrome) and -firefox.zip.
++// Runs after astro build. First it writes extension-photo/exif.js from src/lib/exif.ts with the types taken out
++// (Node's own stripTypeScriptTypes), so the site and the extension read photos with the same code. exif.js is git-ignored.
++// Pro: license.js, pro-ui.js and zip.js go in only when extension-photo/pro.js says PRO_ENABLED = true.
++import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
++import { join } from 'node:path';
++import { stripTypeScriptTypes } from 'node:module';
++import { zipSync, strToU8 } from 'fflate';
++
++const SRC = 'extension-photo';
++writeFileSync(join(SRC, 'exif.js'), stripTypeScriptTypes(readFileSync(join('src', 'lib', 'exif.ts'), 'utf8')));
++const manifest = JSON.parse(readFileSync(join(SRC, 'manifest.json'), 'utf8'));
++const PRO_ONLY = ['license.js', 'pro-ui.js', 'zip.js'];
++const pro = /export const PRO_ENABLED = true;/.test(readFileSync(join(SRC, 'pro.js'), 'utf8'));
++const files = {};
++for (const name of readdirSync(SRC)) if (/\.(json|js|html|css)$/.test(name) && (pro || !PRO_ONLY.includes(name))) files[name] = readFileSync(join(SRC, name));
++if (existsSync(join(SRC, 'icons'))) for (const name of readdirSync(join(SRC, 'icons'))) if (name.endsWith('.png')) files[`icons/${name}`] = readFileSync(join(SRC, 'icons', name));
++const out = join('dist', 'photo-info-extension');
++mkdirSync(out, { recursive: true });
++const zip = join(out, `stayfile-photo-info-${manifest.version}.zip`);
++writeFileSync(zip, zipSync(files, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
++console.log(`photo extension: ${zip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
++
++// Firefox: same files, only the manifest differs (background script, add-on id, no data collected).
++const firefox = {
++  ...manifest,
++  background: { scripts: ['background.js'], type: 'module' },
++  browser_specific_settings: {
++    gecko: { id: 'photo-info@stayfile.app', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
++  },
++};
++const ffZip = join(out, `stayfile-photo-info-${manifest.version}-firefox.zip`);
++writeFileSync(ffZip, zipSync({ ...files, 'manifest.json': strToU8(JSON.stringify(firefox, null, 2) + '\n') }, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
++console.log(`photo extension firefox: ${ffZip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
+diff --git a/test/extension-firefox.test.ts b/test/extension-firefox.test.ts
+index 488ff46..7b76ec2 100644
+--- a/test/extension-firefox.test.ts
++++ b/test/extension-firefox.test.ts
+@@ -6,6 +6,7 @@ import { unzipSync, strFromU8 } from 'fflate';
+ export const KITS = [
+   { name: 'heic', dir: 'extension-heic', base: 'dist/heic-to-jpg-extension/stayfile-heic-to-jpg', id: 'heic-to-jpg@stayfile.app' },
+   { name: 'image saver', dir: 'extension', base: 'dist/image-saver/stayfile-image-saver', id: 'image-saver@stayfile.app' },
++  { name: 'photo info', dir: 'extension-photo', base: 'dist/photo-info-extension/stayfile-photo-info', id: 'photo-info@stayfile.app' },
+ ];
+ 
+ const manifestOf = (zip: string) => JSON.parse(strFromU8(unzipSync(readFileSync(zip))['manifest.json']));
+diff --git a/test/extension-photo-chrome.test.ts b/test/extension-photo-chrome.test.ts
+new file mode 100644
+index 0000000..6be195f
+--- /dev/null
++++ b/test/extension-photo-chrome.test.ts
+@@ -0,0 +1,119 @@
++// Loads extension-photo/ unpacked in real Chrome, opens a photo with a location on the info page,
++// and checks the table and the saved copy without the location.
++import { describe, test, expect, beforeAll, afterAll } from 'vitest';
++import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { join, resolve } from 'node:path';
++import { tmpdir } from 'node:os';
++import puppeteer, { type Browser, type Page } from 'puppeteer-core';
++
++const CHROME = '/usr/bin/google-chrome';
++const EXT = resolve('extension-photo');
++const ready = existsSync(CHROME) && existsSync(join(EXT, 'exif.js')) && existsSync(join(EXT, 'icons', '128.png'));
++
++const u16le = (n: number) => [n & 0xff, (n >> 8) & 0xff];
++const u32le = (n: number) => [n & 0xff, (n >> 8) & 0xff, (n >> 16) & 0xff, (n >> 24) & 0xff];
++const ascii = (s: string) => Array.from(s, (c) => c.charCodeAt(0)).concat(0);
++const pad4 = (v: number[]) => { const o = v.slice(); while (o.length < 4) o.push(0); return o; };
++const entry = (tag: number, type: number, count: number, value: number[]) => [...u16le(tag), ...u16le(type), ...u32le(count), ...pad4(value)];
++
++// TIFF bytes with Make TestCam, date taken 2026:11:20 10:30:00 and GPS 37.775 N 122.4194 W.
++function gpsTiff(): number[] {
++  const make = ascii('TestCam');
++  const date = ascii('2026:11:20 10:30:00');
++  const IFD0_AT = 8, IFD0_SIZE = 2 + 3 * 12 + 4;
++  const EXIF_AT = IFD0_AT + IFD0_SIZE, EXIF_SIZE = 2 + 12 + 4;
++  const GPS_AT = EXIF_AT + EXIF_SIZE, GPS_SIZE = 2 + 4 * 12 + 4;
++  const makeAt = GPS_AT + GPS_SIZE, dateAt = makeAt + make.length, latAt = dateAt + date.length, lonAt = latAt + 24;
++  const ifd0 = [...u16le(3), ...entry(0x010f, 2, make.length, u32le(makeAt)), ...entry(0x8769, 4, 1, u32le(EXIF_AT)), ...entry(0x8825, 4, 1, u32le(GPS_AT)), ...u32le(0)];
++  const exif = [...u16le(1), ...entry(0x9003, 2, date.length, u32le(dateAt)), ...u32le(0)];
++  const gps = [...u16le(4), ...entry(1, 2, 2, [0x4e, 0]), ...entry(2, 5, 3, u32le(latAt)), ...entry(3, 2, 2, [0x57, 0]), ...entry(4, 5, 3, u32le(lonAt)), ...u32le(0)];
++  const lat = [...u32le(37), ...u32le(1), ...u32le(46), ...u32le(1), ...u32le(30), ...u32le(1)];
++  const lon = [...u32le(122), ...u32le(1), ...u32le(25), ...u32le(1), ...u32le(10), ...u32le(1)];
++  return [0x49, 0x49, ...u16le(42), ...u32le(IFD0_AT), ...ifd0, ...exif, ...gps, ...make, ...date, ...lat, ...lon];
++}
++
++describe.skipIf(!ready)('Photo Info in real Chrome', () => {
++  let browser: Browser;
++  let id = '';
++  let dir = '';
++
++  beforeAll(async () => {
++    browser = await puppeteer.launch({ executablePath: CHROME, headless: true, pipe: true, enableExtensions: [EXT], args: ['--no-sandbox', '--disable-dev-shm-usage'] });
++    const target = await browser.waitForTarget((t) => t.type() === 'service_worker' && t.url().endsWith('/background.js'), { timeout: 15000 });
++    id = new URL(target.url()).host;
++    dir = mkdtempSync(join(tmpdir(), 'stayfile-photo-'));
++    const cdp = await browser.target().createCDPSession();
++    await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
++  }, 60000);
++  afterAll(async () => { await browser?.close(); });
++
++  // A real 64x48 JPG from Chrome's encoder, with the GPS Exif block put in after its start marker.
++  async function photoWithLocation(page: Page): Promise<string> {
++    const jpg: number[] = await page.evaluate(async () => {
++      const c = new OffscreenCanvas(64, 48);
++      const g = c.getContext('2d')!;
++      g.fillStyle = '#3a7'; g.fillRect(0, 0, 64, 48);
++      const b = await c.convertToBlob({ type: 'image/jpeg', quality: 0.9 });
++      return Array.from(new Uint8Array(await b.arrayBuffer()));
++    });
++    const tiff = gpsTiff();
++    const len = tiff.length + 8;
++    const app1 = [0xff, 0xe1, len >> 8, len & 255, 0x45, 0x78, 0x69, 0x66, 0, 0, ...tiff];
++    const file = join(dir, 'IMG_0042.jpg');
++    writeFileSync(file, new Uint8Array([...jpg.slice(0, 2), ...app1, ...jpg.slice(2)]));
++    return file;
++  }
++
++  test('shows date, camera, location and size, and saves a copy without the location', async () => {
++    const page = await browser.newPage();
++    await page.goto(`chrome-extension://${id}/info.html`);
++    const file = await photoWithLocation(page);
++    const input = await page.$('#file');
++    await input!.uploadFile(file);
++    await page.waitForSelector('#result:not([hidden])', { timeout: 10000 });
++    const table = await page.$eval('#info', (t) => (t as HTMLElement).innerText);
++    expect(table).toContain('2026-11-20 10:30:00');
++    expect(table).toContain('TestCam');
++    expect(table).toContain('Yes: 37.77500, -122.41944');
++    expect(table).toContain('64 x 48 pixels');
++    expect(await page.$eval('#status', (e) => e.textContent)).toBe('This photo holds a location.');
++    expect(await page.$eval('#noLocation', (a) => (a as HTMLAnchorElement).download)).toBe('IMG_0042-no-location.jpg');
++    await page.click('#noLocation');
++    const saved = join(dir, 'IMG_0042-no-location.jpg');
++    for (let i = 0; i < 50 && !existsSync(saved); i++) await new Promise((r) => setTimeout(r, 100));
++    const bytes = readFileSync(saved);
++    expect(bytes.includes(Buffer.from('TestCam'))).toBe(true);
++    expect(bytes.includes(Buffer.from('2026:11:20 10:30:00'))).toBe(true);
++    // The GPS block is gone: our test photo has the letters N and W only inside it, as "N\0" and "W\0" entries.
++    const again = await browser.newPage();
++    await again.goto(`chrome-extension://${id}/info.html`);
++    await (await again.$('#file'))!.uploadFile(saved);
++    await again.waitForSelector('#result:not([hidden])', { timeout: 10000 });
++    expect(await again.$eval('#info', (t) => (t as HTMLElement).innerText)).toContain('None found');
++    expect(await again.$eval('#status', (e) => e.textContent)).toBe('No location found in this photo.');
++    expect(readdirSync(dir).length).toBeGreaterThanOrEqual(2);
++  }, 60000);
++
++  test('a HEIC file gets the convert-first message', async () => {
++    const page = await browser.newPage();
++    await page.goto(`chrome-extension://${id}/info.html`);
++    const file = join(dir, 'x.heic');
++    writeFileSync(file, new Uint8Array([0, 0, 0, 24, ...Array.from('ftypheic', (c) => c.charCodeAt(0)), 0, 0, 0, 0]));
++    await (await page.$('#file'))!.uploadFile(file);
++    await page.waitForFunction(() => document.getElementById('status')!.textContent!.startsWith('This is a HEIC photo'), { timeout: 10000 });
++    expect(await page.$eval('#result', (e) => (e as HTMLElement).hidden)).toBe(true);
++  }, 30000);
++
++  test('the Pro section stays hidden while Pro is off', async () => {
++    const page = await browser.newPage();
++    await page.goto(`chrome-extension://${id}/info.html`);
++    await page.waitForSelector('#drop');
++    expect(await page.$eval('#pro', (e) => (e as HTMLElement).hidden)).toBe(true);
++  }, 30000);
++
++  test('a permission refusal shows the message, not an error', async () => {
++    const page = await browser.newPage();
++    await page.goto(`chrome-extension://${id}/info.html?reason=permission`);
++    await page.waitForFunction(() => document.getElementById('status')!.textContent!.startsWith('Photo info needs your permission'), { timeout: 10000 });
++  }, 30000);
++});
+diff --git a/test/extension-photo.test.ts b/test/extension-photo.test.ts
+new file mode 100644
+index 0000000..332ef8d
+--- /dev/null
++++ b/test/extension-photo.test.ts
+@@ -0,0 +1,153 @@
++// Stayfile Photo Info: the plain functions behind the info page. extension-photo/exif.js is made from
++// src/lib/exif.ts by `npm run build`, so run the build first; without it this file skips (a skip is not a pass).
++import { describe, test, expect } from 'vitest';
++import { existsSync, readFileSync } from 'node:fs';
++import { stripTypeScriptTypes } from 'node:module';
++
++const built = existsSync('extension-photo/exif.js');
++
++const u16le = (n: number) => [n & 0xff, (n >> 8) & 0xff];
++const u32le = (n: number) => [n & 0xff, (n >> 8) & 0xff, (n >> 16) & 0xff, (n >> 24) & 0xff];
++const u16be = (n: number) => [(n >> 8) & 0xff, n & 0xff];
++const ascii = (s: string) => Array.from(s, (c) => c.charCodeAt(0)).concat(0);
++const pad4 = (v: number[]) => { const o = v.slice(); while (o.length < 4) o.push(0); return o; };
++const entry = (tag: number, type: number, count: number, value: number[]) => [...u16le(tag), ...u16le(type), ...u32le(count), ...pad4(value)];
++
++// A little-endian TIFF block: Make TestCam, Model T1, Orientation 6, date taken 2026:11:20 10:30:00, GPS 37.775 N 122.4194 W.
++function makeTiff(): number[] {
++  const make = ascii('TestCam');
++  const date = ascii('2026:11:20 10:30:00');
++  const IFD0_AT = 8, IFD0_SIZE = 2 + 5 * 12 + 4;
++  const EXIF_AT = IFD0_AT + IFD0_SIZE, EXIF_SIZE = 2 + 12 + 4;
++  const GPS_AT = EXIF_AT + EXIF_SIZE, GPS_SIZE = 2 + 4 * 12 + 4;
++  const makeAt = GPS_AT + GPS_SIZE, dateAt = makeAt + make.length, latAt = dateAt + date.length, lonAt = latAt + 24;
++  const ifd0 = [...u16le(5), ...entry(0x010f, 2, make.length, u32le(makeAt)), ...entry(0x0110, 2, 3, [0x54, 0x31, 0]),
++    ...entry(0x0112, 3, 1, u16le(6)), ...entry(0x8769, 4, 1, u32le(EXIF_AT)), ...entry(0x8825, 4, 1, u32le(GPS_AT)), ...u32le(0)];
++  const exif = [...u16le(1), ...entry(0x9003, 2, date.length, u32le(dateAt)), ...u32le(0)];
++  const gps = [...u16le(4), ...entry(1, 2, 2, [0x4e, 0]), ...entry(2, 5, 3, u32le(latAt)), ...entry(3, 2, 2, [0x57, 0]), ...entry(4, 5, 3, u32le(lonAt)), ...u32le(0)];
++  const lat = [...u32le(37), ...u32le(1), ...u32le(46), ...u32le(1), ...u32le(30), ...u32le(1)];
++  const lon = [...u32le(122), ...u32le(1), ...u32le(25), ...u32le(1), ...u32le(10), ...u32le(1)];
++  return [0x49, 0x49, ...u16le(42), ...u32le(IFD0_AT), ...ifd0, ...exif, ...gps, ...make, ...date, ...lat, ...lon];
++}
++const seg = (marker: number, payload: number[]) => [0xff, marker, ...u16be(payload.length + 2), ...payload];
++const SCAN = [0xff, 0xda, ...u16be(8), 1, 1, 0, 0, 0x3f, 0, 0x12, 0x34, 0x56, 0x78, 0xff, 0xd9];
++function makeJpeg(): Uint8Array {
++  return new Uint8Array([0xff, 0xd8, ...seg(0xe1, [0x45, 0x78, 0x69, 0x66, 0, 0, ...makeTiff()]),
++    ...seg(0xe1, ascii('http://ns.adobe.com/xap/1.0/').concat(ascii('<x:xmpmeta/>'))), ...seg(0xfe, ascii('a comment')), ...SCAN]);
++}
++const sameScan = (b: Uint8Array) => Array.from(b.slice(b.length - SCAN.length));
++
++describe.skipIf(!built)('Photo Info functions', () => {
++  test('exif.js is src/lib/exif.ts with the types taken out', () => {
++    expect(readFileSync('extension-photo/exif.js', 'utf8')).toBe(stripTypeScriptTypes(readFileSync('src/lib/exif.ts', 'utf8')));
++  });
++
++  test('knows JPG, PNG and HEIC by their bytes', async () => {
++    const { kind } = await import('../extension-photo/photo.js');
++    expect(kind(makeJpeg())).toBe('jpg');
++    expect(kind(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0]))).toBe('png');
++    expect(kind(new Uint8Array([0, 0, 0, 24, ...ascii('ftypheic')]))).toBe('heic');
++    expect(kind(new Uint8Array([1, 2, 3]))).toBe('');
++  });
++
++  test('rows show date, camera, location and size', async () => {
++    const { readMeta, rows } = await import('../extension-photo/photo.js');
++    const r = Object.fromEntries(rows(readMeta(makeJpeg()), { bytes: 3_000_000, width: 4032, height: 3024 }));
++    expect(r['Date taken']).toBe('2026-11-20 10:30:00');
++    expect(r['Camera']).toBe('TestCam T1');
++    expect(r['Location']).toBe('Yes: 37.77500, -122.41944');
++    expect(r['Size']).toBe('4032 x 3024 pixels');
++    expect(r['File size']).toBe('2.9 MB');
++    const none = Object.fromEntries(rows({ found: [] }));
++    expect(none['Location']).toBe('None found');
++    expect(none['Date taken']).toBe('Not recorded');
++  });
++
++  test('the copy without location keeps date, camera and rotation, and the picture bytes', async () => {
++    const { withoutLocation, readMeta } = await import('../extension-photo/photo.js');
++    const out = withoutLocation(makeJpeg());
++    const m = readMeta(out);
++    expect(m.gps).toBeUndefined();
++    expect(m.taken).toBe('2026:11:20 10:30:00');
++    expect(m.make).toBe('TestCam');
++    expect(m.model).toBe('T1');
++    expect(m.orientation).toBe(6);
++    expect(new TextDecoder('latin1').decode(out)).not.toContain('xmpmeta');
++    expect(sameScan(out)).toEqual(SCAN);
++  });
++
++  test('the copy with no metadata keeps only the rotation', async () => {
++    const { withoutAll, readMeta } = await import('../extension-photo/photo.js');
++    const m = readMeta(withoutAll(makeJpeg()));
++    expect(m.gps).toBeUndefined();
++    expect(m.taken).toBeUndefined();
++    expect(m.make).toBeUndefined();
++    expect(m.orientation).toBe(6);
++  });
++
++  test('a photo with nothing to keep gets no new block', async () => {
++    const { withoutLocation, readMeta } = await import('../extension-photo/photo.js');
++    const bare = new Uint8Array([0xff, 0xd8, ...SCAN]);
++    expect(Array.from(withoutLocation(bare))).toEqual(Array.from(bare));
++    expect(readMeta(bare).found).toEqual([]);
++  });
++
++  test('HEIC and other files get no copy', async () => {
++    const { withoutLocation, withoutAll } = await import('../extension-photo/photo.js');
++    expect(withoutLocation(new Uint8Array([0, 0, 0, 24, ...ascii('ftypheic')]))).toBeNull();
++    expect(withoutAll(new Uint8Array([1, 2, 3]))).toBeNull();
++  });
++
++  test('copy names', async () => {
++    const { copyName } = await import('../extension-photo/photo.js');
++    expect(copyName('IMG_0042.JPG', 'no-location', 'jpg')).toBe('IMG_0042-no-location.jpg');
++    expect(copyName('https://example.com/a/b/pic.jpeg?w=300', 'no-metadata', 'jpg')).toBe('pic-no-metadata.jpg');
++    expect(copyName('', 'no-location', 'png')).toBe('photo-no-location.png');
++  });
++
++  test('license.js and zip.js are the same files as in the HEIC extension', () => {
++    expect(readFileSync('extension-photo/license.js', 'utf8')).toBe(readFileSync('extension-heic/license.js', 'utf8'));
++    expect(readFileSync('extension-photo/zip.js', 'utf8')).toBe(readFileSync('extension-heic/zip.js', 'utf8'));
++  });
++
++  test('Pro batch: every JPG without its location, other files skipped, names kept unique', async () => {
++    const { batch } = await import('../extension-photo/pro-ui.js');
++    const { readMeta } = await import('../extension-photo/photo.js');
++    const jpg = makeJpeg();
++    const r = await batch([new File([jpg], 'a.jpg'), new File([jpg], 'a.jpg'), new File([new Uint8Array([1, 2, 3])], 'notes.txt')]);
++    expect(r.skipped).toBe(1);
++    expect(r.files.map((f: { name: string }) => f.name)).toEqual(['a-no-location.jpg', 'a-no-location-2.jpg']);
++    expect(readMeta(r.files[0].bytes).gps).toBeUndefined();
++    expect(readMeta(r.files[0].bytes).taken).toBe('2026:11:20 10:30:00');
++  });
++
++  test('the zips hold 13 files while Pro is off: no license.js, pro-ui.js or zip.js', async () => {
++    const { unzipSync } = await import('fflate');
++    const version = JSON.parse(readFileSync('extension-photo/manifest.json', 'utf8')).version;
++    for (const z of [`dist/photo-info-extension/stayfile-photo-info-${version}.zip`, `dist/photo-info-extension/stayfile-photo-info-${version}-firefox.zip`]) {
++      const names = Object.keys(unzipSync(readFileSync(z))).sort();
++      expect(names).toHaveLength(13);
++      expect(names).toContain('exif.js');
++      for (const pro of ['license.js', 'pro-ui.js', 'zip.js']) expect(names).not.toContain(pro);
++    }
++  });
++
++  test('the background asks only for the site the image comes from', async () => {
++    (globalThis as { chrome?: unknown }).chrome = { runtime: { onInstalled: { addListener() {} } }, contextMenus: { onClicked: { addListener() {} } }, action: { onClicked: { addListener() {} } } };
++    const { originPattern } = await import('../extension-photo/background.js');
++    expect(originPattern('https://cdn.example.com/a/b.jpg?x=1')).toBe('https://cdn.example.com/*');
++    expect(originPattern('http://example.com:8080/p.png')).toBe('http://example.com/*');
++    expect(originPattern('data:image/png;base64,AAAA')).toBe('');
++    expect(originPattern('blob:https://example.com/123')).toBe('');
++  });
++
++  test('the clean Exif block holds only what it was given', async () => {
++    const { cleanExif, addExifToJpeg } = await import('../extension-photo/exif-write.js');
++    const { readMeta } = await import('../extension-photo/photo.js');
++    const bare = new Uint8Array([0xff, 0xd8, ...SCAN]);
++    const m = readMeta(addExifToJpeg(bare, cleanExif({ date: 'not a date', model: 'X' })));
++    expect(m.model).toBe('X');
++    expect(m.taken).toBeUndefined();
++    expect(m.orientation).toBe(1);
++  });
++});
