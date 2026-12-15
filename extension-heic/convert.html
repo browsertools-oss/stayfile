@@ -24,6 +24,20 @@
   <label>Save as <select id="format"><option value="jpg" selected>JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
   <label>Quality for JPG and WebP <input type="number" id="quality" min="50" max="100" value="92"></label>
 </div>
+<section id="pro" hidden>
+  <h2>Pro</h2>
+  <div id="proLocked">
+    <p>Pro adds three things for big batches of photos: shrink them to a set size, name each file by the date it was taken, and keep the date taken inside JPG copies. The location is never copied. One Stayfile Pro key, $4 once, unlocks Pro here and in Stayfile Image Saver.</p>
+    <p><a id="buy" target="_blank">Buy Stayfile Pro for $4</a></p>
+    <label>License key <input type="text" id="key" autocomplete="off" spellcheck="false"></label> <button type="button" id="check">Check key</button>
+    <p id="proStatus" aria-live="polite"></p>
+  </div>
+  <div id="proOptions" class="row" hidden>
+    <label>Longest side <select id="maxSide"><option value="0" selected>Keep the size</option><option value="4000">4000 px</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1600">1600 px</option><option value="1024">1024 px</option></select></label>
+    <label><input type="checkbox" id="byDate"> Name files by date taken</label>
+    <label><input type="checkbox" id="keepDate" checked> Keep the date taken in JPG files</label>
+  </div>
+</section>
 <p id="status" role="status" aria-live="polite"></p>
 <ul id="results"></ul>
 <button id="all" hidden>Download all as one zip</button>

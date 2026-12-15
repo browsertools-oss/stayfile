@@ -36,8 +36,17 @@ export function decodeHeic(mod, bytes) {
   });
 }
 
+// The size to draw at so the longest side is at most max. max 0 keeps the size. Never enlarges.
+export function fitSize(width, height, max) {
+  const long = Math.max(width, height);
+  if (!max || long <= max) return { width, height };
+  const k = max / long;
+  return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
+}
+
 // type is image/jpeg, image/png or image/webp. JPG gets a white background under any transparent pixel.
-export async function encode(px, type, quality) {
+// max (Pro) shrinks the photo so its longest side is at most max pixels; 0 keeps the size.
+export async function encode(px, type, quality, max = 0) {
   const c = new OffscreenCanvas(px.width, px.height);
   const x = c.getContext('2d');
   x.putImageData(new ImageData(px.data, px.width, px.height), 0, 0);
@@ -46,5 +55,11 @@ export async function encode(px, type, quality) {
     x.fillStyle = '#fff';
     x.fillRect(0, 0, px.width, px.height);
   }
-  return c.convertToBlob({ type, quality });
+  const size = fitSize(px.width, px.height, max);
+  if (size.width === px.width && size.height === px.height) return c.convertToBlob({ type, quality });
+  const s = new OffscreenCanvas(size.width, size.height);
+  const sx = s.getContext('2d');
+  sx.imageSmoothingQuality = 'high';
+  sx.drawImage(c, 0, 0, size.width, size.height);
+  return s.convertToBlob({ type, quality });
 }

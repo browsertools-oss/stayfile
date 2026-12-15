@@ -1,10 +1,13 @@
 import { loadLib, isHeic, outName, decodeHeic, encode } from './heic.js';
 import { uniqueName, makeZip } from './zip.js';
+import { PRO_ENABLED } from './pro.js';
 
 const $ = (id) => document.getElementById(id);
 const TYPES = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 const done = []; // { name, blob }
 const used = new Set();
+const pro = PRO_ENABLED ? await import('./pro-ui.js') : null;
+pro?.setup();
 
 function addRow(name, blob, error, px) {
   const li = document.createElement('li');
@@ -39,9 +42,16 @@ async function run(files) {
     n++;
     $('status').textContent = `Converting ${n} of ${total}: ${f.name}`;
     try {
-      const px = await decodeHeic(await loadLib(), new Uint8Array(await f.arrayBuffer()));
-      const blob = await encode(px, type, quality);
-      const name = uniqueName(outName(f.name, ext), used);
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const opt = pro?.options();
+      const tiff = opt && (opt.byDate || opt.keepDate) ? pro.heicExif(bytes) : null;
+      const info = tiff ? pro.readExif(tiff) : null;
+      const px = await decodeHeic(await loadLib(), bytes);
+      let blob = await encode(px, type, quality, opt?.max || 0);
+      if (info?.date && opt.keepDate && type === 'image/jpeg') {
+        blob = new Blob([pro.addExifToJpeg(new Uint8Array(await blob.arrayBuffer()), pro.dateExif(info))], { type });
+      }
+      const name = uniqueName((info?.date && opt.byDate && pro.dateName(info.date, ext)) || outName(f.name, ext), used);
       done.push({ name, blob });
       addRow(name, blob, null, px);
     } catch (e) {
