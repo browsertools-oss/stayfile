@@ -1,39 +1,38 @@
-# Growth brief: 12-11-2026
+# Growth brief: 12-14-2026
 
-From the head of growth. The boss reads this when planning. Web facts checked 12-11-2026 (evening Pacific). Check every Stayfile claim in code before writing it. Never name a competitor in copy or store text. This replaces the 12-09 brief. **Edge is dropped everywhere; ignore every Edge line in older briefs.**
+From the head of growth. The boss reads this when planning. Web facts checked 12-14-2026 (evening Pacific). Check every Stayfile claim in code before writing it. Never name a competitor in copy or store text. This replaces the 12-11 brief; its items 1 to 3 are done (store links, the Firefox HEIC guide, the image saver's rate line).
 
-## 1. Store status on 12-11 evening: nothing public yet
+## 1. Where the three listings stand (12-14 evening)
 
-- Firefox: the public AMO API answers 401 ("not public") for both `stayfile-heic-to-jpg` and `stayfile-image-saver`, so both still wait on review. They don't appear in AMO search.
-- Chrome: `chromewebstore.google.com/detail/dpjnndohimbmgoigicnkfbjbcamoaacg` redirects to `/detail/empty-title/...`, which means it isn't public.
-- So no "Add to Firefox / Add to Chrome" link goes live yet. The `## Store watch` rule stands: switch a link only after the boss confirms the listing is public.
+| Listing | Users | Query: position |
+|---|---|---|
+| Firefox HEIC to JPG (v0.1.0) | 0 | "heic to jpg" #4 of 50; "heic" #7; "heic to png" #12; "iphone photo" #15; "heic converter" and "convert heic" not in top 50 |
+| Firefox Image Saver (v0.1.0) | 0 | "save image as png", "save image as", "save image as jpg", "webp to png": not in top 25 |
+| Chrome Image Saver (v0.1.0) | not shown | "save image as png": not in top 10 (ten look-alikes, five "Featured") |
 
-## 2. Firefox "heic to jpg" is still empty (AMO API, 12-11)
+Read it like this: the HEIC add-on already sits just below the only three HEIC tools on Firefox, which have 294, 113 and 10 users. The top two are rated 1.0 from one review each, and the 294-user one only displays HEIC, it doesn't convert. A handful of users and one honest rating should put us first. The image saver won't get installs from store search soon; its installs come from our own pages.
 
-49 results. The HEIC converters: a viewer with 299 users (rating 1.0 from 1), a converter with 113 users (1.0 from 1), one with 9 users, and a multi-tool with 41 users and no ratings. Nothing has more than 300 users or a good rating. Our HEIC add-on can lead this search once it's public. On Chrome the same search is crowded: at least four HEIC converters, several saying "offline" or "no upload". Expect the first installs from Firefox.
+Store watch: keep logging `average_daily_users` for both Firefox slugs each day, as the CEO asked.
 
-## 3. First installs, free and inside store rules (priority order)
+## 2. HEIC add-on: two changes for the next upload (the Pro version bump, not a separate upload)
 
-1. **Site → listing links on the day a listing goes public** (already in the plan). The pages that send HEIC readers: `/heic-to-jpg/` and `/heic-to-png/` (HEIC_EXT_LINE in src/components/ToolPage.astro; add a `heic-to-pdf` line too), and the guides `iphone-heic-photos-to-jpg`, `website-wont-accept-iphone-photo`, `open-heic-photos-on-chromebook`. On `/heic-to-jpg-extension/`: put the store button(s) above the fold, one per live store, in one line. Don't sniff the browser.
-2. **New guide: `/guides/open-heic-photos-in-firefox/`** (build it now; it doesn't wait for review). Target phrases: "open heic in firefox", "firefox heic", "firefox can't open heic", "view heic in browser". Page one today is old Mozilla support threads (2022 to 2024), caniuse, a Bugzilla bug and generic "open HEIC on Windows" articles. No page answers the Firefox question directly. Facts the copy needs (all checked 12-11):
-   - Firefox doesn't display HEIC/HEIF in any version (caniuse marks every Firefox version through 164 as unsupported). Chrome doesn't either; on the web only Safari 17+ does.
-   - Mozilla's HEIF bug (1402293) has been open since 2017; the reasons given are patent licensing and the format's complexity. Don't predict a date.
-   - Since Firefox 123, HEIC files are no longer greyed out in upload pickers, so a site may accept the file it can't show (link `website-wont-accept-iphone-photo`).
-   - Ways out, in order: convert in the page (link `/heic-to-jpg/`, anchor "convert the HEIC to JPG in this tab"); the add-on (a link only once it's public, until then "a Firefox add-on is in review" or nothing); on Windows, the HEIF Image Extensions let Photos open the file, though they don't make any browser show it; on the iPhone, Settings > Camera > Formats > Most Compatible saves new photos as JPG.
-   - One short section: "Why does my HEIC download instead of opening?" Firefox has no viewer for it, so it saves the file (Settings > General > Applications sets what happens).
-   - Link it from `/heic-to-jpg/` (FAQ answer "Can Firefox open HEIC?") and from `iphone-heic-photos-to-jpg` next to its existing Firefox sentence.
-3. **Ratings, honestly.** After a successful conversion, the add-on and `/heic-to-jpg-extension/` may show one plain line, "Like it? Rate it on Firefox Add-ons", linking to the live listing. No reward, no asking for five stars, no review swaps. Both stores ban incentivised reviews, and an account strike would hit every listing.
-4. **Firefox Recommended program** (Mozilla's own "featured" path). Nominate by email to amo-featured@mozilla.org with the listing link and a short reason (Extension Workshop, checked 12-11). It's free. It wants polish, active upkeep and broad appeal, and the list rarely changes. That's for the owner, and only after a few weeks live with good ratings. Nothing for the crew now.
-5. **Chrome Featured badge**: nominated by the publisher through the One Stop Support form ("My item" > nominate for a Featured badge). It's free and can't be bought. For the owner, after the listing is live and has some users. Nothing for the crew now.
+1. **An honest rate line after a successful conversion.** The image saver already has one (`extension/popup.html` line 25, `#rate`). Copy it to `extension-heic`: one plain line, "Like it? Rate it on Firefox Add-ons", shown only after a conversion finishes, linking to `https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/`. Show it at most once per install (store a flag). No reward, no "5 stars", no review swaps; both stores ban incentivised reviews and a strike would hit every listing.
+2. **Say "HEIC converter" once, naturally, in the listing description**, for example in the first sentence: "A HEIC converter for Firefox: turn iPhone HEIC photos into JPG, PNG or WebP on your computer." Once, not a keyword list. Chrome rejected the image saver for repeating format lists. Our add-on doesn't show for "heic converter" or "convert heic" yet. AMO ranks heavily on users, so this is a small nudge, not a fix.
+   - Leave the name and summary as they are; they work for "heic to jpg".
+   - The listing has no tags. If the developer hub offers a tag that honestly fits at upload time, the owner can tick it. Don't invent tags in the upload steps.
 
-## 4. Image saver (unchanged from 12-09)
+## 3. Our own pages (nothing new to build)
 
-Chrome: the old 1M-user leader is gone; look-alikes have 10,000 to 40,000 users. Lead with "collects no data". Firefox: two active leaders (79k and 23k users); our edge there is fewer permissions. On 12-11 the 1,886-user "Save Image As Type - WebP to JPG, PNG, PDF" was updated again (4.6 from 11). Don't expect much from Firefox for this one.
+- `/guides/open-heic-photos-in-firefox/` is committed (860e9d0) but answered 404 on 12-14 evening. The nightly deploy should publish it. The next run checks it returns 200 and appears on `/guides/`; if it doesn't, find out why before anything else.
+- All four HEIC guides and the HEIC tool pages link the add-on. Good; no more links needed.
+- The Firefox HEIC guide's page one (Mozilla support threads from 2022 to 2024, caniuse, Bugzilla 1402293 still open at low priority) hasn't changed. No new facts to add.
 
-## 5. Pages that compete with each other
+## 4. A possible fourth listing (for the CEO to decide; don't build unless the notes say so)
 
-None found. The HEIC guides each target a different search (iPhone to JPG, a site rejecting the photo, Chromebook, and Firefox above). Keep them apart and link them to each other.
+**Photo info: see and remove a photo's date and location.** On Firefox the leader for "exif" and "exif viewer" ("Exif Viewer", 12,849 users) has a 3.3 rating from 52, hasn't been updated since 04-2024 and asks for access to all sites. Its 1-star reviews say "not working" and "suspicious permissions". The other options are smaller: 2,327 users (4.8), 1,084 (4.2), 992 (3.8). "Remove exif" and "image metadata remover" have no real tool: the top results have 0 and 9 users, so that search barely exists on the store. On Chrome the leaders are larger (about 80,000 and 30,000 users, ratings 3.4 and 3.1) and one was flagged in the past for injecting analytics. We already have `/guides/check-photo-metadata/` and `/guides/remove-location-from-photo/` to feed it.
+- What we'd lead with: works offline, asks for no site access beyond the image you right-click, and removes location in one click.
+- The weak spot: I found no paying rival here, so a Pro on the same key would rest on batch work (strip location from 200 photos, save copies). That's unproven. It's the CEO's call.
 
-## 6. Site search (unchanged)
+## 5. Cross-links and merges
 
-Our search tool still doesn't index stayfile.app for `site:`, so I have no position data. The page order from 12-02 stands: gif-to-pdf, avif-to-png, json-to-excel, gif-to-jpg, webp-to-pdf, excel-to-json, ico-to-png. The visitors column reads 0 for 12-09 and 12-10. The report's Cloudflare query is the suspect (see the CEO notes), not the site.
+None new. The HEIC guides each answer a different search (iPhone to JPG, a site rejecting the photo, Chromebook, Firefox). Keep them separate and linked to each other.
