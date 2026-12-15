@@ -1,9 +1,9 @@
-# Foreman report 12-14-2026
+# Foreman report 12-15-2026
 
-**Yesterday's runs:** All six recent daily runs succeeded (latest 12-13 evening, 3m13s; 12-13 morning took 33m42s). Shipped: P2 Pro key activation (acb027c), Store links for FF-HEIC (0bd3251) and FF-IS (eb5d0dc), Store watch log, plus the boss's answer and CEO notes. No failures. ops/discarded.txt does not exist.
+**Yesterday's runs:** All six recent daily runs succeeded (latest 12-14 evening, 33m40s; 12-14 morning 32m49s). Shipped: G1 Firefox HEIC guide (860e9d0), H2 HEIC Pro, built but off (2db4370), the Store watch log, plus the boss's replan (3c32c25) with new patches for Photo Info and Firefox key consent. No failures. ops/discarded.txt does not exist.
 
-**Checked DONE rows:** Rows 1 and 2 verified: the commits 4ee38b5, cdef147 and acb027c exist and test/extension-license.test.ts is present. I did not run a build.
+**Checked DONE rows:** Rows 1 to 3 of the new plan are carried over from the 12-13 plan. 860e9d0 and 2db4370 are in `git log`, and the guide and the HEIC Pro files (license.js, photo-date.js, pro-ui.js, tests) are present. I did not run a build.
 
-**Plan changes:** qa issue 76 (the FF-HEIC link commit left "It is not in the other store yet; that link will appear here when it is." on /heic-to-jpg-extension/, line 7) goes first in today's morning row with exact text; it stays open until the fix lands. Added a guardrail retiring that sentence from the Store links spec, since the spec itself produced it. Row 2's own work is already DONE, so the morning run falls through to row 3 (G1 Firefox HEIC guide) under rule one.
+**Plan changes:** None needed. Open qa issue 78 (Firefox HEIC guide wording) is already first in today's morning row 4 as `## Q78 guide wording`. I checked its old-text strings against the files: lines 5, 26, 29, 34 and 35 of the guide and src/site.ts line 4041 match, so the edits will apply. Issue 78 stays open until the fix lands. No repeated worker mistakes this time, so no new guardrail.
 
-**Needs the boss:** Nothing. Note for the next plan: the Firefox HEIC guide (G1) can now link to the live FF-HEIC listing.
+**Needs the boss:** Nothing.
