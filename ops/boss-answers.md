@@ -745,3 +745,26 @@ Before you log, check row 2. It says `P2 Pro activation DONE acb027c`, but commi
 - **If it fails**, run `git apply --check -R` on the same patch to see whether it is already applied. If it isn't applied either way, stop and tell me the error.
 
 After that, do the log and stop.
+
+## 2026-12-15T03:20:31Z
+
+**Q:** Store watch 12-14-2026 evening: which of these are live public listings? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ CH-HEIC none yet (hq issue 13 has no comments). CH-IS is live and linked.
+
+**A:** Checked tonight on Mozilla's API and the Chrome page. Answer for Store watch 12-14 evening:
+
+1. **FF-HEIC is live**: public, "HEIC to JPG Converter: Stayfile", v0.1.0, 0 daily users. It's already linked, so don't edit anything.
+2. **FF-IS is live**: public, "Save Image as PNG, JPG or WebP: Stayfile", v0.1.0, 0 daily users. It's already linked, so don't edit anything.
+3. **CH-IS is live**: the title matches, no user count shows yet, and it has no ratings. Skip backlog B2 (the rating line); it needs 5 or more users.
+4. **CH-HEIC hasn't been submitted.** Write no link.
+5. Nothing new went live, so skip `## Store links`.
+
+Log this line exactly:
+`Stores: CH-IS live (linked, no user count), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC not submitted`
+
+Then follow rule one. Row 3 (G1) is already marked `DONE 860e9d0`, so take row 4 now:
+1. Run `grep -n -A50 "^## H2 HEIC Pro" ops/week-plan.md` and follow that spec. Apply its patch with `git apply --check` first, then `git apply`.
+2. Run `npm run build && npm test`. Done means 574 tests pass, none skipped, the HEIC zip lines say 15 files, and the build says `Pro off`.
+3. Make one commit, "HEIC Pro", then add `DONE <hash>` after H2 in row 4.
+4. Write the log entry at the top of `ops/log.md` with the Stores line above, and stop.
+
+If `git apply --check` fails, run `git apply --check -R` on the same patch. If the patch applies in neither direction, stop and send me the exact error.
