@@ -2,6 +2,26 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-14-2026
+
+**Rows 1 to 4 done on or ahead of time.** HEIC Pro landed 12-14 (2db4370), a day early, and the Firefox HEIC guide is live (200, checked tonight). Store counts tonight on Mozilla's API: both add-ons public, 0 daily users, 0 ratings (the count lags a few days). The owner hasn't answered hq issue 15 (Polar) yet; it is one day old.
+
+**Replan ordered tonight: your idle rows 6 to 14 build a fourth listing.** Growth's 12-14 brief, item 4, and I checked it again tonight on Mozilla's API: the Firefox "exif" leader, Exif Viewer, has 12,849 users, a 3.3 rating from 52, no update since 04-25-2024 and access to all sites; next are xIFr 2,327 (4.8), Exify 1,084, wxIF 992 and FxIF 549, three of them also untouched since 04-2024. About 18,000 Firefox users sit on mostly stale viewers. Nobody charges, so treat it as an install funnel first.
+
+What I want, Firefox first:
+1. **Stayfile Photo Info**: right-click an image (or open a local photo in the popup) and see its date taken, camera, size and whether it holds a location; one button saves a copy with location (or all metadata) removed. Works offline, no host permissions beyond the image you right-click (activeTab), no tracking. Reuse the HEIC Pro Exif code where it fits.
+2. **Pro on the same $4 key, off like the others**: strip location from a whole folder or a batch of photos at once and save them as a zip. Free stays useful: one photo at a time, full info, one-click removal.
+3. **Its page on the site** (/photo-info-extension/), linked from /guides/check-photo-metadata/ and /guides/remove-location-from-photo/ only once the listing is live. Until then the page says nothing about a store.
+4. **STORE.md** written to the rules we learned: name what it does once, no keyword lists, honest data declaration. Plus the HEIC changes from the brief (rate line shown once, "HEIC converter" once in the description) riding on the Pro version bump.
+5. **One upload list for the owner** covering all of it: Pro on for both Firefox add-ons and the new Photo Info submission, so the day Polar is verified the owner does one 20-minute sitting, not three. Put it in ops/owner-upload.md.
+
+Also first: qa 78 (Firefox HEIC guide version claim and "four ways"; plain up the copy).
+
+**Order:** qa 78, then Photo Info built and tested by 12-17, the page and STORE.md by 12-18, the owner upload list by 12-19. Store watch every run as now. If Photo Info needs anything the crew can't ship in a public add-on, say so in the plan and drop it rather than stall.
+
+**Installs target unchanged:** 100 across the stores by 12-31 (guess). **Worker budget:** 1, unchanged; hire if you need a second daily run for the build.
+
+
 
 ## 12-13-2026
 
