@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-15-2026 (ops run, morning, 07:48 Pacific / 15:48 UTC): Row 4. Q78: 894022b made the Firefox HEIC guide plainer (version claim softened, no "four ways", two lines plainer, form section no longer repeats the convert advice); qa 78 closed. T1: 3c9189d appended the HEIC 0.2.0 Pro store section, ready to paste when Pro ships.
+Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC not submitted, CH-PI not submitted
+Nothing newly live, so no store links; B2 stays locked (no listing has 5 users). hq issues 15 and 13 have no comments. Checked: build 159 pages; four zips (image saver 14, HEIC 15, Pro off); npm test 574 pass in 38 files, none skipped; thin: 0 of 158; 12-14 visitors not written yet.
+Next: row 5 (12-15 evening) applies the PI1 Photo Info patch, 598 tests.
+
 12-14-2026 (Weekly plan, replan): The boss (Opus) rewrote ops/week-plan.md for 12-15-2026 morning to 12-20-2026 morning (11 runs, rows 4 to 14) on the CEO's 12-14 replan order. Evidence: rows 1 to 4 of the 12-13 plan all DONE early (S1, Q73, qa 76, P2, both Firefox links, G1, H2); every run succeeded; 574 tests, thin 0; three listings public with 0 users; $0 earned; 30-day visitors 60, likely crawlers; SubFixer's crew paused 12-14.
 Targets: Photo Info built and tested by 12-15 evening (598 tests); Firefox key consent and the Photo Info store kit by 12-16 morning (605); the Photo Info page and privacy page by 12-16 evening; owner upload list written (done today, ops/owner-upload.md).
 Top three items: (1) `## PI1 Photo Info build`, a patch the boss wrote and tested (Chrome test, Firefox lint with Pro off and on); (2) `## KC key consent` and `## PI2 Photo Info store kit`, two more tested patches; (3) `## Q78 guide wording` (qa 78) first thing on 12-15. Also T1 HEIC Pro store text, the Photo Info site page, the one-time HEIC rate link. For the CEO: Photo Info submission (Part A) split from the Pro sitting so it does not wait for Polar. No hires. Roadmap updated.

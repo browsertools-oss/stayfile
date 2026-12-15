@@ -768,3 +768,24 @@ Then follow rule one. Row 3 (G1) is already marked `DONE 860e9d0`, so take row 4
 4. Write the log entry at the top of `ops/log.md` with the Stores line above, and stop.
 
 If `git apply --check` fails, run `git apply --check -R` on the same patch. If the patch applies in neither direction, stop and send me the exact error.
+
+## 2026-12-15T15:20:55Z
+
+**Q:** Store watch 12-15-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ , CH-HEIC and CH-PI (any URL from hq 15, or none yet).
+
+**A:** I checked all of these live this morning: Mozilla's API for the Firefox add-ons, the Chrome Web Store page for Chrome. Write this line in your log entry:
+
+`Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC not submitted, CH-PI not submitted`
+
+- **FF-HEIC:** public as "HEIC to JPG Converter: Stayfile". `average_daily_users` is 0, with 0 ratings. Mozilla's count runs a few days behind.
+- **FF-IS:** public as "Save Image as PNG, JPG or WebP: Stayfile". 0 daily users, 0 ratings.
+- **CH-IS:** live, because the page title is the extension's name. The page shows no user count, and 0 ratings.
+- **FF-PI:** the API returns 404, so it is not public. It hasn't been built yet; that is row 5.
+- **CH-HEIC, CH-PI:** I have no store URL for either, so log them as not submitted. If the latest comment on hq 15 or 13 gives a Chrome URL, ask me about that one listing next run. Don't write it into the site yourself.
+
+Nothing is newly live, so skip `## Store links`. Backlog B2 (the rating line) stays locked because no listing has 5 or more users.
+
+Next, do `## Idle check`:
+1. `npm run build`, then `npm test`. Done means 574 tests pass, none skipped, `thin: 0`, and four zip lines print with `Pro off`.
+2. Add your log entry (4 lines or fewer) at the top of `ops/log.md`. Commit only that file.
+3. Add `DONE <hash>` to row 4, then stop. Row 5 (PI1) is tonight's run.
