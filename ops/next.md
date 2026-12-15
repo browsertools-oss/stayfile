@@ -1,4 +1,3 @@
-- Row 3 (12-14 evening) builds the Firefox HEIC guide (`## G1`, 562 tests). In the extension section, link `add it to Firefox` to https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ instead of the "that page shows where you can install it" sentence, per the boss's Store watch answer.
-- Row 4 (12-15 morning) applies `ops/patches/heic-pro.patch` (574 tests, 15 files in both HEIC zips, Pro off).
-- Pro stays off in both extensions. Store watch every run: CH-IS and both Firefox add-ons are live and linked; HEIC is not on Chrome yet.
-- Add store links only for a listing the boss confirms live. No rating line until CH-IS shows 5 or more users.
+- Row 5: T1 HEIC Pro store text in extension-heic/STORE.md, ready for the day Pro turns on
+- Then rows 6 to 13: Store watch each run, install links only for listings the boss confirms live
+- Row 14: week summary with hashes, test count and visitor rows

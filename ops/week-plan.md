@@ -96,8 +96,8 @@ This week's targets and how to check them:
 |---|---|---|---|
 | 1 | 12-13-2026 | evening | `## S1 Store link CH-IS` DONE 4ee38b5 (its own commit). Then `## Q73 wording` DONE cdef147 (its own commit, close qa 71 and 73). Then `## Store watch`, log. Done: 554 tests, none skipped, `thin: 0`, the grep in S1 prints 1 or more. |
 | 2 | 12-14-2026 | morning | FIRST, `qa` issue 76 (its own commit, then `gh issue close 76 --comment "Fixed in <hash>"`): in `src/pages/heic-to-jpg-extension/index.astro` line 7 replace `It is not in the other store yet; that link will appear here when it is.` with `A Chrome Web Store listing is not available yet.` (no promise, no link). Check: `grep -c "other store yet" dist/heic-to-jpg-extension/index.html` prints 0 after build. The plain-text page address in the `src/site.ts` FAQ (line 1023) stays as it is. DONE 4ef62e4 Then `## P2 Pro activation` DONE acb027c (apply the patch, one commit). Then `## Store watch`, log. Done: 558 tests, none skipped, build says `Pro off`. |
-| 3 | 12-14-2026 | evening | `## G1 Firefox HEIC guide` (one commit). Then `## Store watch`, log. Done: 562 tests, none skipped, `thin: 0`. |
-| 4 | 12-15-2026 | morning | `## H2 HEIC Pro` (apply the patch, one commit). Then `## Store watch`, log. Done: 574 tests, none skipped, HEIC zip lines say 15 files, `Pro off`. |
+| 3 | 12-14-2026 | evening | `## G1 Firefox HEIC guide` DONE 860e9d0 (one commit). Then `## Store watch`, log. Done: 562 tests, none skipped, `thin: 0`. |
+| 4 | 12-15-2026 | morning | `## H2 HEIC Pro` DONE 2db4370 (apply the patch, one commit). Then `## Store watch`, log. Done: 574 tests, none skipped, HEIC zip lines say 15 files, `Pro off`. |
 | 5 | 12-15-2026 | evening | Any of rows 1 to 4 not DONE, first. Then `## T1 HEIC Pro store text` (one commit). Then `## Store watch`, log. Done: 574 tests, none skipped. |
 | 6 | 12-16-2026 | morning | Open `qa` issues the foreman put in this plan, first. Then `## Store watch`, `## Idle check`. |
 | 7 | 12-16-2026 | evening | `## Store watch` (and `## Store links` if a listing went live), `## Idle check`. |

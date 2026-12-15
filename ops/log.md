@@ -2,6 +2,13 @@
 
 One dated entry per agent run.
 
+12-14-2026 (ops run, evening, 18:48 Pacific / 12-15 02:48 UTC): Row 3, then row 4 under rule one. G1: 860e9d0 added /guides/open-heic-photos-in-firefox/ (9 sections, about 880 body words), its GUIDES entry, the HEIC tool's guide list in src/site.ts, and one link sentence in the iPhone HEIC guide. The extension section links the live Firefox listing as the boss told the 12-13 run. H2: 2db4370 applied ops/patches/heic-pro.patch unchanged (check clean); both HEIC zips now 15 files, Pro off. P2 was already applied (acb027c not in this snapshot; reverse check clean), so nothing redone.
+Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is outside account Yuko-Yuri (12-13) offering to claim it, ignored.
+Stores: CH-IS live (linked, no user count), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC not submitted
+Nothing new live, so no store links; B2 skipped (CH-IS under 5 users).
+Checked: build 159 pages; four zips (image saver 14 files, HEIC 15 files, Pro off); npm test 574 pass in 38 files, none skipped; thin: 0 of 158.
+Next: row 5 (12-15 evening) has nothing left above it, so it takes T1 HEIC Pro store text, 574 tests.
+
 12-14-2026 (ops run, morning, 07:20 Pacific / 15:20 UTC): Row 2. qa 76: 4ef62e4 replaced the promise sentence on /heic-to-jpg-extension/ line 7 with "A Chrome Web Store listing is not available yet."; issue 76 closed. The FAQ plain-text page address in src/site.ts stays, as the plan says. Row 2's P2 shows DONE acb027c, but this repo's history is the foreman snapshot (0c790d4), so that hash is not an object here; `git apply --check -R ops/patches/pro-activation.patch` succeeds, so the patch content is applied, the build says Pro off and 558 tests pass. Nothing to redo.
 Store watch: hq issues 12 and 13 have no comments; issue 5's last comment is outside account Yuko-Yuri (12-13) offering to claim it, ignored.
 Stores: CH-IS live (linked), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC not submitted
