@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../site';
 const title = 'Open HEIC photos in Firefox: why it fails and the fixes';
-const description = "Firefox can't show iPhone HEIC photos in any version. Why, what happens when you open one, and four ways to get a photo you can use.";
+const description = "Firefox can't show iPhone HEIC photos in any version. Why, what happens when you open one, and how to get a photo you can use.";
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -23,16 +23,16 @@ const jsonld = [
   <h2>Why Firefox can't show HEIC</h2>
   <p>iPhones save photos as HEIC when the camera is set to High Efficiency. The format keeps a photo small without giving up much quality, which is why Apple made it the default. Reading it takes a decoder, and browsers have to build that decoder in.</p>
   <p>Firefox does not display HEIC or HEIF in any version, and Chrome does not either. On the web, only Safari 17 and later shows a HEIC photo in the page. Mozilla's request to add HEIF support has been open since 2017. The reasons given for the delay are patent licensing and how complex the format is, and neither has gone away.</p>
-  <p>When a HEIC file reaches Firefox, the browser knows the type of the file but has nothing that can turn its contents into pixels. A JPG or a PNG arrives with a decoder already built into the browser, so the tab can draw it as soon as the bytes land. HEIC has no such decoder here, and the browser will not guess.</p>
+  <p>When a HEIC file reaches Firefox, the browser knows the type of the file but has nothing that can turn its contents into pixels. A JPG or a PNG arrives with a decoder already built into the browser, so the tab can draw it as soon as the bytes land. Firefox has no HEIC decoder, so it cannot draw the photo.</p>
 
   <h2>Why does my HEIC download instead of opening?</h2>
-  <p>Firefox has no viewer for the format, so it does the safe thing with a file it cannot display: it saves the file to your downloads. That is why a click on a HEIC link ends with a file on disk instead of a picture in the tab.</p>
+  <p>Firefox has no viewer for the format, so it saves the file to your downloads. That is why a click on a HEIC link ends with a file on disk instead of a picture in the tab.</p>
   <p>You can see and change how Firefox handles saved file types under Settings, then General, then Applications. That list may hold an entry for HEIC, and you can point it at a program on your computer. The program still has to read HEIC on its own, so this setting moves the problem to another app rather than fixing it in the browser.</p>
   <p>Dragging a HEIC file into a Firefox tab behaves the same way. The tab cannot show the picture, so the file ends up saved or the drop does nothing useful. The download is not a sign of a broken link or a damaged photo, and the same file will appear as soon as something that reads HEIC has it.</p>
 
   <h2>A site took the photo but shows nothing</h2>
-  <p>Since Firefox 123, HEIC files are no longer greyed out in upload pickers. A form can now accept a file that the browser then cannot show or use, so you may pick a photo and see a blank thumbnail, or meet an error only after the upload. If a site has refused the photo outright, the guide on <a href="/guides/website-wont-accept-iphone-photo/">when a website won't accept an iPhone photo</a> covers the size and format rules behind it.</p>
-  <p>The fix on the form side is the same as everywhere else on this page: convert the photo to JPG first, then upload the copy the form can read. The original HEIC stays on your computer, so nothing is lost.</p>
+  <p>Recent Firefox versions no longer grey out HEIC files in upload pickers. A form can now accept a file that the browser then cannot show or use, so you may pick a photo and see a blank thumbnail, or meet an error only after the upload. If a site has refused the photo outright, the guide on <a href="/guides/website-wont-accept-iphone-photo/">when a website won't accept an iPhone photo</a> covers the size and format rules behind it.</p>
+  <p>Convert the photo to JPG first, then upload the copy. The original HEIC stays on your computer.</p>
 
   <h2>Convert the photo in this tab</h2>
   <p>You can <a href="/heic-to-jpg/">convert the HEIC to JPG in this tab</a>, and the page works in Firefox. Drop your photos on it or click to pick them, then save each JPG or all of them as one zip. The conversion runs in the tab, so nothing is uploaded and no account is needed.</p>

@@ -4038,7 +4038,7 @@ export const GUIDES: { slug: string; title: string; blurb: string; topic: string
     slug: 'open-heic-photos-in-firefox',
     topic: 'Photos and images',
     title: 'Open HEIC photos in Firefox: why it fails and the fixes',
-    blurb: "Why Firefox can't show iPhone HEIC photos, why they download instead, and four ways to get a usable photo.",
+    blurb: "Why Firefox can't show iPhone HEIC photos, why they download instead, and how to get a usable photo.",
   },
   {
     slug: 'website-wont-accept-iphone-photo',
