@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Photo Info extension: see and remove a photo's location" description="A browser extension that shows when and where a photo was taken and saves a copy without the location, on your computer. Open source, no tracking." path="/photo-info-extension/">
+  <h1>Stayfile Photo Info</h1>
+  <p class="lede">Right-click a photo on a web page, or open one from your computer, to see the date it was taken, the camera and whether it holds a location. One click saves a copy without the location.</p>
+  <p>A store listing is not available yet.</p>
+  <h2>How to use it</h2>
+  <ol>
+    <li>Right-click an image and choose "Photo info and location". The first time you do this on a site, the browser asks whether the extension may read images from that site.</li>
+    <li>Or click the toolbar button and pick or drop a photo from your computer.</li>
+    <li>Read the table, then click one of the two save buttons.</li>
+  </ol>
+  <h2>What it shows</h2>
+  <ul>
+    <li>The date the photo was taken.</li>
+    <li>The camera make and model.</li>
+    <li>The location as coordinates, when the photo holds one.</li>
+    <li>The size in pixels and the file size.</li>
+    <li>The other metadata it found, such as XMP data, a comment or a color profile.</li>
+  </ul>
+  <h2>The two copies</h2>
+  <p>"Save a copy without the location" keeps the date taken, the camera and the rotation, and drops the location and everything else. "Save a copy with no metadata" keeps only the rotation, so the photo stays upright. Both copy the picture data byte for byte, so there is no loss of quality.</p>
+  <p>It reads JPG and PNG photos. For iPhone HEIC photos, <a href="/heic-to-jpg/">convert them to JPG first</a>.</p>
+  <h2>Why many web images show nothing</h2>
+  <p>Many sites remove photo details when they publish an image, so "Not recorded" is a common answer for pictures on web pages. Photos straight from a phone or camera usually keep them. The guide on <a href="/guides/check-photo-metadata/">how to check a photo's metadata</a> covers the same details for files on this site.</p>
+  <h2>Permissions and privacy</h2>
+  <p>The extension adds one item to the right-click menu of images. It has no access to any site when you install it. The first time you use it on an image from a site, the browser asks whether it may read images from that one site. You can say no and open the saved file from your computer instead. It collects nothing: no analytics, no account. The <a href="/photo-info-extension/privacy/">privacy policy</a> lists everything it handles.</p>
+  <h2>The same code as this site</h2>
+  <p>The extension reads photos with the same code as the <a href="/remove-exif-data/">Remove photo data</a> page. The difference is that the extension works on an image you right-click, and it needs no connection for photos on your computer. The <a href="/guides/remove-location-from-photo/">guide to removing a photo's location</a> walks through the steps for a file on your computer.</p>
+  <h2>Open source</h2>
+  <p>The extension is under the MIT license, and the source is on GitHub at <a href="https://github.com/browsertools-oss/stayfile/tree/main/extension-photo">github.com/browsertools-oss/stayfile/tree/main/extension-photo</a>.</p>
+</Base>
