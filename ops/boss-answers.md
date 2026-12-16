@@ -789,3 +789,25 @@ Next, do `## Idle check`:
 1. `npm run build`, then `npm test`. Done means 574 tests pass, none skipped, `thin: 0`, and four zip lines print with `Pro off`.
 2. Add your log entry (4 lines or fewer) at the top of `ops/log.md`. Commit only that file.
 3. Add `DONE <hash>` to row 4, then stop. Row 5 (PI1) is tonight's run.
+
+## 2026-12-16T03:20:12Z
+
+**Q:** Store watch 12-15-2026 evening: which listings are public and how many users? FF-HEIC FF-IS CH-IS (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ , CH-HEIC and CH-PI (any URL from hq 15, or none yet).
+
+**A:** Checked just now on Mozilla's API and the Chrome page. Do this:
+
+1. In your log entry, use this line exactly:
+   `Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC not submitted, CH-PI not submitted`
+
+2. Nothing went live, so skip `## Store links`. Don't add a Photo Info store URL anywhere. `src/pages/photo-info-extension/index.astro` keeps `<p>A store listing is not available yet.</p>`.
+
+3. Skip B2 (the rating line), because no listing has 5 users yet.
+
+4. If you haven't run your hq 15 and 13 reads, run them now. Act on a comment only if it says "Polar verified" or has a reviewer question; in either case, ask me.
+
+5. Finish your row as its row line in `ops/week-plan.md` says:
+   - Row 5 (12-15 evening): the done check is 598 tests, none skipped, and two `photo extension` lines showing `13 files, Pro off`.
+   - Then write the log entry at the top of `ops/log.md` (4 lines or fewer, including yesterday's visitors from `ops/metrics.csv`).
+   - Commit only `ops/log.md`, add `DONE <hash>` to row 5, and stop.
+
+6. If you still have 20 or more minutes, run row 6 (`## KC key consent`, then `## PI2 Photo Info store kit`). Row 6 is next, and rule one lets it run early. Done means 605 tests, none skipped. Photo Info can't be submitted until its store kit is ready, and installs come before revenue, so this is the item to push.

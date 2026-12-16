@@ -93,8 +93,8 @@ This week's targets and how to check them:
 | 2 | 12-14-2026 | morning | DONE (12-13 plan): qa 76 4ef62e4, P2 acb027c. |
 | 3 | 12-14-2026 | evening | DONE (12-13 plan): G1 860e9d0, H2 2db4370. |
 | 4 | 12-15-2026 | morning | `## Q78 guide wording` (own commit, close qa 78) Q78 DONE 894022b. Then `## T1 HEIC Pro store text` (own commit) T1 DONE 3c9189d. Then `## Store watch`, log. Row 4 DONE 9837b93. Done: 574 tests, none skipped, `thin: 0`. |
-| 5 | 12-15-2026 | evening | `## PI1 Photo Info build` (apply the patch, one commit). Then `## Store watch`, log. Done: 598 tests, none skipped, two `photo extension` lines with `13 files, Pro off`. |
-| 6 | 12-16-2026 | morning | `## KC key consent` (apply, one commit). Then `## PI2 Photo Info store kit` (apply, one commit). Then `## Store watch`, log. Done: 605 tests, none skipped. |
+| 5 | 12-15-2026 | evening | `## PI1 Photo Info build` (apply the patch, one commit) PI1 DONE 64271f7. Then `## Store watch`, log. Row 5 DONE 5d3210d. Done: 598 tests, none skipped, two `photo extension` lines with `13 files, Pro off`. |
+| 6 | 12-16-2026 | morning | `## KC key consent` (apply, one commit) KC DONE 411d541. Then `## PI2 Photo Info store kit` (apply, one commit) PI2 DONE 018aaf5. Then `## Store watch`, log. Row 6 DONE 5d3210d. Done: 605 tests, none skipped. |
 | 7 | 12-16-2026 | evening | `## PI4 Photo Info page` (one commit). Then `## Store watch`, log. Done: 605 tests, none skipped, `thin: 0`, both dist pages exist. |
 | 8 | 12-17-2026 | morning | `## R1 HEIC rate line` (one commit). Then `## Store watch`. Then, if rows 5 to 7 are all DONE, add the line `Photo Info kit ready: Part A of ops/owner-upload.md can be done.` to your log entry. Done: 605 tests, none skipped. |
 | 9 | 12-17-2026 | evening | Any of rows 4 to 8 not DONE, first. `## Store watch` (and `## Store links` if a listing went live), `## Idle check`. |
