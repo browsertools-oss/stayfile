@@ -5,3 +5,4 @@ dist
 public/vendor
 extension-heic/vendor
 .scratch
+extension-photo/exif.js

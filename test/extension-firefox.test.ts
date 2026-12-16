@@ -6,6 +6,7 @@ import { unzipSync, strFromU8 } from 'fflate';
 export const KITS = [
   { name: 'heic', dir: 'extension-heic', base: 'dist/heic-to-jpg-extension/stayfile-heic-to-jpg', id: 'heic-to-jpg@stayfile.app' },
   { name: 'image saver', dir: 'extension', base: 'dist/image-saver/stayfile-image-saver', id: 'image-saver@stayfile.app' },
+  { name: 'photo info', dir: 'extension-photo', base: 'dist/photo-info-extension/stayfile-photo-info', id: 'photo-info@stayfile.app' },
 ];
 
 const manifestOf = (zip: string) => JSON.parse(strFromU8(unzipSync(readFileSync(zip))['manifest.json']));

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stayfile Photo Info</title>
+<link rel="stylesheet" href="info.css">
+</head>
+<body>
+<main>
+  <h1>Photo info</h1>
+  <p class="lead">See when and where a photo was taken, and save a copy without the location. Reads JPG and PNG. Everything happens on your computer; nothing is uploaded.</p>
+  <label id="drop" class="drop">Drop a photo here, or click to pick one
+    <input id="file" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+  </label>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="result" hidden>
+    <h2 id="name"></h2>
+    <table id="info"><tbody></tbody></table>
+    <p class="actions">
+      <a id="noLocation" class="button" download>Save a copy without the location</a>
+      <a id="noMeta" class="button secondary" download>Save a copy with no metadata</a>
+    </p>
+    <p id="keepNote" class="note">The copy without the location keeps the date taken, the camera and the rotation. The picture itself is not changed.</p>
+  </section>
+  <section id="pro" hidden>
+    <h2>Pro</h2>
+    <div id="proLocked">
+      <p>Pro removes the location from many photos at once and saves the copies as one zip. One Stayfile Pro key, $4 once, unlocks Pro here and in the other Stayfile extensions.</p>
+      <p><a id="buy" target="_blank" rel="noopener">Buy Stayfile Pro for $4</a></p>
+      <p><input id="key" type="text" placeholder="Your license key" aria-label="License key"> <button id="check" type="button">Check key</button></p>
+      <p id="proStatus" aria-live="polite"></p>
+    </div>
+    <div id="proOptions" hidden>
+      <label class="drop">Pick photos (as many as you like)
+        <input id="many" type="file" multiple accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+      </label>
+      <p id="batchStatus" aria-live="polite"></p>
+      <p><a id="zip" class="button" hidden download="photos-no-location.zip">Save the zip</a></p>
+    </div>
+  </section>
+  <p class="foot"><a href="https://stayfile.app/photo-info-extension/" target="_blank" rel="noopener">About Stayfile Photo Info</a> | <a href="https://stayfile.app/photo-info-extension/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+</main>
+<script type="module" src="info.js"></script>
+</body>
+</html>
