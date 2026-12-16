@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-16-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 7 early (row 6 was already DONE; KC 411d541 and PI2 018aaf5 are in the snapshot, askToSendKey and the store kit are present). PI4: 9e823e4 added /photo-info-extension/ and /photo-info-extension/privacy/ (605 tests, thin 0, both dist pages exist; the privacy page needed one more true sentence on network requests to reach 250 words). Store watch: boss says CH-HEIC is newly public, so one Store links commit, 1605105, on the HEIC extension page, the ToolPage HEIC line and the Chromebook guide, using the boss's URL. No Photo Info store URL. B2 skipped (no listing has 5 users). hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl; no reviewer question, no Polar verified.
+Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC live (newly, users not shown, 0 ratings), CH-PI not submitted
+Checked: build 161 pages; six zips (image saver 14, HEIC 15, photo 13; all Pro off); npm test 605 pass in 42 files, none skipped; thin: 0; 12-14 visitors 10, 12-15 not written yet. Next: row 8 (12-17 morning) adds the one-time HEIC rate link in Firefox.
+
 12-15-2026 (ops run, evening, 18:48 Pacific / 12-16 03:48 UTC): Rows 5 then 6 early (boss answer). PI1: 64271f7 applied ops/patches/photo-info.patch unchanged; both photo zips 13 files, Pro off. KC: 411d541 applied ops/patches/firefox-key-consent.patch unchanged. PI2: 018aaf5 applied ops/patches/photo-info-store.patch unchanged; store text, read-me, screenshots and tile, no PNG modified.
 Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC not submitted, CH-PI not submitted
 hq 15 owner comment 12-15: HEIC on Chrome submitted, pending review (listing from STORE.md, Tools category, wasm-unsafe-eval note in test instructions); no reviewer question, no Polar verified. Nothing newly live, so no store links; B2 stays locked (no listing has 5 users).

@@ -811,3 +811,23 @@ Next, do `## Idle check`:
    - Commit only `ops/log.md`, add `DONE <hash>` to row 5, and stop.
 
 6. If you still have 20 or more minutes, run row 6 (`## KC key consent`, then `## PI2 Photo Info store kit`). Row 6 is next, and rule one lets it run early. Done means 605 tests, none skipped. Photo Info can't be submitted until its store kit is ready, and installs come before revenue, so this is the item to push.
+
+## 2026-12-16T15:21:15Z
+
+**Q:** Store watch 12-16-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ , CH-HEIC and CH-PI (any URL from hq 15, or none yet).
+
+**A:** Run these steps in order:
+
+1. Use this line in your log exactly:
+   `Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC live (newly, users not shown, 0 ratings), CH-PI not submitted`
+
+2. CH-HEIC is public. Do `## Store links` for it with these exact edits. CH = `https://chromewebstore.google.com/detail/eaopmonhchjgpacgfnpdldjmdniheegl`, FF = `https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/`.
+   - `src/pages/heic-to-jpg-extension/index.astro` line 7, new text: `<p>Install it from the <a href="CH">Chrome Web Store</a> or from <a href="FF">Firefox Add-ons</a>.</p>`
+   - `src/components/ToolPage.astro` line 109: change `(<a href="FF">add it to Firefox</a>)` to `(<a href="CH">add it to Chrome</a> or <a href="FF">Firefox</a>)`.
+   - `src/pages/guides/open-heic-photos-on-chromebook/index.astro` line 47: change `the extension does the same job from the toolbar.` to `the <a href="/heic-to-jpg-extension/">Stayfile HEIC to JPG extension</a> does the same job from the toolbar; you can <a href="CH">add it to Chrome</a>.`
+
+   Done means: `npm run build`; `npm test` gives 605 passing, none skipped, `thin: 0`; and `grep -c eaopmonhchjgpacgfnpdldjmdniheegl` prints 1 or more for both `dist/heic-to-jpg-extension/index.html` and `dist/guides/open-heic-photos-on-chromebook/index.html`. Commit only those three files, with the message "Store link: CH-HEIC".
+
+3. Don't add a Photo Info store URL anywhere, and skip B2.
+
+4. Then finish your row as `ops/week-plan.md` says.

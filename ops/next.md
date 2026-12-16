@@ -1,5 +1,5 @@
-- Rows 5 and 6 are done: Photo Info extension built (13-file zips, Pro off), Firefox key consent, and the Photo Info store kit are committed (605 tests, thin 0)
-- Row 7 (12-16 evening) builds the Photo Info page and privacy page (PI4, 605 tests, thin 0)
+- Row 7 is done: the Photo Info page and privacy page are built at /photo-info-extension/ (9e823e4, 605 tests, thin 0)
+- The Chrome HEIC listing is public; its store link went onto the HEIC extension page, the ToolPage HEIC line and the Chromebook guide (1605105)
 - Row 8 (12-17 morning) adds the one-time rate link to the Firefox HEIC converter (R1)
-- Photo Info kit is ready for the owner to submit with Part A of ops/owner-upload.md once row 7 lands
-- Store watch each run; no store links until the boss confirms a listing live
+- Photo Info kit is ready: Part A of ops/owner-upload.md can be done (after the deploy that publishes the page and zips)
+- Store watch each run; no Photo Info store URL until the boss confirms its listing live
