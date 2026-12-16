@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-15-2026 (ops run, evening, 18:48 Pacific / 12-16 03:48 UTC): Rows 5 then 6 early (boss answer). PI1: 64271f7 applied ops/patches/photo-info.patch unchanged; both photo zips 13 files, Pro off. KC: 411d541 applied ops/patches/firefox-key-consent.patch unchanged. PI2: 018aaf5 applied ops/patches/photo-info-store.patch unchanged; store text, read-me, screenshots and tile, no PNG modified.
+Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC not submitted, CH-PI not submitted
+hq 15 owner comment 12-15: HEIC on Chrome submitted, pending review (listing from STORE.md, Tools category, wasm-unsafe-eval note in test instructions); no reviewer question, no Polar verified. Nothing newly live, so no store links; B2 stays locked (no listing has 5 users).
+Checked: build 159 pages; six zips (image saver 14, HEIC 15, photo 13; all Pro off); npm test 605 pass in 42 files, none skipped; thin: 0; 12-14 visitors 10, 12-15 not written yet. Next: row 7 (12-16 evening) builds the Photo Info page and privacy page.
+
 12-15-2026 (ops run, morning, 07:48 Pacific / 15:48 UTC): Row 4. Q78: 894022b made the Firefox HEIC guide plainer (version claim softened, no "four ways", two lines plainer, form section no longer repeats the convert advice); qa 78 closed. T1: 3c9189d appended the HEIC 0.2.0 Pro store section, ready to paste when Pro ships.
 Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC not submitted, CH-PI not submitted
 Nothing newly live, so no store links; B2 stays locked (no listing has 5 users). hq issues 15 and 13 have no comments. Checked: build 159 pages; four zips (image saver 14, HEIC 15, Pro off); npm test 574 pass in 38 files, none skipped; thin: 0 of 158; 12-14 visitors not written yet.
