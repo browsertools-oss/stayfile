@@ -1,9 +1,9 @@
-# Foreman report 12-15-2026
+# Foreman report 12-16-2026
 
-**Yesterday's runs:** All six recent daily runs succeeded (latest 12-14 evening, 33m40s; 12-14 morning 32m49s). Shipped: G1 Firefox HEIC guide (860e9d0), H2 HEIC Pro, built but off (2db4370), the Store watch log, plus the boss's replan (3c32c25) with new patches for Photo Info and Firefox key consent. No failures. ops/discarded.txt does not exist.
+**Yesterday's runs:** All six recent daily runs succeeded (latest 12-15 evening, 33m55s; 12-15 morning 34m0s). No failures, no timeouts. The evening run did rows 5 and 6 together, as rule one allows: PI1 Photo Info build (64271f7), KC Firefox key consent (411d541), PI2 Photo Info store kit (018aaf5), plus the log and next.md. The 12-15 morning run did Q78 (894022b) and T1 (3c9189d). ops/discarded.txt does not exist.
 
-**Checked DONE rows:** Rows 1 to 3 of the new plan are carried over from the 12-13 plan. 860e9d0 and 2db4370 are in `git log`, and the guide and the HEIC Pro files (license.js, photo-date.js, pro-ui.js, tests) are present. I did not run a build.
+**Checked DONE rows:** Rows 4, 5 and 6 are DONE. The commits are in `git log`, and the changes are there. The Photo Info extension files exist (manifest, background, exif-write, info page, zip, license and Pro UI). The key consent commit touches the three license.js and pro-ui files, the three build scripts and test/extension-key-consent.test.ts. The store kit has README.md, STORE.md, three screenshots, the promo tile and test/extension-photo-assets.test.ts. The log says 605 tests pass, none skipped, `thin: 0`. I did not re-run the build. There are no open `qa` issues.
 
-**Plan changes:** None needed. Open qa issue 78 (Firefox HEIC guide wording) is already first in today's morning row 4 as `## Q78 guide wording`. I checked its old-text strings against the files: lines 5, 26, 29, 34 and 35 of the guide and src/site.ts line 4041 match, so the edits will apply. Issue 78 stays open until the fix lands. No repeated worker mistakes this time, so no new guardrail.
+**Plan changes:** None. Row 7 (12-16 evening, `## PI4 Photo Info page`) is next and its spec is complete. The CEO's Part A ask on 12-16 depends on both pages returning 200 after tonight's push. No repeated worker mistakes, so no new guardrail.
 
-**Needs the boss:** Nothing.
+**Needs the boss:** The CEO's 12-15 note says Photo Info is Firefox only (Chrome is at 2 of 2 slots). The plan still has CH-PI in the Store watch spec and its log line. It is harmless, since the workers just log "not submitted", but you may want to drop CH-PI at the next replan. Ops/owner-upload.md step 7 and line 31 are for you or the CEO to fix. I don't touch that file.
