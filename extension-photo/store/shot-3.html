@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Right-click menu</title>
+<style>
+body { margin: 0; width: 1280px; height: 800px; font: 16px/1.5 system-ui, sans-serif; background: #eef1ee; color: #1b1f1d; }
+.bar { height: 56px; background: #fff; border-bottom: 1px solid #d5dbd6; display: flex; align-items: center; padding: 0 24px; color: #5b665f; }
+.page { padding: 40px 80px; display: flex; gap: 40px; }
+.photo { width: 560px; height: 420px; border-radius: 8px; background: linear-gradient(#9cc9e8, #e9d8b4); position: relative; }
+.photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, #6f8f5a); border-radius: 0 0 8px 8px; }
+.menu { position: absolute; left: 520px; top: 300px; width: 300px; background: #fff; border: 1px solid #c9d0ca; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px 0; z-index: 2; }
+.menu div { padding: 7px 16px; color: #333; }
+.menu .sep { height: 1px; padding: 0; margin: 6px 0; background: #e3e8e4; }
+.menu .ours { background: #1d6a3b; color: #fff; display: flex; align-items: center; gap: 10px; }
+.menu .ours img { width: 16px; height: 16px; }
+h1 { font-size: 34px; margin: 0 0 12px; }
+.text { max-width: 420px; }
+</style></head>
+<body>
+<div class="bar">example-travel-blog.com/paris-trip</div>
+<div class="page">
+  <div class="photo"></div>
+  <div class="text">
+    <h1>Right-click any photo</h1>
+    <p>Choose Photo info and location to see when and where it was taken, and the camera that took it.</p>
+    <p>The first time you use it on a site, your browser asks to let Photo Info read images from that site. Nothing else is asked for.</p>
+  </div>
+</div>
+<div class="menu">
+  <div>Open Image in New Tab</div>
+  <div>Save Image As...</div>
+  <div>Copy Image</div>
+  <div class="sep"></div>
+  <div class="ours"><img src="../icons/16.png" alt="">Photo info and location</div>
+</div>
+</body></html>
