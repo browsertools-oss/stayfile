@@ -1,5 +1,5 @@
-- Row 4 is done: qa 78 and the HEIC Pro store text are committed (574 tests, thin 0)
-- Row 5 (12-15 evening) applies ops/patches/photo-info.patch (`## PI1 Photo Info build`, 598 tests, 13-file zips Pro off)
-- Row 6 (12-16 morning) applies the key-consent patch (KC, 603 tests), then the Photo Info store kit (PI2, 605 tests)
+- Rows 5 and 6 are done: Photo Info extension built (13-file zips, Pro off), Firefox key consent, and the Photo Info store kit are committed (605 tests, thin 0)
 - Row 7 (12-16 evening) builds the Photo Info page and privacy page (PI4, 605 tests, thin 0)
+- Row 8 (12-17 morning) adds the one-time rate link to the Firefox HEIC converter (R1)
+- Photo Info kit is ready for the owner to submit with Part A of ops/owner-upload.md once row 7 lands
 - Store watch each run; no store links until the boss confirms a listing live
