@@ -19,6 +19,7 @@ const zip = join(out, `stayfile-heic-to-jpg-${manifest.version}.zip`);
 writeFileSync(zip, zipSync(files, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
 console.log(`heic extension: ${zip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
 
+// With Pro on, the Firefox manifest also declares the license key (authenticationInfo) as optional data: license.js asks first.
 // Firefox gets its own zip with the same files. Only the manifest differs: Firefox runs a background
 // script, not a service worker, and needs an add-on id and the data collection answer (none).
 // The Chrome zip above keeps the manifest exactly as it is in extension-heic/.
@@ -26,7 +27,7 @@ const firefox = {
   ...manifest,
   background: { scripts: ['background.js'], type: 'module' },
   browser_specific_settings: {
-    gecko: { id: 'heic-to-jpg@stayfile.app', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
+    gecko: { id: 'heic-to-jpg@stayfile.app', strict_min_version: '140.0', data_collection_permissions: pro ? { required: ['none'], optional: ['authenticationInfo'] } : { required: ['none'] } },
   },
 };
 const ffZip = join(out, `stayfile-heic-to-jpg-${manifest.version}-firefox.zip`);

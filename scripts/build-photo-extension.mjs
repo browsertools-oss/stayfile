@@ -21,12 +21,13 @@ const zip = join(out, `stayfile-photo-info-${manifest.version}.zip`);
 writeFileSync(zip, zipSync(files, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
 console.log(`photo extension: ${zip} (${Object.keys(files).length} files, Pro ${pro ? 'on' : 'off'})`);
 
+// With Pro on, the Firefox manifest also declares the license key (authenticationInfo) as optional data: license.js asks first.
 // Firefox: same files, only the manifest differs (background script, add-on id, no data collected).
 const firefox = {
   ...manifest,
   background: { scripts: ['background.js'], type: 'module' },
   browser_specific_settings: {
-    gecko: { id: 'photo-info@stayfile.app', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
+    gecko: { id: 'photo-info@stayfile.app', strict_min_version: '140.0', data_collection_permissions: pro ? { required: ['none'], optional: ['authenticationInfo'] } : { required: ['none'] } },
   },
 };
 const ffZip = join(out, `stayfile-photo-info-${manifest.version}-firefox.zip`);

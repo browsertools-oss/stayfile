@@ -1,5 +1,5 @@
 // HEIC to JPG Pro: the key check and the three batch options on the converter page. Loaded only when pro.js turns Pro on.
-import { BUY_URL, unlock } from './license.js';
+import { BUY_URL, unlock, askToSendKey } from './license.js';
 export { heicExif, readExif, dateName, dateExif, addExifToJpeg } from './photo-date.js';
 
 const $ = (id) => document.getElementById(id);
@@ -18,6 +18,10 @@ export function setup() {
   $('key').value = saved.key || '';
   show(!!saved.ok);
   $('check').addEventListener('click', async () => {
+    if (!(await askToSendKey())) {
+      $('proStatus').textContent = 'Firefox needs your OK before the key is sent to the payment provider. Press Check key again and choose Allow.';
+      return;
+    }
     $('proStatus').textContent = 'Checking the key...';
     const r = await unlock($('key').value, load(), 'Stayfile HEIC to JPG');
     localStorage.setItem(SAVED, JSON.stringify(r));

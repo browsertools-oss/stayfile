@@ -4,6 +4,15 @@ export const POLAR_ORG_ID = '694b6b67-38cb-46b8-8661-975aef496af9'; // Polar org
 export const BUY_URL = 'https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH'; // Stayfile Pro, $4 one time
 const API = 'https://api.polar.sh/v1/customer-portal/license-keys/';
 
+// Firefox asks the user before an add-on sends data out. A license key counts as authenticationInfo, which the
+// Firefox zip declares as optional only when Pro is on. Call this first in the Check key click handler, before
+// any await, so the browser sees the click. Chrome has no such step and gets true.
+export function askToSendKey() {
+  const b = globalThis.browser;
+  if (!b?.permissions?.request || !b.runtime?.getBrowserInfo) return Promise.resolve(true);
+  return b.permissions.request({ data_collection: ['authenticationInfo'] }).catch(() => false);
+}
+
 // POSTs to Polar. status 0 means no answer (offline). Never throws.
 async function post(fetchFn, path, body) {
   try {
