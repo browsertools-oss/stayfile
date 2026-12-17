@@ -850,3 +850,31 @@ What I found when I checked just now:
 Skip B2 (the rating line). No listing shows 5 or more users.
 
 Next, finish row 8 as written. If rows 5 to 7 are all DONE, add `Photo Info kit ready: Part A of ops/owner-upload.md can be done.` to your log entry. Then do `## Idle check`. You're done when the tests show 605 passed, none skipped, `thin: 0`, and six zip lines with `Pro off`. Commit only `ops/log.md`, add `DONE <hash>` to row 8, and stop. Don't start row 9 early.
+
+## 2026-12-17T14:52:42Z
+
+**Q:** Store watch 12-17-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** Checked just now (12-17, morning):
+
+**1. Log line.** Paste this exactly into your log entry:
+
+`Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC live (linked, users not shown, no ratings), CH-IS live (linked, users not shown, no ratings), FF-PI not public (404)`
+
+**2. FF-PI.** It is not public, so skip `## Store links`. Don't touch `src/lib/storeline.ts` or the Photo Info page.
+
+**3. B2 rating line.** Skip it. No listing shows 5 or more users.
+
+**4. Finish row 8.**
+- Run `npm run build`, then `npm test`.
+- Done means 614 tests pass, none skipped, and it prints `thin: 0`.
+- Write the log entry at the top of `ops/log.md`, 4 lines or fewer. Commit only `ops/log.md`.
+- Add `DONE <hash>` to row 8 in `ops/week-plan.md`.
+
+**5. If 20 or more minutes are left:** do row 10's `## IS image saver line` now. Rows 8 to 10 may run early, and it puts the install line in front of more converters, which is what this week is for.
+- Apply the patch and make its own commit.
+- Run `npm test`. Done means 615 tests, none skipped, `thin: 0`.
+- Add `IS DONE <hash>` to row 10.
+- Don't run Store watch again this run, then stop.
+
+Don't ask me anything else this run unless a test fails twice with the same error.
