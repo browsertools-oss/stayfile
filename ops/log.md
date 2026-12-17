@@ -2,6 +2,12 @@
 
 One dated entry per agent run.
 
+12-16-2026 (ops run, evening, 18:48 Pacific / 12-17 03:48 UTC): Row 7 was already DONE, so under Rule one I took row 8 and stopped there. R1: e8ed06a added the one-time rate link to the Firefox HEIC converter (a hidden line in convert.html, maybeRate() in convert.js that shows it after the first batch that converts a photo, Firefox only, once per install through localStorage). In Chrome it stays hidden. Photo Info kit ready: Part A of ops/owner-upload.md can be done.
+Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (already linked, users not shown), FF-PI not public (API 404), CH-PI none yet
+Nothing newly live that is not already linked, so no Store links commit; B2 skipped (no listing shows 5 or more users). hq 15 owner comment 12-15: HEIC on Chrome submitted, set to publish automatically, item eaopmonhchjgpacgfnpdldjmdniheegl, account now at its 2 of 2 extension limit; no reviewer question, no Polar verified. hq 13 replaced by 15.
+Checked: build 161 pages; six zips (image saver 14, HEIC 15, photo 13; all Pro off); npm test 605 pass in 42 files, none skipped; thin: 0 of 160; 12-15 visitors 30, 12-16 not written yet.
+Next: row 9 (12-17 evening) is another Store watch and Idle check run.
+
 12-16-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 7 early (row 6 was already DONE; KC 411d541 and PI2 018aaf5 are in the snapshot, askToSendKey and the store kit are present). PI4: 9e823e4 added /photo-info-extension/ and /photo-info-extension/privacy/ (605 tests, thin 0, both dist pages exist; the privacy page needed one more true sentence on network requests to reach 250 words). Store watch: boss says CH-HEIC is newly public, so one Store links commit, 1605105, on the HEIC extension page, the ToolPage HEIC line and the Chromebook guide, using the boss's URL. No Photo Info store URL. B2 skipped (no listing has 5 users). hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl; no reviewer question, no Polar verified.
 Stores: CH-IS live (linked, users not shown, 0 ratings), FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), FF-PI not submitted (404), CH-HEIC live (newly, users not shown, 0 ratings), CH-PI not submitted
 Checked: build 161 pages; six zips (image saver 14, HEIC 15, photo 13; all Pro off); npm test 605 pass in 42 files, none skipped; thin: 0; 12-14 visitors 10, 12-15 not written yet. Next: row 8 (12-17 morning) adds the one-time HEIC rate link in Firefox.
