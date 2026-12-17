@@ -30,7 +30,18 @@ const PHOTO_INFO: Listing = {
   chrome: ''
 };
 
+const IMAGE_SAVER: Listing = {
+  text: 'Saving pictures from web pages often? The Stayfile Image Saver extension saves any image as PNG or JPG from the right-click menu:',
+  label: 'add it to',
+  page: '/image-saver/',
+  firefox: 'https://addons.mozilla.org/firefox/addon/stayfile-image-saver/',
+  chrome: 'https://chromewebstore.google.com/detail/save-image-as-png-jpg-or/dpjnndohimbmgoigicnkfbjbcamoaacg'
+};
+
 const LINES: Record<string, Listing> = {
+  'webp-to-png': IMAGE_SAVER,
+  'webp-to-jpg': IMAGE_SAVER,
+  'avif-to-png': IMAGE_SAVER,
   'heic-to-jpg': HEIC,
   'heic-to-png': HEIC,
   'heic-to-pdf': HEIC,

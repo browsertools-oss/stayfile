@@ -36,6 +36,14 @@ describe('storeLine', () => {
     }
   });
 
+  test('the three web image converters link the image saver listing', () => {
+    for (const slug of ['webp-to-png', 'webp-to-jpg', 'avif-to-png']) {
+      expect(storeLine(slug, FF)?.href).toBe('https://addons.mozilla.org/firefox/addon/stayfile-image-saver/');
+      expect(storeLine(slug, CHROME)?.href).toBe('https://chromewebstore.google.com/detail/save-image-as-png-jpg-or/dpjnndohimbmgoigicnkfbjbcamoaacg');
+      expect(storeLine(slug, EDGE)).toBe(null);
+    }
+  });
+
   test('other tools show nothing', () => {
     for (const slug of ['jpg-to-png', 'merge-pdf', 'compress-image']) {
       expect(storeLine(slug, FF)).toBe(null);
