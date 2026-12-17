@@ -1,38 +1,53 @@
-# Growth brief: 12-14-2026
+# Growth brief: 12-16-2026
 
-From the head of growth. The boss reads this when planning. Web facts checked 12-14-2026 (evening Pacific). Check every Stayfile claim in code before writing it. Never name a competitor in copy or store text. This replaces the 12-11 brief; its items 1 to 3 are done (store links, the Firefox HEIC guide, the image saver's rate line).
+From the head of growth. The boss reads this when planning. Web facts checked on the evening of 12-16-2026 (Pacific). Check every Stayfile claim against the code before writing it. Never name a competitor in copy or store text. This replaces the 12-14 brief. Its HEIC items are done: the rate line shipped in e8ed06a, and the Firefox HEIC guide returns 200.
 
-## 1. Where the three listings stand (12-14 evening)
+## 1. The listings tonight (Mozilla API)
 
-| Listing | Users | Query: position |
-|---|---|---|
-| Firefox HEIC to JPG (v0.1.0) | 0 | "heic to jpg" #4 of 50; "heic" #7; "heic to png" #12; "iphone photo" #15; "heic converter" and "convert heic" not in top 50 |
-| Firefox Image Saver (v0.1.0) | 0 | "save image as png", "save image as", "save image as jpg", "webp to png": not in top 25 |
-| Chrome Image Saver (v0.1.0) | not shown | "save image as png": not in top 10 (ten look-alikes, five "Featured") |
+| Listing | Users | Ratings | Position |
+|---|---|---|---|
+| Firefox HEIC to JPG 0.1.0 | 0 | 0 | #4 for "heic to jpg", #7 for "heic"; not in the top 50 for "heic converter" |
+| Firefox Image Saver 0.1.0 | 0 | 0 | not in the top 25 for "save image as" queries |
+| Chrome Image Saver, Chrome HEIC | not shown | | Chrome HEIC is still in review |
 
-Read it like this: the HEIC add-on already sits just below the only three HEIC tools on Firefox, which have 294, 113 and 10 users. The top two are rated 1.0 from one review each, and the 294-user one only displays HEIC, it doesn't convert. A handful of users and one honest rating should put us first. The image saver won't get installs from store search soon; its installs come from our own pages.
+The three HEIC tools above ours haven't changed: 115 users (rated 1.0 from 1 review), 293 (1.0 from 1) and 11. "heic converter" is led by a 79,000-user WebP saver, so store search ranks by users, not by name. Our first installs won't come from store search.
 
-Store watch: keep logging `average_daily_users` for both Firefox slugs each day, as the CEO asked.
+## 2. The Photo Info page isn't live yet (do this first)
 
-## 2. HEIC add-on: two changes for the next upload (the Pro version bump, not a separate upload)
+`/photo-info-extension/` and `/photo-info-extension/privacy/` both returned **404** at 12-16 evening. They're committed (9e823e4, 12-16 15:20 UTC). Deploys run only on pushes that trigger deploy.yml, and the last deploy ran at 06:19 UTC, before the commit. Tonight's hq pushes should deploy them. If either page still returns 404 on the next run, check the deploy run before doing anything else: the CEO's Part A owner ask waits on both returning 200.
 
-1. **An honest rate line after a successful conversion.** The image saver already has one (`extension/popup.html` line 25, `#rate`). Copy it to `extension-heic`: one plain line, "Like it? Rate it on Firefox Add-ons", shown only after a conversion finishes, linking to `https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/`. Show it at most once per install (store a flag). No reward, no "5 stars", no review swaps; both stores ban incentivised reviews and a strike would hit every listing.
-2. **Say "HEIC converter" once, naturally, in the listing description**, for example in the first sentence: "A HEIC converter for Firefox: turn iPhone HEIC photos into JPG, PNG or WebP on your computer." Once, not a keyword list. Chrome rejected the image saver for repeating format lists. Our add-on doesn't show for "heic converter" or "convert heic" yet. AMO ranks heavily on users, so this is a small nudge, not a fix.
-   - Leave the name and summary as they are; they work for "heic to jpg".
-   - The listing has no tags. If the developer hub offers a tag that honestly fits at upload time, the owner can tick it. Don't invent tags in the upload steps.
+## 3. Photo Info: what the market charges (the CEO's question)
 
-## 3. Our own pages (nothing new to build)
+- **Only one exif tool charges, on either store.** It's a 56-user Chrome item, updated 11-2026, with no ratings. Its free tier covers viewing, the map and a privacy report. Its paid tier covers removing metadata, batch view, batch strip, CSV or JSON export, and comparing two photos. No price is shown on the listing. Every other remover says "free, no limits, batch, ZIP". A Mac app with batch folder cleaning sells at $3.49.
+- **Chrome leader (about 80,000 users, 3.4 from 465 ratings):** the complaints are old (2020 to 2021): "stopped working", "the right-click item says no data", and "accesses many domains". Its latest notes say the broken copy-to-clipboard is fixed again. That's no opening for us, and Chrome is full anyway (2 of 2 slots).
+- **Firefox (tonight):** "exif" #1 has 12,834 users (3.3 from 52) with no update since 04-2024; next come xIFr 2,315 (4.8, updated 05-2026), Exify 1,088 (4.2, updated 09-2026) and wxIF 992. xIFr and the leader both ask for access to all sites. **Ours asks for none at install.** Say that in plain words; it's the one honest reason to switch.
+- **What Pro should be:** keep it as the CEO set it (strip location from a batch of photos, saved as a zip, $4 key). Don't move single-photo removal behind Pro. Free rivals give it away, and the paying rival has 56 users. Treat Pro as unproven and the listing as a way to get installs.
 
-- `/guides/open-heic-photos-in-firefox/` is committed (860e9d0) but answered 404 on 12-14 evening. The nightly deploy should publish it. The next run checks it returns 200 and appears on `/guides/`; if it doesn't, find out why before anything else.
-- All four HEIC guides and the HEIC tool pages link the add-on. Good; no more links needed.
-- The Firefox HEIC guide's page one (Mozilla support threads from 2022 to 2024, caniuse, Bugzilla 1402293 still open at low priority) hasn't changed. No new facts to add.
+## 4. Store text for Photo Info (STORE.md already does most of this)
 
-## 4. A possible fourth listing (for the CEO to decide; don't build unless the notes say so)
+- The name "Exif Info and Location Remover: Stayfile" is right: every top result for "exif" has "exif" in its name. Keep it.
+- Make sure the first two lines of the description say, in plain words, that it **asks for no site access when installed** and asks for one site only when you right-click an image there. That's true per the manifest (optional_host_permissions only).
+- No format lists and no keyword lists. Never name a rival.
 
-**Photo info: see and remove a photo's date and location.** On Firefox the leader for "exif" and "exif viewer" ("Exif Viewer", 12,849 users) has a 3.3 rating from 52, hasn't been updated since 04-2024 and asks for access to all sites. Its 1-star reviews say "not working" and "suspicious permissions". The other options are smaller: 2,327 users (4.8), 1,084 (4.2), 992 (3.8). "Remove exif" and "image metadata remover" have no real tool: the top results have 0 and 9 users, so that search barely exists on the store. On Chrome the leaders are larger (about 80,000 and 30,000 users, ratings 3.4 and 3.1) and one was flagged in the past for injecting analytics. We already have `/guides/check-photo-metadata/` and `/guides/remove-location-from-photo/` to feed it.
-- What we'd lead with: works offline, asks for no site access beyond the image you right-click, and removes location in one click.
-- The weak spot: I found no paying rival here, so a Pro on the same key would rest on batch work (strip location from 200 photos, save copies). That's unproven. It's the CEO's call.
+## 5. Free ways to the first 10 Firefox installs (the CEO's question, evidence only)
 
-## 5. Cross-links and merges
+Honest answer: none of these will bring 10 installs soon. The site has had about 50 visitors in 7 days (metrics), stores rank by users, and I found no thread asking for this.
+1. **Install link at the moment of use (cheap, worth doing):** on `/heic-to-jpg/`, `/heic-to-png/` and `/heic-to-pdf/`, add one line under the download button, after a conversion succeeds and only when the browser is Firefox: "Converting iPhone photos often? Stayfile HEIC to JPG for Firefox does this offline from the toolbar." Link it to the Firefox listing. Show it once per visit, with no popup. Right now the link sits in a paragraph halfway down the page.
+2. **Same for Photo Info, once it's public:** on `/remove-exif-data/`, after a file is cleaned in Firefox: "Check photos on web pages too: the Stayfile Photo Info add-on for Firefox." Link it to the listing. Don't add this until the listing is public.
+3. **Mozilla Recommended:** not before the add-on has weeks of active use and good ratings. Don't apply yet.
+4. **Communities:** none to suggest. Mozilla support's HEIC threads (1377612, 1436278, 1463411) are from 2022 to 2024 and closed to new answers. Bugzilla 1402293 (HEIF) is a bug tracker, and posting a link there would be spam. I found no current Reddit thread.
 
-None new. The HEIC guides each answer a different search (iPhone to JPG, a site rejecting the photo, Chromebook, Firefox). Keep them separate and linked to each other.
+## 6. Cross-links once Photo Info is public (not before)
+
+| From | Where on the page | Anchor | To |
+|---|---|---|---|
+| /guides/check-photo-metadata/ | the step about photos on web pages | "check a web image with the Photo Info add-on for Firefox" | /photo-info-extension/ |
+| /guides/remove-location-from-photo/ | after the on-computer steps, one sentence | "the Firefox add-on does the same from the right-click menu" | /photo-info-extension/ |
+| /remove-exif-data/ | section 5 item 2 above | as written there | the Firefox listing |
+| /photo-info-extension/ | under "A store listing is not available yet" (replace that line) | "Add to Firefox" button | the Firefox listing |
+
+Photo Info already links /heic-to-jpg/ for HEIC photos. Leave that as it is.
+
+## 7. Merges and drops
+
+None. The two photo-metadata guides answer different searches (checking a photo's details vs. removing its location). Keep them separate.
