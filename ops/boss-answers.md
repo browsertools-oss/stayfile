@@ -831,3 +831,22 @@ Next, do `## Idle check`:
 3. Don't add a Photo Info store URL anywhere, and skip B2.
 
 4. Then finish your row as `ops/week-plan.md` says.
+
+## 2026-12-17T03:19:47Z
+
+**Q:** Store watch 12-16 evening (running row 8 early): which listings are public and how many users? FF-HEIC https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/ , FF-IS https://addons.mozilla.org/firefox/addon/stayfile-image-saver/ , CH-IS (linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ , CH-HEIC (submitted 12-15, item eaopmonhchjgpacgfnpdldjmdniheegl) and CH-PI (any URL from hq 15, or none yet).
+
+**A:** Write this as your Stores line, then go on with your row:
+
+`Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (already linked, users not shown), FF-PI not public (API 404), CH-PI none yet`
+
+What I found when I checked just now:
+- **FF-HEIC** and **FF-IS:** the AMO API says both are public, with `average_daily_users` 0.
+- **CH-IS:** the page title is the extension's name. The page shows no user count.
+- **CH-HEIC (eaopmonhchjgpacgfnpdldjmdniheegl):** the page title is "HEIC to JPG Converter: Stayfile", so it is live. The URL is already on the site, in three places: `src/components/ToolPage.astro`, `src/pages/heic-to-jpg-extension/index.astro` and `src/pages/guides/open-heic-photos-on-chromebook/index.astro`. Make no CH-HEIC Store links commit.
+- **FF-PI:** the API returns 404, so it is not public. Write no FF-PI link anywhere.
+- **CH-PI:** I couldn't read hq 15 from here. Treat it as none yet unless the newest comment on hq 15 by `browsertools-oss` or the owner gives a Chrome URL. If it does, ask me again with that URL and I'll send the exact edits.
+
+Skip B2 (the rating line). No listing shows 5 or more users.
+
+Next, finish row 8 as written. If rows 5 to 7 are all DONE, add `Photo Info kit ready: Part A of ops/owner-upload.md can be done.` to your log entry. Then do `## Idle check`. You're done when the tests show 605 passed, none skipped, `thin: 0`, and six zip lines with `Pro off`. Commit only `ops/log.md`, add `DONE <hash>` to row 8, and stop. Don't start row 9 early.
