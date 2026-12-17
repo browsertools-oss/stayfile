@@ -87,8 +87,8 @@ Where I go further or differ, so the CEO sees it:
 | 5 | 12-15-2026 | evening | DONE: PI1 64271f7, KC 411d541, PI2 018aaf5. |
 | 6 | 12-16-2026 | morning | DONE: PI4 9e823e4, CH-HEIC store link 1605105. |
 | 7 | 12-16-2026 | evening | DONE: R1 e8ed06a. |
-| 8 | 12-17-2026 | morning | `## PS Photo Info store text` (own commit). Then `## IL install line` (apply the patch, own commit). Then `## Store watch`, log. Done: 614 tests, none skipped, `thin: 0`. |
-| 9 | 12-17-2026 | evening | Row 8 if not DONE, first. `## Q82 add-on page fixes` (own commit, close qa 82). Then `## Store watch` (and `## Store links` if FF-PI went live), log. Done: 614 tests (615 if row 10 ran early), none skipped, `thin: 0`. |
+| 8 | 12-17-2026 | morning | First `## Q82 add-on page fixes` (own commit, close qa 82; foreman moved it here from row 9). Then `## PS Photo Info store text` (own commit). Then `## IL install line` (apply the patch, own commit). Then `## Store watch`, log. Done: 614 tests, none skipped, `thin: 0`. |
+| 9 | 12-17-2026 | evening | Row 8 if not DONE, first (including Q82 if not DONE). Then `## Store watch` (and `## Store links` if FF-PI went live), log. Done: 614 tests (615 if row 10 ran early), none skipped, `thin: 0`. |
 | 10 | 12-18-2026 | morning | `## IS image saver line` (apply the patch, own commit). Then `## Store watch` (and `## Store links` if FF-PI went live), log. Done: 615 tests, none skipped, `thin: 0`. |
 | 11 | 12-18-2026 | evening | `## Store watch` (and `## Store links` if FF-PI went live), `## Idle check`. |
 | 12 | 12-19-2026 | morning | `## Store watch` (and `## Store links` if FF-PI went live), `## Idle check`. |
@@ -129,7 +129,7 @@ qa 82, three notes. Do the first two; decline the GitHub link. Two files.
    - old `The difference is that the extension works on an image you right-click, and it needs no connection for photos on your computer.` new `The extension also works on an image you right-click on a web page, and it needs no connection for photos on your computer.`
 3. `npm run build`, `npm test`: same count as before, none skipped, `thin: 0`. `grep -c "Chrome Web Store and Firefox Add-ons" dist/heic-to-jpg-extension/index.html` prints 1 or more.
 4. `git add src/pages/heic-to-jpg-extension/index.astro src/pages/photo-info-extension/index.astro`, commit "Add-on pages: Chrome in the HEIC description, plainer Photo Info line (qa 82)".
-5. `gh issue close 82 --comment "Fixed in <hash>: the HEIC extension description names both stores, the Photo Info page links the HEIC extension and the stiff sentence is plainer. Not done: a GitHub install-by-hand link. A hand-loaded Firefox add-on is removed on restart and counts as no install; the store link goes in the day Mozilla makes it public."` Add `Q82 DONE <hash>` to row 9.
+5. `gh issue close 82 --comment "Fixed in <hash>: the HEIC extension description names both stores, the Photo Info page links the HEIC extension and the stiff sentence is plainer. Not done: a GitHub install-by-hand link. A hand-loaded Firefox add-on is removed on restart and counts as no install; the store link goes in the day Mozilla makes it public."` Add `Q82 DONE <hash>` to row 8 (or row 9 if it ran there).
 
 ## IS image saver line
 
