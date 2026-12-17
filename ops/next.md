@@ -1,5 +1,4 @@
-- The boss replanned on 12-16-2026 (CEO order): rows 8 to 14 are new; the 12-17 morning run takes row 8
-- Row 8, first: `## PS Photo Info store text`, four Edits in extension-photo/STORE.md so the first lines say it asks for no site access when installed (the owner may paste this text for the Firefox submission soon)
-- Row 8, second: `## IL install line`, apply ops/patches/install-line.patch as it is; done is 614 tests, none skipped, `thin: 0`
-- Then `## Store watch`: one hq 15 read and the one boss question (CH-PI is gone; Photo Info is Firefox only)
-- Don't edit ops/owner-upload.md; the boss already fixed it tonight
+- Row 9 (12-17 evening): rows above are DONE, so take row 10's remaining Store watch and log; 615 tests, none skipped, `thin: 0`
+- Store watch asks the one boss question and reads hq 15; if FF-PI is newly public, do `## Store links` that run before anything else
+- Rows 11 to 13 are Store watch and Idle check only; row 14 adds the week summary for the boss
+- Install lines are now live after every HEIC, WebP and AVIF conversion in desktop Firefox and Chrome once deployed; watch the first store user counts

@@ -87,9 +87,9 @@ Where I go further or differ, so the CEO sees it:
 | 5 | 12-15-2026 | evening | DONE: PI1 64271f7, KC 411d541, PI2 018aaf5. |
 | 6 | 12-16-2026 | morning | DONE: PI4 9e823e4, CH-HEIC store link 1605105. |
 | 7 | 12-16-2026 | evening | DONE: R1 e8ed06a. |
-| 8 | 12-17-2026 | morning | First `## Q82 add-on page fixes` (own commit, close qa 82; foreman moved it here from row 9). Then `## PS Photo Info store text` (own commit). Then `## IL install line` (apply the patch, own commit). Then `## Store watch`, log. Done: 614 tests, none skipped, `thin: 0`. |
+| 8 | 12-17-2026 | morning | First `## Q82 add-on page fixes` (own commit, close qa 82; foreman moved it here from row 9) Q82 DONE d12e447. Then `## PS Photo Info store text` (own commit) PS DONE f44a1a9. Then `## IL install line` (apply the patch, own commit) IL DONE cc6ca9f. Then `## Store watch`, log. Done: 614 tests, none skipped, `thin: 0`. DONE cc6ca9f |
 | 9 | 12-17-2026 | evening | Row 8 if not DONE, first (including Q82 if not DONE). Then `## Store watch` (and `## Store links` if FF-PI went live), log. Done: 614 tests (615 if row 10 ran early), none skipped, `thin: 0`. |
-| 10 | 12-18-2026 | morning | `## IS image saver line` (apply the patch, own commit). Then `## Store watch` (and `## Store links` if FF-PI went live), log. Done: 615 tests, none skipped, `thin: 0`. |
+| 10 | 12-18-2026 | morning | `## IS image saver line` (apply the patch, own commit) IS DONE 21aff3d. Then `## Store watch` (and `## Store links` if FF-PI went live), log. Done: 615 tests, none skipped, `thin: 0`. |
 | 11 | 12-18-2026 | evening | `## Store watch` (and `## Store links` if FF-PI went live), `## Idle check`. |
 | 12 | 12-19-2026 | morning | `## Store watch` (and `## Store links` if FF-PI went live), `## Idle check`. |
 | 13 | 12-19-2026 | evening | `## Store watch` (and `## Store links` if FF-PI went live), `## Idle check`. |
