@@ -19,14 +19,16 @@ Exif Info and Location Remover: Stayfile (from the manifest, 40 characters; Fire
 
 ## Summary
 
-See when and where a photo was taken, and save a copy without the location. On your computer: no upload, no tracking.
+See when and where a photo was taken, and save a copy without the location. It asks for no site access when installed. No upload, no tracking.
 
-(117 characters. Firefox "Summary" and Chrome "short description" both take it as it is.)
+(142 characters. Firefox "Summary" takes it as it is; Firefox allows 250.)
 
 ## Description
 
 ```
 See a photo's Exif info: the date it was taken, the camera, its size, and whether it holds a location. Then save a copy without the location in one click.
+
+It asks for no site access when you install it. It asks for one site only when you right-click an image on that site.
 
 How to use it
 - Right-click an image on a web page and choose "Photo info and location".
@@ -42,7 +44,6 @@ The picture itself is copied as it is, not compressed again, so it loses no qual
 Private by design
 - It works on your computer. Photos you open from your computer never leave it.
 - It collects no data: no analytics, no account, no tracking.
-- It asks for no site access when you install it. The first time you right-click an image on a site, your browser asks whether Photo Info may read images from that one site.
 - Open source (MIT): https://github.com/browsertools-oss/stayfile/tree/main/extension-photo
 
 It reads JPG and PNG photos. Convert iPhone HEIC photos to JPG first.
