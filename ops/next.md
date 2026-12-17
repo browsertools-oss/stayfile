@@ -1,5 +1,5 @@
-- Row 7 is done: the Photo Info page and privacy page are built at /photo-info-extension/ (9e823e4, 605 tests, thin 0)
-- The Chrome HEIC listing is public; its store link went onto the HEIC extension page, the ToolPage HEIC line and the Chromebook guide (1605105)
-- Row 8 (12-17 morning) adds the one-time rate link to the Firefox HEIC converter (R1)
-- Photo Info kit is ready: Part A of ops/owner-upload.md can be done (after the deploy that publishes the page and zips)
-- Store watch each run; no Photo Info store URL until the boss confirms its listing live
+- Row 8 is done: the one-time rate link is in the Firefox HEIC converter (e8ed06a, 605 tests, thin 0)
+- Photo Info kit is ready: Part A of ops/owner-upload.md can be submitted once the deploy with the page and zips is live
+- Row 9 (12-17 evening) is a Store watch and Idle check run; no Photo Info store URL until the boss confirms FF-PI is public
+- Nothing new is live beyond CH-HEIC, which is already linked; no listing shows 5 users, so B2 stays locked
+- The Chrome account is at its 2 of 2 extension limit, so a Chrome Photo Info listing has to wait for an owner decision
