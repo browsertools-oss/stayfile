@@ -9,6 +9,15 @@ const used = new Set();
 const pro = PRO_ENABLED ? await import('./pro-ui.js') : null;
 pro?.setup();
 
+// Once per install, after the first batch that converts a photo, in Firefox only: a plain link to the listing.
+const RATE_URL = 'https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/';
+function maybeRate() {
+  if (!globalThis.browser?.runtime?.getBrowserInfo || localStorage.getItem('stayfile-rate-shown')) return;
+  localStorage.setItem('stayfile-rate-shown', '1');
+  $('rateLink').href = RATE_URL;
+  $('rate').hidden = false;
+}
+
 function addRow(name, blob, error, px) {
   const li = document.createElement('li');
   if (blob) {
@@ -60,6 +69,7 @@ async function run(files) {
   }
   $('status').textContent = `${done.length} converted. Click a name to save it.`;
   $('all').hidden = done.length < 2;
+  if (done.length) maybeRate();
 }
 
 $('file').addEventListener('change', (e) => { run([...e.target.files]); e.target.value = ''; });
