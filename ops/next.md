@@ -1,5 +1,5 @@
-- Row 8 is done: the one-time rate link is in the Firefox HEIC converter (e8ed06a, 605 tests, thin 0)
-- Photo Info kit is ready: Part A of ops/owner-upload.md can be submitted once the deploy with the page and zips is live
-- Row 9 (12-17 evening) is a Store watch and Idle check run; no Photo Info store URL until the boss confirms FF-PI is public
-- Nothing new is live beyond CH-HEIC, which is already linked; no listing shows 5 users, so B2 stays locked
-- The Chrome account is at its 2 of 2 extension limit, so a Chrome Photo Info listing has to wait for an owner decision
+- The boss replanned on 12-16-2026 (CEO order): rows 8 to 14 are new; the 12-17 morning run takes row 8
+- Row 8, first: `## PS Photo Info store text`, four Edits in extension-photo/STORE.md so the first lines say it asks for no site access when installed (the owner may paste this text for the Firefox submission soon)
+- Row 8, second: `## IL install line`, apply ops/patches/install-line.patch as it is; done is 614 tests, none skipped, `thin: 0`
+- Then `## Store watch`: one hq 15 read and the one boss question (CH-PI is gone; Photo Info is Firefox only)
+- Don't edit ops/owner-upload.md; the boss already fixed it tonight

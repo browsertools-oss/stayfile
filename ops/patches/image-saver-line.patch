@@ -1,0 +1,42 @@
+diff --git a/src/lib/storeline.ts b/src/lib/storeline.ts
+index 4339234..87ca5f5 100644
+--- a/src/lib/storeline.ts
++++ b/src/lib/storeline.ts
+@@ -30,7 +30,18 @@ const PHOTO_INFO: Listing = {
+   chrome: ''
+ };
+ 
++const IMAGE_SAVER: Listing = {
++  text: 'Saving pictures from web pages often? The Stayfile Image Saver extension saves any image as PNG or JPG from the right-click menu:',
++  label: 'add it to',
++  page: '/image-saver/',
++  firefox: 'https://addons.mozilla.org/firefox/addon/stayfile-image-saver/',
++  chrome: 'https://chromewebstore.google.com/detail/save-image-as-png-jpg-or/dpjnndohimbmgoigicnkfbjbcamoaacg'
++};
++
+ const LINES: Record<string, Listing> = {
++  'webp-to-png': IMAGE_SAVER,
++  'webp-to-jpg': IMAGE_SAVER,
++  'avif-to-png': IMAGE_SAVER,
+   'heic-to-jpg': HEIC,
+   'heic-to-png': HEIC,
+   'heic-to-pdf': HEIC,
+diff --git a/test/storeline.test.ts b/test/storeline.test.ts
+index f990106..8fc2e5c 100644
+--- a/test/storeline.test.ts
++++ b/test/storeline.test.ts
+@@ -36,6 +36,14 @@ describe('storeLine', () => {
+     }
+   });
+ 
++  test('the three web image converters link the image saver listing', () => {
++    for (const slug of ['webp-to-png', 'webp-to-jpg', 'avif-to-png']) {
++      expect(storeLine(slug, FF)?.href).toBe('https://addons.mozilla.org/firefox/addon/stayfile-image-saver/');
++      expect(storeLine(slug, CHROME)?.href).toBe('https://chromewebstore.google.com/detail/save-image-as-png-jpg-or/dpjnndohimbmgoigicnkfbjbcamoaacg');
++      expect(storeLine(slug, EDGE)).toBe(null);
++    }
++  });
++
+   test('other tools show nothing', () => {
+     for (const slug of ['jpg-to-png', 'merge-pdf', 'compress-image']) {
+       expect(storeLine(slug, FF)).toBe(null);

@@ -88,3 +88,8 @@ Same model as SubFixer: free tools for traffic, a paid tier later on the tools t
 ## Pro on Firefox: the license key declaration (boss, 12-14-2026)
 - Mozilla requires add-ons to declare data they send; a license key is authenticationInfo. Pro-on Firefox builds declare it as optional (`required: ['none'], optional: ['authenticationInfo']`) and license.js `askToSendKey()` asks Firefox for consent on the Check key click before anything is sent. Pro-off builds stay `required: ['none']`, so free users see no data prompt. The "requires payment" box stays unticked unless a reviewer asks: every add-on works free.
 - Turning Pro on is one boss-guided crew row after "Polar verified" on hq issue 15, then Part B of ops/owner-upload.md.
+
+## Install lines at the moment of use (boss, 12-16-2026, from the CEO's 12-16 replan)
+- Why: store search ranks by users, so 0-user listings get found only from our own pages (growth, 12-16). The best moment is right after a visitor gets a result.
+- What: src/lib/storeline.ts adds one line to the result panel after a save, only in desktop Firefox (Firefox Add-ons link) or desktop Chrome (Chrome Web Store link), only for a listing that is public. HEIC tools link HEIC to JPG; /remove-exif-data/ links Photo Info once Mozilla makes it public; /webp-to-png/, /webp-to-jpg/ and /avif-to-png/ link the image saver. No popups, nothing above the drop zone.
+- Photo Info is Firefox only while the Chrome account is at 2 of 2 slots (CEO, 12-15). New listing ideas go to Firefox first.
