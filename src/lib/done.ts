@@ -1,6 +1,7 @@
 // The panel that appears after a save: what was saved, a way to save it again, and the next step.
 import { nextTools } from './route';
 import { handOff } from './handoff';
+import { storeLine } from './storeline';
 
 export function showDone(o: {
   el: HTMLElement;
@@ -33,6 +34,15 @@ export function showDone(o: {
   }
   if (o.reset) row.append(btn('Start over', 'link', () => { o.el.hidden = true; o.reset!(); }));
   o.el.append(p, row);
+  const ext = storeLine(o.slug, navigator.userAgent);
+  if (ext) {
+    const e = document.createElement('p');
+    e.className = 'done-ext';
+    const a = document.createElement('a');
+    a.href = ext.href; a.textContent = ext.link; a.rel = 'noopener';
+    e.append(`${ext.text} `, a, '.');
+    o.el.append(e);
+  }
   o.el.hidden = false;
 }
 

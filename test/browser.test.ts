@@ -193,8 +193,9 @@ describe.skipIf(!ready)('real browser', () => {
     await new Promise((r) => server?.close(r));
   });
 
-  async function openWith(slug: string, files: string[]): Promise<{ page: Page; errors: string[] }> {
+  async function openWith(slug: string, files: string[], ua?: string): Promise<{ page: Page; errors: string[] }> {
     const page = await browser.newPage();
+    if (ua) await page.setUserAgent(ua);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => {
@@ -663,6 +664,31 @@ describe.skipIf(!ready)('real browser', () => {
     },
     60000,
   );
+
+  for (const [name, ua, want] of [
+    ['Firefox', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0', 'addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/'],
+    ['Chrome', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'chromewebstore.google.com/detail/eaopmonhchjgpacgfnpdldjmdniheegl'],
+    ['Edge', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0', ''],
+  ] as const) {
+    test(
+      `/heic-to-jpg/ install line after a conversion in ${name}`,
+      async () => {
+        const { page, errors } = await openWith('/heic-to-jpg/', [resolve('test/fixtures/sample.heic')], ua);
+        try {
+          await page.waitForFunction(() => !(document.getElementById('go') as HTMLButtonElement | null)?.disabled, { timeout: 20000 });
+          expect(await page.$('#done .done-ext')).toBe(null);
+          await clickRun(page, 'Save');
+          const href = await page.evaluate(() => document.querySelector<HTMLAnchorElement>('#done .done-ext a')?.href ?? '');
+          if (want) expect(href).toContain(want);
+          else expect(href).toBe('');
+          expect(errors).toEqual([]);
+        } finally {
+          await page.close();
+        }
+      },
+      60000,
+    );
+  }
 
   test(
     '/remove-exif-data/ saves a copy without the EXIF block',
