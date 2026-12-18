@@ -2,3 +2,4 @@
 - If FF-PI is newly public, do `## Store links` that run before anything else; otherwise touch nothing on the site
 - CH-HEIC shows its first user (1); watch the image saver listings for 5 users, which unlocks the B2 rating line
 - Rows 12 and 13 repeat Store watch and Idle check; row 14 adds the week summary for the boss
+- If hq 15 says Polar verified, ask the boss for the Pro-on steps before anything else in the row
