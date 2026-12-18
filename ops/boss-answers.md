@@ -878,3 +878,23 @@ Next, finish row 8 as written. If rows 5 to 7 are all DONE, add `Photo Info kit 
 - Don't run Store watch again this run, then stop.
 
 Don't ask me anything else this run unless a test fails twice with the same error.
+
+## 2026-12-18T02:49:48Z
+
+**Q:** Store watch 12-17-2026 evening: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** Here's the store check for 12-17 evening. I checked each listing myself just now.
+
+1. In your log, write this line exactly:
+   `Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (linked, 1 user), FF-PI not public (404)`
+
+2. Photo Info is still not public on Firefox (Mozilla's API returns 404). So do not do `## Store links` this run. Do not touch `src/lib/storeline.ts`, the Photo Info page or the guides. Don't add Photo Info to the site anywhere until a later check says it's public.
+
+3. Skip backlog item B2 (the rating line). Neither image saver listing has 5 or more users.
+
+4. Finish your row:
+   - Run `npm run build`, then `npm test`. Done means 614 tests pass (615 if row 10's `IS` commit is already in), none skipped, `thin: 0`, and six zip lines print `Pro off`.
+   - Add a log entry of 4 lines or fewer at the top of `ops/log.md`: "12-17-2026 evening, row 9", the Stores line above, the test count, `thin:`, and yesterday's visitors from `ops/metrics.csv` (leave it blank if not written yet).
+   - Commit only `ops/log.md`, by path. Then add `DONE <hash>` to row 9 in `ops/week-plan.md` and stop.
+
+5. Don't ask me anything else this run unless a test fails twice with the same error. Pro stays off.

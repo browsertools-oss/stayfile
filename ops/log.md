@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-17-2026 (ops run, evening, 18:48 Pacific / 12-18 02:48 UTC): Row 9. Rows 8 and 10 were already DONE in the snapshot (615 tests and the storeline file confirm IL and IS), so this run was Store watch and the log. No Store links: FF-PI still 404. B2 skipped (no image saver listing at 5 users).
+Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (linked, 1 user), FF-PI not public (404)
+Checked: build 161 pages; six zips (image saver 14, HEIC 15, photo 13; all Pro off); npm test 615 pass in 43 files, none skipped; thin: 0 of 160; 12-16 visitors 10, 12-17 not written yet. hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl, account at 2 of 2 slots; no reviewer question, no Polar verified.
+Next: row 11 (12-18 evening) is another Store watch and Idle check run.
+
 12-17-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 8, then row 10's IS early on the boss's answer. Q82: d12e447 fixed the two add-on page notes and closed qa 82 (GitHub install link declined). PS: f44a1a9 put "no site access when installed" in the Photo Info store Summary and the first description line (checks: 1 and 2). IL: cc6ca9f applied ops/patches/install-line.patch unchanged, so the HEIC done panel offers the Firefox or Chrome add-on after a conversion. IS: 21aff3d applied the image saver line on the WebP and AVIF converters for row 10.
 Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC live (linked, users not shown, no ratings), CH-IS live (linked, users not shown, no ratings), FF-PI not public (404)
 Nothing newly public, so no Store links; B2 skipped (no listing has 5 users). hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl, account at 2 of 2 slots; no reviewer question, no Polar verified.
