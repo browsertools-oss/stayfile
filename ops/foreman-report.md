@@ -1,9 +1,9 @@
-# Foreman report 12-17-2026
+# Foreman report 12-18-2026
 
-Runs: the last six daily-agent runs (12-14 to 12-16, morning and evening) all finished successfully in 33 to 35 minutes, none timed out. Last run 12-16 evening shipped R1 (e8ed06a, Firefox HEIC rate link) and the Store watch note. No run has happened since the boss's 12-16 replan (Weekly plan 22c6694).
+Runs: the last two daily-agent runs (12-17 morning 7m, 12-17 evening 2m48s) finished successfully; earlier runs took 33 to 35 minutes. The short runs fit the work: the morning run did rows 8 and 10's IS early (d12e447 Q82, f44a1a9 PS, cc6ca9f IL, 21aff3d IS), the evening run was Store watch plus the log (1de6f06). No failures, no discards.
 
-Checked: row 6 and 7 DONE hashes (9e823e4, 1605105, e8ed06a) exist, and maybeRate is in extension-heic/convert.js. `git apply --check` passes for install-line.patch; image-saver-line.patch fails only because it needs IL first, as the plan says. qa 82 is open and its fixes are not yet in the code (the old description text is still there).
+Checked: all four commits exist and touch the files the plan names; the Photo Info store text check prints 1; storeline.ts and its test are in; the log says 615 tests, none skipped, thin: 0. qa 82 was closed on 12-17. Stores: 0 users on the Firefox listings, CH-HEIC 1 user, Photo Info still not public.
 
-Plan changes: moved the Q82 fixes to the top of row 8 (today's morning) so qa 82 gets closed today; row 9 now only catches up. No DONE flags removed, no guardrail added (no repeated mistakes seen).
+Plan changes: qa 85 (two minor install-line notes) is put first in today's morning row 10 with exact edits: clearer link text ("add the extension to Chrome") and the unused `page` field removed. qa 85 stays open until it is in the code. No DONE flags removed; no guardrail added (no repeated mistakes).
 
-Needs the boss: nothing.
+Needs the boss: nothing. Note: the crew is mostly idle after the plan's work (rows 11 to 14 are only Store watch and Idle check), as the plan intends.
