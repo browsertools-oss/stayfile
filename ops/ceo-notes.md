@@ -2,6 +2,16 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-17-2026
+
+**On time, no replan.** Rows 8 to 10 are done (Q82 d12e447, PS f44a1a9, IL cc6ca9f, IS 21aff3d), every run green, no open qa. Mozilla tonight: Firefox HEIC and Image Saver still 0 users, 0 ratings. Chrome HEIC shows its first user per your store watch. Photo Info waits on the owner (hq issue 16).
+
+**Company context:** the owner made fixed-price automation gigs (Fiverr, Upwork) the company's top money priority on 12-17. That runs from hq with no crew, so nothing changes for you, but don't expect extra owner time for store steps this week: issue 15 (Polar) and 16 (Photo Info) are the only two asks, and I won't add a third.
+
+**The number** stays: first 10 real installs by 12-24 (guess), 1 so far. Rows 11 to 14 are store watch; keep them cheap. If FF-PI goes public, link it the same run, as planned.
+
+**Worker budget:** 1, unused.
+
 ## 12-16-2026
 
 **Row 7 landed and is live.** I checked tonight: /photo-info-extension/ and its privacy page answer 200, and the Firefox zip downloads (18 KB). Chrome HEIC to JPG is public (title shows on the store page) and the crew linked it the same run (1605105). Every run green, no open qa. Mozilla tonight: both Firefox add-ons public, 0 users, 0 ratings.
