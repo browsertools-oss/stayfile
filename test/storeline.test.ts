@@ -30,8 +30,8 @@ describe('storeLine', () => {
   test('the three HEIC tools link the HEIC listing for the browser in use', () => {
     for (const slug of ['heic-to-jpg', 'heic-to-png', 'heic-to-pdf']) {
       expect(PAGES.some((p) => p.slug === slug)).toBe(true);
-      expect(storeLine(slug, FF)).toMatchObject({ href: HEIC_FF, link: 'add it to Firefox' });
-      expect(storeLine(slug, CHROME)).toMatchObject({ href: HEIC_CH, link: 'add it to Chrome' });
+      expect(storeLine(slug, FF)).toMatchObject({ href: HEIC_FF, link: 'add the extension to Firefox' });
+      expect(storeLine(slug, CHROME)).toMatchObject({ href: HEIC_CH, link: 'add the extension to Chrome' });
       for (const ua of [EDGE, SAFARI, FF_ANDROID, CHROME_ANDROID]) expect(storeLine(slug, ua)).toBe(null);
     }
   });

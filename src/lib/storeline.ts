@@ -11,12 +11,11 @@ export function browserOf(ua: string): Browser {
   return null;
 }
 
-type Listing = { text: string; label: string; page: string; firefox: string; chrome: string };
+type Listing = { text: string; label: string; firefox: string; chrome: string };
 
 const HEIC: Listing = {
   text: 'Converting iPhone photos often? The Stayfile HEIC to JPG extension does this offline from the toolbar:',
-  label: 'add it to',
-  page: '/heic-to-jpg-extension/',
+  label: 'add the extension to',
   firefox: 'https://addons.mozilla.org/firefox/addon/stayfile-heic-to-jpg/',
   chrome: 'https://chromewebstore.google.com/detail/eaopmonhchjgpacgfnpdldjmdniheegl'
 };
@@ -24,16 +23,14 @@ const HEIC: Listing = {
 // Photo Info: set firefox to its listing URL only the day the boss confirms it is public.
 const PHOTO_INFO: Listing = {
   text: 'Check photos on web pages too: the Stayfile Photo Info add-on shows the date, camera and location from the right-click menu:',
-  label: 'add it to',
-  page: '/photo-info-extension/',
+  label: 'add the extension to',
   firefox: '',
   chrome: ''
 };
 
 const IMAGE_SAVER: Listing = {
   text: 'Saving pictures from web pages often? The Stayfile Image Saver extension saves any image as PNG or JPG from the right-click menu:',
-  label: 'add it to',
-  page: '/image-saver/',
+  label: 'add the extension to',
   firefox: 'https://addons.mozilla.org/firefox/addon/stayfile-image-saver/',
   chrome: 'https://chromewebstore.google.com/detail/save-image-as-png-jpg-or/dpjnndohimbmgoigicnkfbjbcamoaacg'
 };
