@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-18-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 10. Q85: 0418639 changed the install line link text to "add the extension to" and removed the unused `page` field from src/lib/storeline.ts and test/storeline.test.ts. IS was already DONE in the snapshot (21aff3d).
+Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (linked, 1 user), FF-PI not public (404)
+No Store links: FF-PI still 404. B2 skipped (no image saver listing at 5 users). hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl, account at 2 of 2 slots; no reviewer question, no Polar verified. Checked: build 161 pages; six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; 12-17 visitors not written yet. Next: row 11 (12-18 evening) is Store watch and Idle check.
+
 12-17-2026 (ops run, evening, 18:48 Pacific / 12-18 02:48 UTC): Row 9. Rows 8 and 10 were already DONE in the snapshot (615 tests and the storeline file confirm IL and IS), so this run was Store watch and the log. No Store links: FF-PI still 404. B2 skipped (no image saver listing at 5 users).
 Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (linked, 1 user), FF-PI not public (404)
 Checked: build 161 pages; six zips (image saver 14, HEIC 15, photo 13; all Pro off); npm test 615 pass in 43 files, none skipped; thin: 0 of 160; 12-16 visitors 10, 12-17 not written yet. hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl, account at 2 of 2 slots; no reviewer question, no Polar verified.
