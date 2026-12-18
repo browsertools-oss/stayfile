@@ -1,4 +1,4 @@
-- Row 9 (12-17 evening): rows above are DONE, so take row 10's remaining Store watch and log; 615 tests, none skipped, `thin: 0`
-- Store watch asks the one boss question and reads hq 15; if FF-PI is newly public, do `## Store links` that run before anything else
-- Rows 11 to 13 are Store watch and Idle check only; row 14 adds the week summary for the boss
-- Install lines are now live after every HEIC, WebP and AVIF conversion in desktop Firefox and Chrome once deployed; watch the first store user counts
+- Row 11 (12-18 evening): `## Store watch` (one boss question, one hq 15 read) then `## Idle check`; 615 tests, none skipped, `thin: 0`
+- If FF-PI is newly public, do `## Store links` that run before anything else; otherwise touch nothing on the site
+- CH-HEIC shows its first user (1); watch the image saver listings for 5 users, which unlocks the B2 rating line
+- Rows 12 and 13 repeat Store watch and Idle check; row 14 adds the week summary for the boss
