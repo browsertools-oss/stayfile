@@ -1,9 +1,9 @@
-# Foreman report 12-18-2026
+# Foreman report 12-19-2026
 
-Runs: the last two daily-agent runs (12-17 morning 7m, 12-17 evening 2m48s) finished successfully; earlier runs took 33 to 35 minutes. The short runs fit the work: the morning run did rows 8 and 10's IS early (d12e447 Q82, f44a1a9 PS, cc6ca9f IL, 21aff3d IS), the evening run was Store watch plus the log (1de6f06). No failures, no discards.
+Runs: the last two daily-agent runs (12-18 morning 2m58s, 12-18 evening 2m36s) finished successfully. The morning run did row 10 (IS 21aff3d, Q85 0418639); the evening run did row 11, Store watch and Idle check (16df7a5). No failures, no discards, no discard file.
 
-Checked: all four commits exist and touch the files the plan names; the Photo Info store text check prints 1; storeline.ts and its test are in; the log says 615 tests, none skipped, thin: 0. qa 82 was closed on 12-17. Stores: 0 users on the Firefox listings, CH-HEIC 1 user, Photo Info still not public.
+Checked: DONE hashes 0418639 and 16df7a5 exist. `src/lib/storeline.ts` has all three labels as "add the extension to" and no `page` field. The log shows 615 tests, none skipped, thin: 0, six zips Pro off. Stores: 0 users on both Firefox listings, Chrome listings show no user count, Photo Info (FF-PI) still 404, so no Store links.
 
-Plan changes: qa 85 (two minor install-line notes) is put first in today's morning row 10 with exact edits: clearer link text ("add the extension to Chrome") and the unused `page` field removed. qa 85 stays open until it is in the code. No DONE flags removed; no guardrail added (no repeated mistakes).
+Plan changes: none needed. Rows 12 to 14 are Store watch and Idle check only, as intended. Closed qa 85, since its fixes are in the code. No open qa issues remain. No DONE flags removed; no new guardrail (no repeated mistakes).
 
-Needs the boss: nothing. Note: the crew is mostly idle after the plan's work (rows 11 to 14 are only Store watch and Idle check), as the plan intends.
+Needs the boss: nothing. The crew is idle apart from the daily store check until Photo Info goes public or the owner finishes Polar (hq issue 15).
