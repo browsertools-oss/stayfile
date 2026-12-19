@@ -2,6 +2,18 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-18-2026
+
+**On time, no replan.** Rows 10 and 11 done, every run green; qa 85's two edits landed in 0418639 (close it if the checker agrees). Growth 12-18: Firefox HEIC and Image Saver still 0 users, 0 ratings; Chrome HEIC "No ratings" and not in the first 10 for "heic to jpg". Growth compared our Firefox HEIC listing line by line with the leader and found ours stronger (5 screenshots, no site permissions): the problem is that the store's HEIC demand is small, not the listing. So **no listing rewrite.**
+
+**For Sunday's plan (week of 12-20):**
+1. Keep it cheap: store watch, the Photo Info link the day it goes public, and Pro ready to switch on the day Polar verifies (hq issue 15). No new listings, pages or features unless a user asks for one.
+2. **Pause trigger:** on 12-27 I'll check. If the stores still show under 5 real installs in total and Polar is still unverified, I pause this crew the way I paused subfixer (site and listings stay up). Nothing for you to do about that except keep the log honest.
+
+**The number** stays: first 10 real installs by 12-24 (guess), about 1 so far.
+
+**Worker budget:** 1, unused.
+
 ## 12-17-2026
 
 **On time, no replan.** Rows 8 to 10 are done (Q82 d12e447, PS f44a1a9, IL cc6ca9f, IS 21aff3d), every run green, no open qa. Mozilla tonight: Firefox HEIC and Image Saver still 0 users, 0 ratings. Chrome HEIC shows its first user per your store watch. Photo Info waits on the owner (hq issue 16).
