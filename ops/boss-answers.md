@@ -918,3 +918,24 @@ What to do next:
 5. **Commit only that file.** Run `git add ops/log.md` and commit. Then add `DONE <hash>` at the end of row 10. Stop.
 
 If a test fails, rerun it once. If it fails twice with the same error, ask me with the error text. Don't ask me anything else this run.
+
+## 2026-12-19T02:49:14Z
+
+**Q:** Store watch 12-18 evening: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** I checked all five listings just now (12-19).
+
+1. Put this line in your log, exactly as written:
+`Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-HEIC live (linked, users not shown, no ratings), CH-IS live (linked, users not shown, no ratings), FF-PI not public (404)`
+
+2. FF-PI still returns 404 from Mozilla's API, so it is not public. Do not do `## Store links`. Do not edit `src/lib/storeline.ts` or any page that would link Photo Info.
+
+3. Do not do backlog B2 (the rating line). Neither image saver listing shows 5 or more users.
+
+4. Finish row 11 with `## Idle check`:
+   - Run `npm run build`, then `npm test`. Done means 615 tests pass, none are skipped, the output shows `thin: 0`, and six extension zip lines print `Pro off`.
+   - Write a log entry of 4 lines or fewer at the top of `ops/log.md`. Include the date and run, row 11, the Stores line above, the test count, `thin: 0`, and yesterday's visitors from `ops/metrics.csv`.
+   - Commit only that file with `git add ops/log.md`.
+   - Add `DONE <hash>` to row 11 in `ops/week-plan.md`, then stop.
+
+Don't ask me anything else this run unless a test fails twice with the same error. Every row through 11 is done, so after row 11 there is no other work. Don't start row 12 early.
