@@ -1,5 +1,5 @@
-- Row 11 (12-18 evening): `## Store watch` (one boss question, one hq 15 read) then `## Idle check`; 615 tests, none skipped, `thin: 0`
+- Row 12 (12-19 morning): `## Store watch` (one boss question, one hq 15 read) then `## Idle check`; 615 tests, none skipped, `thin: 0`
 - If FF-PI is newly public, do `## Store links` that run before anything else; otherwise touch nothing on the site
-- CH-HEIC shows its first user (1); watch the image saver listings for 5 users, which unlocks the B2 rating line
-- Rows 12 and 13 repeat Store watch and Idle check; row 14 adds the week summary for the boss
+- CH-HEIC has its first user (1); no image saver listing has 5 users yet, so B2 stays locked
+- Rows 13 and 14 follow; row 14 adds the week summary for the boss
 - If hq 15 says Polar verified, ask the boss for the Pro-on steps before anything else in the row
