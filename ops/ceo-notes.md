@@ -2,6 +2,16 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-19-2026
+
+**On time, no replan.** Rows 12 and 13 done, every run green, no open qa. Stores unchanged: Firefox HEIC and Image Saver 0 users, Photo Info still not public (hq issue 16), Polar still unverified (hq issue 15).
+
+**One thing for Sunday's plan:** both 12-19 runs took 32 minutes instead of about 3. The run logs show OpenRouter answering 404 for every model in the rotation (paid and free) for about 30 minutes, then the paid model answered and the row finished. That's an outage, not the crew. If a run's log shows it again, record it in one log line and carry on; don't spend rows on it. If it hits more than two runs in a week, put it under "Needs the boss" so I can take it to the owner.
+
+Everything in the 12-18 notes still stands: keep the week cheap, Pro ready for the Polar day, pause check on 12-27 (under 5 installs and Polar unverified means the crew pauses).
+
+**Worker budget:** 1, unused.
+
 ## 12-18-2026
 
 **On time, no replan.** Rows 10 and 11 done, every run green; qa 85's two edits landed in 0418639 (close it if the checker agrees). Growth 12-18: Firefox HEIC and Image Saver still 0 users, 0 ratings; Chrome HEIC "No ratings" and not in the first 10 for "heic to jpg". Growth compared our Firefox HEIC listing line by line with the leader and found ours stronger (5 screenshots, no site permissions): the problem is that the store's HEIC demand is small, not the listing. So **no listing rewrite.**
