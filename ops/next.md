@@ -1,4 +1,4 @@
-- Row 13 (12-19 evening): `## Store watch` (one boss question, one hq 15 read) then `## Idle check`; 615 tests, none skipped, `thin: 0`
+- Row 14 (12-20 morning): `## Store watch` (one boss question, one hq 15 read), `## Idle check`, then the week summary in the log: row hashes, test count, `thin:`, each listing's user count, and the 12-14 to 12-19 visitor rows
 - FF-PI is still not public (404), so no Store links yet; B2 stays locked until an image saver listing shows 5 users
-- Row 14 (12-20 morning) adds the week summary in the log: row hashes, test count, `thin:`, each listing's user count, and the 12-14 to 12-19 visitor rows
+- Install total is about 1 against the CEO's target of 10 by 12-24; the morning summary should state that number plainly
 - If hq 15 says Polar verified, ask the boss for the Pro-on steps before anything else in the row; a reviewer question comes first
