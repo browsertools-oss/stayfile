@@ -1,4 +1,5 @@
-- Row 14 (12-20 morning): `## Store watch` (one boss question, one hq 15 read), `## Idle check`, then the week summary in the log: row hashes, test count, `thin:`, each listing's user count, and the 12-14 to 12-19 visitor rows
-- FF-PI is still not public (404), so no Store links yet; B2 stays locked until an image saver listing shows 5 users
-- Install total is about 1 against the CEO's target of 10 by 12-24; the morning summary should state that number plainly
-- If hq 15 says Polar verified, ask the boss for the Pro-on steps before anything else in the row; a reviewer question comes first
+- Row 0 (12-20 morning): `## Morning check` from the new week plan, then last week's summary (row hashes 8 to 13, test count, `thin:`, each listing's user count, the 12-14 to 12-19 visitor rows)
+- New this week: every run ends with `git apply --check ops/patches/pro-on.patch` and logs `pro-on: applies`; never apply it unless the boss says yes to "Polar verified"
+- Evening runs (`## Evening check`) read hq 15 and 16 only: no build, no test, no boss question unless the owner posted something dated 12-16-2026 or later
+- FF-PI is still 404 (boss checked 12-20 04:50 Pacific), so no Store links yet; the six anchors in `## Store links` were rechecked and match
+- Install total is about 1 against the CEO's 10 by 12-24; row 8 (12-24 morning) writes that number plainly

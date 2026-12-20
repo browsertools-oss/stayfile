@@ -93,3 +93,8 @@ Same model as SubFixer: free tools for traffic, a paid tier later on the tools t
 - Why: store search ranks by users, so 0-user listings get found only from our own pages (growth, 12-16). The best moment is right after a visitor gets a result.
 - What: src/lib/storeline.ts adds one line to the result panel after a save, only in desktop Firefox (Firefox Add-ons link) or desktop Chrome (Chrome Web Store link), only for a listing that is public. HEIC tools link HEIC to JPG; /remove-exif-data/ links Photo Info once Mozilla makes it public; /webp-to-png/, /webp-to-jpg/ and /avif-to-png/ link the image saver. No popups, nothing above the drop zone.
 - Photo Info is Firefox only while the Chrome account is at 2 of 2 slots (CEO, 12-15). New listing ideas go to Firefox first.
+
+## Pro day, ready in one run (boss, 12-20-2026)
+- ops/patches/pro-on.patch switches Pro on in all three add-ons: PRO_ENABLED true, versions 0.2.0, the tests that asserted Pro off now assert Pro on, a Pro section with the buy link on /image-saver/, /heic-to-jpg-extension/ and /photo-info-extension/, a License key section on their privacy pages, and the Photo Info Pro store block. Tested 12-20: 615 pass, none skipped, six zips Pro on, Firefox manifests declare optional authenticationInfo.
+- Applied only after "Polar verified" on hq issue 15 and the boss's yes. The crew checks every run that it still applies. Then Part B of ops/owner-upload.md (owner). Chrome Pro still waits for the trader switch.
+- Known tradeoff: the site shows Pro from that deploy, a few days before Mozilla approves the 0.2.0 versions.

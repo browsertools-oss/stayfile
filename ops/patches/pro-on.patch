@@ -1,0 +1,321 @@
+diff --git a/extension-heic/manifest.json b/extension-heic/manifest.json
+index f13b575..1663fac 100644
+--- a/extension-heic/manifest.json
++++ b/extension-heic/manifest.json
+@@ -2,7 +2,7 @@
+   "manifest_version": 3,
+   "name": "HEIC to JPG Converter: Stayfile",
+   "short_name": "Stayfile HEIC to JPG",
+-  "version": "0.1.0",
++  "version": "0.2.0",
+   "description": "Convert iPhone HEIC photos to JPG, PNG or WebP on your computer. No upload, no tracking, works offline.",
+   "homepage_url": "https://stayfile.app/heic-to-jpg-extension/",
+   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+diff --git a/extension-heic/pro.js b/extension-heic/pro.js
+index 888b64f..fce510c 100644
+--- a/extension-heic/pro.js
++++ b/extension-heic/pro.js
+@@ -1,4 +1,4 @@
+ // Pro switch for HEIC to JPG. One Stayfile Pro key ($4 once, Polar) unlocks Pro here and in the image saver.
+ // Off until Polar can take payments. Turning Pro on: set PRO_ENABLED to true and raise the version in manifest.json.
+ // scripts/build-heic-extension.mjs then adds license.js, photo-date.js and pro-ui.js to the zips.
+-export const PRO_ENABLED = false;
++export const PRO_ENABLED = true;
+diff --git a/extension-photo/STORE.md b/extension-photo/STORE.md
+index d56476f..022f1c4 100644
+--- a/extension-photo/STORE.md
++++ b/extension-photo/STORE.md
+@@ -104,3 +104,18 @@ Images:
+ - Store icon: extension-photo/icons/128.png
+ - Screenshots: extension-photo/store/screenshot-1.png to screenshot-3.png (1280x800), in that order
+ - Small promo tile: extension-photo/store/promo-440x280.png
++
++## Version 0.2.0 with Pro (paste when Pro ships)
++
++Used only on the Pro day (ops/owner-upload.md, Part B). The zip is dist/photo-info-extension/stayfile-photo-info-0.2.0-firefox.zip, 16 files.
++
++Description: add this block after the "What you get" list.
++
++```
++Pro, $4 once
++- Remove the location from many photos at once and save them as one zip, each copy without its location.
++- One Stayfile Pro key also unlocks Pro in the other Stayfile extensions.
++One photo at a time, the full info and both copies stay free.
++```
++
++Data collection: the Pro build declares authenticationInfo as optional. Firefox asks the user before the key is sent to Polar's key check, only when they press Check key.
+diff --git a/extension-photo/manifest.json b/extension-photo/manifest.json
+index 34cd886..b6b6f41 100644
+--- a/extension-photo/manifest.json
++++ b/extension-photo/manifest.json
+@@ -2,7 +2,7 @@
+   "manifest_version": 3,
+   "name": "Exif Info and Location Remover: Stayfile",
+   "short_name": "Stayfile Photo Info",
+-  "version": "0.1.0",
++  "version": "0.2.0",
+   "description": "See when and where a photo was taken, and save a copy without the location. On your computer: no upload, no tracking.",
+   "homepage_url": "https://stayfile.app/photo-info-extension/",
+   "permissions": ["contextMenus"],
+diff --git a/extension-photo/pro.js b/extension-photo/pro.js
+index 8e4f3c2..b3a7ef0 100644
+--- a/extension-photo/pro.js
++++ b/extension-photo/pro.js
+@@ -1,4 +1,4 @@
+ // Pro switch for Stayfile Photo Info. One Stayfile Pro key ($4 once, Polar) unlocks Pro in every Stayfile extension.
+ // Off until Polar can take payments. Turning Pro on: set PRO_ENABLED to true and raise the version in manifest.json.
+ // scripts/build-photo-extension.mjs then adds license.js, pro-ui.js and zip.js to the zips.
+-export const PRO_ENABLED = false;
++export const PRO_ENABLED = true;
+diff --git a/extension/manifest.json b/extension/manifest.json
+index 45ecf22..d310302 100644
+--- a/extension/manifest.json
++++ b/extension/manifest.json
+@@ -2,7 +2,7 @@
+   "manifest_version": 3,
+   "name": "Save Image as PNG, JPG or WebP: Stayfile",
+   "short_name": "Stayfile Image Saver",
+-  "version": "0.1.0",
++  "version": "0.2.0",
+   "description": "Right-click any image (WebP, AVIF and more) and save it as PNG, JPG or WebP. On your computer: no upload, no tracking.",
+   "homepage_url": "https://stayfile.app/image-saver/",
+   "permissions": ["contextMenus", "downloads"],
+diff --git a/extension/pro.js b/extension/pro.js
+index 4380592..69acdbb 100644
+--- a/extension/pro.js
++++ b/extension/pro.js
+@@ -1,7 +1,7 @@
+ // Pro switch for the Stayfile Image Saver. Our Polar org and $4 product exist (owner, 12-10-2026); Pro stays off until Polar can take payments.
+ // Turning Pro on: set PRO_ENABLED to true and raise the version in manifest.json. The key check is in license.js.
+ // scripts/build-extension.mjs then adds the Pro permissions, the Pro page and license.js to the zip.
+-export const PRO_ENABLED = false;
++export const PRO_ENABLED = true;
+ export const PRO_PERMISSIONS = ['scripting', 'storage'];
+ 
+ // Pro settings kept in chrome.storage.local. Defaults when nothing is saved yet.
+diff --git a/src/pages/heic-to-jpg-extension/index.astro b/src/pages/heic-to-jpg-extension/index.astro
+index ee6ed60..5bde374 100644
+--- a/src/pages/heic-to-jpg-extension/index.astro
++++ b/src/pages/heic-to-jpg-extension/index.astro
+@@ -18,6 +18,8 @@ import Base from '../../layouts/Base.astro';
+   <p>The file name is kept, so IMG_0042.HEIC becomes IMG_0042.jpg. If two files in one batch have the same name, the second one gets a -2 suffix instead of overwriting the first. Location and other photo data stored in the HEIC are not copied into the new file, so nothing about where the photo was taken travels with it. A Live Photo holds a still picture and a short video as separate parts; the extension converts the still and leaves the video part alone.</p>
+   <h2>Permissions</h2>
+   <p>None. The extension asks for no permissions when you install it and asks for none later. It does not read web pages, because it does not need to: your photos come to it through the page it opens. The HEIC decoder is compiled to WebAssembly, which is why the extension's content security policy allows WebAssembly to run.</p>
++  <h2>Pro</h2>
++  <p>Pro costs $4 once and adds three things for big batches: shrink every photo to a set longest side, name each file by the date it was taken, and keep the date taken inside JPG copies. The location is never copied. The same key unlocks Pro in the other Stayfile extensions. Converting single photos and whole batches stays free. <a href="https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH">Buy Stayfile Pro</a>, then enter the key in the Pro section of the converter page.</p>
+   <h2>What it does not do</h2>
+   <p>It does not upload your photos. There is no analytics, no account and no ads in it, and it loads no code from the internet. The <a href="/heic-to-jpg-extension/privacy/">privacy page</a> lists exactly what it handles, which is only the files you drop or pick.</p>
+   <h2>Source code</h2>
+diff --git a/src/pages/heic-to-jpg-extension/privacy/index.astro b/src/pages/heic-to-jpg-extension/privacy/index.astro
+index 59aa0b7..447ff19 100644
+--- a/src/pages/heic-to-jpg-extension/privacy/index.astro
++++ b/src/pages/heic-to-jpg-extension/privacy/index.astro
+@@ -3,15 +3,17 @@ import Base from '../../../layouts/Base.astro';
+ ---
+ <Base title="HEIC to JPG extension privacy policy" description="What the Stayfile HEIC to JPG extension does with your data: it converts photos on your computer and collects nothing." path="/heic-to-jpg-extension/privacy/">
+   <h1>HEIC to JPG extension privacy policy</h1>
+-  <p>Last updated 5 December 2026.</p>
++  <p>Last updated 20 December 2026.</p>
+   <h2>What the extension handles</h2>
+   <p>It handles only the files you drop on its page or pick with its file button, and only while it converts them. A photo is read from your disk into the memory of the open tab, converted there, and offered back to you as a download. Nothing is written to disk except the new file when you click to save it. Close the tab and everything held in memory is gone.</p>
+   <h2>What it collects</h2>
+   <p>Nothing. There is no analytics, no cookies, no account and no storage of your files or the pages you visit. Nothing is sent to Stayfile or to anyone else. The extension has no server side and no sign-in.</p>
+   <h2>Network requests</h2>
+-  <p>It makes none. The HEIC decoder is inside the package you install, so no code and no data is fetched from the internet, and the extension works with the connection off. The only links on its page open this website or the source repository on GitHub, and only when you click them.</p>
++  <p>Without Pro it makes none. The HEIC decoder is inside the package you install, so no code and no data is fetched from the internet, and the extension works with the connection off. The only links on its page open this website or the source repository on GitHub, and only when you click them.</p>
+   <h2>Permissions</h2>
+   <p>None. The extension asks for no permissions at install and asks for none later, because it does not read web pages or any other tab. The toolbar button opens the converter page with a standard browser call that needs no permission.</p>
++  <h2>License key</h2>
++  <p>If you buy Pro, the extension sends your license key and our organization ID to Polar, the payment provider, when you press Check key, to confirm the key and register this install. In Firefox it asks your permission first. Nothing else is sent: no photos, no file names, no browsing history. The key is kept in the extension's own storage on your computer.</p>
+   <h2>The website</h2>
+   <p>The extension is separate from the stayfile.app website. It shows no ads, loads no page from the site and shares nothing with it. The site's own <a href="/privacy/">privacy policy</a> covers the pages you visit in a normal browser tab.</p>
+   <h2>What is not saved</h2>
+diff --git a/src/pages/image-saver/index.astro b/src/pages/image-saver/index.astro
+index 7f2ffcc..1b69b06 100644
+--- a/src/pages/image-saver/index.astro
++++ b/src/pages/image-saver/index.astro
+@@ -17,8 +17,10 @@ import Base from '../../layouts/Base.astro';
+   <h2>What it reads and saves</h2>
+   <p>It reads the images your browser can show: WebP, AVIF, PNG, JPG, GIF and BMP. It writes PNG, JPG or WebP. An animated GIF or WebP is saved as its first frame. JPG has no transparency, so transparent areas turn white; PNG and WebP keep them. The file keeps the original name with the new extension, so photo.webp becomes photo.png.</p>
+   <p>For files already on your computer, use the <a href="/webp-to-png/">WebP to PNG</a>, <a href="/avif-to-png/">AVIF to PNG</a>, <a href="/webp-to-jpg/">WebP to JPG</a> or <a href="/convert-image/">image converter</a> pages.</p>
++  <h2>Pro</h2>
++  <p>Pro costs $4 once and adds Save every image on this page: right-click an empty part of a page and every picture on it is converted to the format you pick and saved as one zip. A size filter leaves out icons and spacers. Single images stay free. The same key unlocks Pro in the other Stayfile extensions. <a href="https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH">Buy Stayfile Pro</a>, then enter the key from the Pro link in the extension's toolbar window.</p>
+   <h2>What it does not do</h2>
+-  <p>It does not upload your images. There is no analytics, no account and no ads in the extension, and it loads no code from the internet: everything it runs is in the package you install. The <a href="/image-saver/privacy/">privacy page</a> lists what it touches and what it collects, which is nothing.</p>
++  <p>It does not upload your images. There is no analytics, no account and no ads in the extension, and it loads no code from the internet: everything it runs is in the package you install. The <a href="/image-saver/privacy/">privacy page</a> lists what it touches and what it collects, which is nothing. With Pro, the license key is checked with the payment provider.</p>
+   <p>For iPhone photos already on your computer, the <a href="/heic-to-jpg-extension/">HEIC to JPG extension</a> converts HEIC files the same way, on your computer.</p>
+   <h2>Source code</h2>
+   <p>The full source is on GitHub at <a href="https://github.com/browsertools-oss/stayfile/tree/main/extension">github.com/browsertools-oss/stayfile/tree/main/extension</a>. The tests load the extension in Chrome, convert a WebP to PNG and save a real PNG through Chrome's downloads API, so the save path is checked, not only the conversion. The Firefox zip is also checked with Mozilla's add-on linter in the tests.</p>
+diff --git a/src/pages/image-saver/privacy/index.astro b/src/pages/image-saver/privacy/index.astro
+index ee4cf3d..a4b31f4 100644
+--- a/src/pages/image-saver/privacy/index.astro
++++ b/src/pages/image-saver/privacy/index.astro
+@@ -3,20 +3,24 @@ import Base from '../../../layouts/Base.astro';
+ ---
+ <Base title="Image Saver privacy policy" description="What the Stayfile Image Saver Chrome extension does with your data: it collects none and converts images on your computer." path="/image-saver/privacy/">
+   <h1>Stayfile Image Saver privacy policy</h1>
+-  <p>Last updated 4 December 2026.</p>
++  <p>Last updated 20 December 2026.</p>
+   <h2>What the extension handles</h2>
+   <p>When you pick Save image as, the extension reads the address of the image you right-clicked and the image itself. Both are held in Chrome's memory only while the picture is converted, then the new file is handed to Chrome's downloads. Nothing is kept after the save.</p>
+   <p>The address is used to name the new file and to fetch its bytes. The extension does not read the page's text, links, forms or history, and it works only on the image you right-clicked, not on other pictures on the page.</p>
+   <h2>What it collects</h2>
+   <p>Nothing. There is no analytics, no account, no cookies and no storage of your files or the pages you visit. Nothing is sent to Stayfile or to anyone else.</p>
+   <h2>Network requests</h2>
+-  <p>The only request is Chrome loading the image you clicked, from the site that already shows it. The extension sends nothing anywhere, and it loads no code from the internet; everything it runs is in the package you install. If the image's server blocks other programs from reading its pictures, the save fails and a help page opens with a link to the image converter on stayfile.app.</p>
++  <p>The only request is Chrome loading the image you clicked, from the site that already shows it. Apart from the Pro license key check below, the extension sends nothing anywhere, and it loads no code from the internet; everything it runs is in the package you install. If the image's server blocks other programs from reading its pictures, the save fails and a help page opens with a link to the image converter on stayfile.app.</p>
+   <h2>Permissions</h2>
+   <ul>
+     <li>Context menus: adds Save image as to the right-click menu on images.</li>
+     <li>Downloads: saves the converted file to your Downloads folder.</li>
+     <li>Access to site data: asked the first time you pick a format, so the extension can read the image you clicked when it sits on another server than the page. You can remove it at any time in Chrome's extension settings.</li>
+   </ul>
++  <h2>License key</h2>
++  <p>If you buy Pro, the extension sends your license key and our organization ID to Polar, the payment provider, when you press Check key, to confirm the key and register this install. In Firefox it asks your permission first. Nothing else is sent: no images, no page addresses, no browsing history. The key is kept in the extension's own storage on your computer.</p>
++  <h2>Pro permissions</h2>
++  <p>Pro adds two permissions that show no warning at install. Scripting runs one small function in a tab, only after you pick Save every image on this page, to list the addresses of that page's images; it reads nothing else and changes nothing. Storage keeps the license key and the two Pro settings, the format and the smallest image size, on your computer.</p>
+   <h2>The website</h2>
+   <p>The stayfile.app site shows ads through Google AdSense and its own policy is the <a href="/privacy/">site privacy page</a>. The extension shows no ads and has no connection to the site's ad code.</p>
+   <h2>Changes and contact</h2>
+diff --git a/src/pages/photo-info-extension/index.astro b/src/pages/photo-info-extension/index.astro
+index dfeac58..05958fc 100644
+--- a/src/pages/photo-info-extension/index.astro
++++ b/src/pages/photo-info-extension/index.astro
+@@ -26,6 +26,8 @@ import Base from '../../layouts/Base.astro';
+   <p>Many sites remove photo details when they publish an image, so "Not recorded" is a common answer for pictures on web pages. Photos straight from a phone or camera usually keep them. The guide on <a href="/guides/check-photo-metadata/">how to check a photo's metadata</a> covers the same details for files on this site.</p>
+   <h2>Permissions and privacy</h2>
+   <p>The extension adds one item to the right-click menu of images. It has no access to any site when you install it. The first time you use it on an image from a site, the browser asks whether it may read images from that one site. You can say no and open the saved file from your computer instead. It collects nothing: no analytics, no account. The <a href="/photo-info-extension/privacy/">privacy policy</a> lists everything it handles.</p>
++  <h2>Pro</h2>
++  <p>Pro costs $4 once and removes the location from many photos at once: pick a folder's worth of photos and get them back as one zip, each copy without its location. The same key unlocks Pro in the other Stayfile extensions. One photo at a time, the full info and both copies stay free. <a href="https://buy.polar.sh/polar_cl_ZQlnHSYKgEAdookHmn0KxEOxTlurKOP9ewrBR3B8krH">Buy Stayfile Pro</a>, then enter the key in the Pro section of the extension's page.</p>
+   <h2>The same code as this site</h2>
+   <p>The extension reads photos with the same code as the <a href="/remove-exif-data/">Remove photo data</a> page. The extension also works on an image you right-click on a web page, and it needs no connection for photos on your computer. The <a href="/guides/remove-location-from-photo/">guide to removing a photo's location</a> walks through the steps for a file on your computer.</p>
+   <h2>Open source</h2>
+diff --git a/src/pages/photo-info-extension/privacy/index.astro b/src/pages/photo-info-extension/privacy/index.astro
+index 3c29be8..72eb22b 100644
+--- a/src/pages/photo-info-extension/privacy/index.astro
++++ b/src/pages/photo-info-extension/privacy/index.astro
+@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
+ ---
+ <Base title="Photo Info extension privacy policy" description="What the Stayfile Photo Info extension does with your data: it reads photos on your computer and collects nothing." path="/photo-info-extension/privacy/">
+   <h1>Photo Info extension privacy policy</h1>
+-  <p>Last updated 16 December 2026.</p>
++  <p>Last updated 20 December 2026.</p>
+   <h2>What the extension handles</h2>
+   <p>It handles only the photo you open on its page or the image you right-click, and only while its page is open. The photo is read into the memory of that tab. The copies are made there and offered to you as downloads. Close the tab and it is gone. The copies keep the original picture data, so making one does not re-encode the photo.</p>
+   <h2>What it collects</h2>
+@@ -12,6 +12,8 @@ import Base from '../../../layouts/Base.astro';
+   <p>When you right-click an image and allow its site, the extension downloads that one image from the site it is on. That is the same request your browser made to show the image. Only that image is downloaded. The extension does not run on pages in the background and does not read any other page. Photos you open from your computer cause no request at all. No code is loaded from the internet: everything the extension needs is in the package you install. If the image cannot be downloaded, the page says so and asks you to save it and open it from your computer instead.</p>
+   <h2>Permissions</h2>
+   <p>It adds one item to the right-click menu of images. It has access to an image's site only when you allow it, one site at a time. No site access is granted when you install it. You can remove that access at any time in the browser's add-on or extension settings. If you say no to the request, you can still save the image and open it from your computer.</p>
++  <h2>License key</h2>
++  <p>If you buy Pro, the extension sends your license key and our organization ID to Polar, the payment provider, when you press Check key, to confirm the key and register this install. In Firefox it asks your permission first. Nothing else is sent: no photos, no file names, no browsing history. The key is kept in the extension's own storage on your computer.</p>
+   <h2>Changes and contact</h2>
+   <p>Changes to this policy are dated at the top of this page. Questions and bug reports go to the <a href="/contact/">contact page</a>.</p>
+ </Base>
+diff --git a/test/extension-firefox.test.ts b/test/extension-firefox.test.ts
+index 7b76ec2..b7cd10f 100644
+--- a/test/extension-firefox.test.ts
++++ b/test/extension-firefox.test.ts
+@@ -15,6 +15,9 @@ for (const kit of KITS) {
+   const version = JSON.parse(readFileSync(`${kit.dir}/manifest.json`, 'utf8')).version;
+   const chromeZip = `${kit.base}-${version}.zip`;
+   const firefoxZip = `${kit.base}-${version}-firefox.zip`;
++  // With Pro on, the key check is declared as optional data (authenticationInfo); Firefox asks before it is sent.
++  const proOn = /PRO_ENABLED = true/.test(readFileSync(`${kit.dir}/pro.js`, 'utf8'));
++  const dataPermissions = proOn ? { required: ['none'], optional: ['authenticationInfo'] } : { required: ['none'] };
+ 
+   describe.skipIf(!existsSync('dist/index.html'))(`${kit.name} Firefox zip`, () => {
+     test('has the same files and bytes as the Chrome zip, except the manifest', () => {
+@@ -27,12 +30,12 @@ for (const kit of KITS) {
+       }
+     });
+ 
+-    test('runs a background script, has an add-on id and collects no data', () => {
++    test('runs a background script, has an add-on id and collects no data without consent', () => {
+       const f = manifestOf(firefoxZip);
+       const c = manifestOf(chromeZip);
+       expect(f.background).toEqual({ scripts: ['background.js'], type: 'module' });
+       expect(f.browser_specific_settings).toEqual({
+-        gecko: { id: kit.id, strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
++        gecko: { id: kit.id, strict_min_version: '140.0', data_collection_permissions: dataPermissions },
+       });
+       const { background: _fb, browser_specific_settings: _fs, ...fRest } = f;
+       const { background: _cb, ...cRest } = c;
+diff --git a/test/extension-heic-pro.test.ts b/test/extension-heic-pro.test.ts
+index 43f2baa..30d920c 100644
+--- a/test/extension-heic-pro.test.ts
++++ b/test/extension-heic-pro.test.ts
+@@ -74,14 +74,13 @@ describe('HEIC Pro photo dates', () => {
+     expect(readFileSync(resolve('extension-heic/license.js'), 'utf8')).toBe(readFileSync(resolve('extension/license.js'), 'utf8'));
+   });
+ 
+-  const zip = resolve('dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.1.0.zip');
+-  test.skipIf(!existsSync(zip))('with Pro off, the zips leave the Pro files out and the Pro section stays hidden', () => {
+-    expect(PRO_ENABLED).toBe(false);
++  const zip = resolve('dist/heic-to-jpg-extension/stayfile-heic-to-jpg-0.2.0.zip');
++  test.skipIf(!existsSync(zip))('with Pro on, the zips carry the Pro files', () => {
++    expect(PRO_ENABLED).toBe(true);
+     for (const z of [zip, zip.replace('.zip', '-firefox.zip')]) {
+       const files = unzipSync(readFileSync(z));
+       expect('pro.js' in files).toBe(true);
+-      for (const name of ['license.js', 'photo-date.js', 'pro-ui.js']) expect(name in files).toBe(false);
+-      expect(Buffer.from(files['convert.html']).toString()).toContain('<section id="pro" hidden>');
++      for (const name of ['license.js', 'photo-date.js', 'pro-ui.js']) expect(name in files).toBe(true);
+     }
+   });
+ });
+diff --git a/test/extension-photo-chrome.test.ts b/test/extension-photo-chrome.test.ts
+index 6be195f..c9f761b 100644
+--- a/test/extension-photo-chrome.test.ts
++++ b/test/extension-photo-chrome.test.ts
+@@ -104,11 +104,11 @@ describe.skipIf(!ready)('Photo Info in real Chrome', () => {
+     expect(await page.$eval('#result', (e) => (e as HTMLElement).hidden)).toBe(true);
+   }, 30000);
+ 
+-  test('the Pro section stays hidden while Pro is off', async () => {
++  test('the Pro section shows with Pro on', async () => {
+     const page = await browser.newPage();
+     await page.goto(`chrome-extension://${id}/info.html`);
+     await page.waitForSelector('#drop');
+-    expect(await page.$eval('#pro', (e) => (e as HTMLElement).hidden)).toBe(true);
++    await page.waitForFunction(() => !(document.getElementById('pro') as HTMLElement).hidden, { timeout: 10000 });
+   }, 30000);
+ 
+   test('a permission refusal shows the message, not an error', async () => {
+diff --git a/test/extension-photo.test.ts b/test/extension-photo.test.ts
+index 332ef8d..139c37a 100644
+--- a/test/extension-photo.test.ts
++++ b/test/extension-photo.test.ts
+@@ -121,14 +121,14 @@ describe.skipIf(!built)('Photo Info functions', () => {
+     expect(readMeta(r.files[0].bytes).taken).toBe('2026:11:20 10:30:00');
+   });
+ 
+-  test('the zips hold 13 files while Pro is off: no license.js, pro-ui.js or zip.js', async () => {
++  test('the zips hold 16 files with Pro on: license.js, pro-ui.js and zip.js included', async () => {
+     const { unzipSync } = await import('fflate');
+     const version = JSON.parse(readFileSync('extension-photo/manifest.json', 'utf8')).version;
+     for (const z of [`dist/photo-info-extension/stayfile-photo-info-${version}.zip`, `dist/photo-info-extension/stayfile-photo-info-${version}-firefox.zip`]) {
+       const names = Object.keys(unzipSync(readFileSync(z))).sort();
+-      expect(names).toHaveLength(13);
++      expect(names).toHaveLength(16);
+       expect(names).toContain('exif.js');
+-      for (const pro of ['license.js', 'pro-ui.js', 'zip.js']) expect(names).not.toContain(pro);
++      for (const pro of ['license.js', 'pro-ui.js', 'zip.js']) expect(names).toContain(pro);
+     }
+   });
+ 
+diff --git a/test/extension-pro.test.ts b/test/extension-pro.test.ts
+index f88ec69..2db486b 100644
+--- a/test/extension-pro.test.ts
++++ b/test/extension-pro.test.ts
+@@ -3,8 +3,8 @@ import { describe, test, expect } from 'vitest';
+ import { PRO_ENABLED, PRO_PERMISSIONS } from '../extension/pro.js';
+ 
+ describe('Image saver Pro switch', () => {
+-  test('Pro is off, with the two Pro permissions ready', () => {
+-    expect(PRO_ENABLED).toBe(false);
++  test('Pro is on, with the two Pro permissions', () => {
++    expect(PRO_ENABLED).toBe(true);
+     expect(PRO_PERMISSIONS).toEqual(['scripting', 'storage']);
+   });
+ });

@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-20-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-20-2026 morning to 12-27-2026 morning (row 0 carries last week's row 14, then rows 1 to 14). Evidence: 20 of 20 runs green; last week's rows all DONE; 615 tests, thin 0; Firefox HEIC and Image Saver public with 0 users (Mozilla API, 12-20), Chrome listings show no count, Photo Info 404; $0 made; 30-day visitors 120; hq 15 (Polar) and 16 (Photo Info) waiting on the owner. A waiting week, per the CEO's 12-18 and 12-19 notes.
+Targets: pro-on patch applies on 14 of 14 runs; Photo Info linked the same run it goes public; morning Stores line 7 of 7; evening runs ask the boss nothing unless the owner posts.
+Top three items: (1) ops/patches/pro-on.patch, written and tested by the boss today: three flags and versions to 0.2.0, the Pro-off tests flipped, Pro and License key sections on the three add-on and privacy pages, the Photo Info Pro store block (615 pass, none skipped, six zips Pro on), applied by `## Pro on` only after "Polar verified"; (2) `## Store links` for FF-PI, anchors rechecked; (3) cheaper runs: store question mornings only, evening runs without build or test. No hires. Roadmap: Pro day note added.
+
 12-19-2026 (ops run, evening, 18:48 Pacific / 12-20 03:18 UTC): Row 13, Store watch and Idle check. FF-PI still 404, so no Store links; B2 skipped (no image saver listing at 5 users). Install total is still about 1, against the target of 10 by 12-24. hq 15 owner comment 12-15: HEIC on Chrome submitted, item eaopmonhchjgpacgfnpdldjmdniheegl, account at 2 of 2 slots; no reviewer question, no Polar verified.
 Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (linked, users not shown), FF-PI not public (404)
 Checked: build 161 pages; six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; 12-18 visitors 10, 12-19 not written yet.
