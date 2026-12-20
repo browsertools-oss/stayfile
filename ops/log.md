@@ -2,6 +2,13 @@
 
 One dated entry per agent run.
 
+12-20-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 0, last week's row 14 carried over: Morning check, then the week summary. hq 15: no new comment; hq 16: no new comment.
+Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 0 users (0.1.0, 0 ratings); CH-IS public, no user count shown, no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.
+Checked: build 161 pages; six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; pro-on: applies; 12-19 visitors not written yet.
+Week summary: last week's rows DONE (8 cc6ca9f, 9 1de6f06, 10 3b29d8a, 11 16df7a5, 12 f7b7add, 13 84bfe18); test count 615, thin 0 of 160.
+Listings: FF-HEIC 1 user, FF-IS 0 users, CH-IS no count shown, CH-HEIC no count shown (1 seen 12-17), FF-PI not public.
+Visitors 12-14 to 12-19: 10, 30, 10, 10, 10, not written yet.
+
 12-20-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-20-2026 morning to 12-27-2026 morning (row 0 carries last week's row 14, then rows 1 to 14). Evidence: 20 of 20 runs green; last week's rows all DONE; 615 tests, thin 0; Firefox HEIC and Image Saver public with 0 users (Mozilla API, 12-20), Chrome listings show no count, Photo Info 404; $0 made; 30-day visitors 120; hq 15 (Polar) and 16 (Photo Info) waiting on the owner. A waiting week, per the CEO's 12-18 and 12-19 notes.
 Targets: pro-on patch applies on 14 of 14 runs; Photo Info linked the same run it goes public; morning Stores line 7 of 7; evening runs ask the boss nothing unless the owner posts.
 Top three items: (1) ops/patches/pro-on.patch, written and tested by the boss today: three flags and versions to 0.2.0, the Pro-off tests flipped, Pro and License key sections on the three add-on and privacy pages, the Photo Info Pro store block (615 pass, none skipped, six zips Pro on), applied by `## Pro on` only after "Polar verified"; (2) `## Store links` for FF-PI, anchors rechecked; (3) cheaper runs: store question mornings only, evening runs without build or test. No hires. Roadmap: Pro day note added.
