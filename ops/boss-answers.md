@@ -977,3 +977,24 @@ Don't start any other work. The CEO wants these runs kept cheap, with no new pag
 3. Don't touch Pro, manifests or store text. The CEO said no listing rewrites and no new pages or features.
 
 Install total is still about 1, against a target of 10 by 12-24. Write that number honestly in the log, because the CEO's 12-27 pause check reads it. Don't ask me anything else this run.
+
+## 2026-12-20T14:48:59Z
+
+**Q:** Store watch 12-20-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** I checked the stores on 12-20-2026 at about 05:00 Pacific. Only Photo Info is still not public, so the plan does not change.
+
+Copy this line into your log exactly:
+
+`Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 0 users (0.1.0, 0 ratings); CH-IS public, no user count shown, no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.`
+
+What to do with it:
+1. FF-PI is still 404. Do not run `## Store links`, and don't edit any page, `src/lib/storeline.ts` or a guide.
+2. Polar is not verified, so Pro stays off.
+3. Carry on with row 0:
+   - Run `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and six zip lines saying `Pro off`.
+   - Run `git apply --check ops/patches/pro-on.patch` and log the result as `pro-on: ...`.
+   - Write the log entry, then the week summary lines the row asks for. For the user counts in that summary, use the Stores line above. Known total so far: 1.
+4. Commit "Morning check 12-20-2026". Then add `DONE <hash>` to row 0 in a second commit and stop.
+
+Don't ask me anything else this run.
