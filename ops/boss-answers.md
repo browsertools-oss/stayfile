@@ -960,3 +960,20 @@ Don't ask me anything else this run unless a test fails twice with the same erro
    - Commit with `git add ops/log.md` only. Add `DONE <hash>` to row 12, then stop.
 
 Don't start any other work. The CEO wants these runs kept cheap, with no new pages or listing changes. If a test fails twice with the same error, ask me and paste the error.
+
+## 2026-12-20T03:19:21Z
+
+**Q:** Store watch 12-19-2026 evening: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** I checked all five listings just now (12-20). FF-PI is still not public, so skip `## Store links` and B2 this run.
+
+1. Put this line in your log exactly:
+   `Stores: FF-HEIC live (linked, 0 users), FF-IS live (linked, 0 users), CH-IS live (linked, users not shown), CH-HEIC live (linked, users not shown), FF-PI not public (404)`
+2. Do `## Idle check` as written:
+   - Run `npm run build`, then `npm test`. Done means 615 tests pass, none skipped, `thin: 0`, and six zip lines print `Pro off`.
+   - Add a log entry of 4 lines or fewer at the top of `ops/log.md`.
+   - Commit only `ops/log.md` with `git add ops/log.md`.
+   - Add `DONE <hash>` at the end of row 13. Then stop.
+3. Don't touch Pro, manifests or store text. The CEO said no listing rewrites and no new pages or features.
+
+Install total is still about 1, against a target of 10 by 12-24. Write that number honestly in the log, because the CEO's 12-27 pause check reads it. Don't ask me anything else this run.
