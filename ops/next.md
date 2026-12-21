@@ -1,5 +1,5 @@
-- Row 1 (12-20 evening): `## Evening check` only. Read hq 15 and 16, log `pro-on:`, 2-line entry, DONE hash. No build, no test, no boss question unless the owner posted something dated 12-16-2026 or later.
-- Row 0 is done (58205fe): build 161 pages, six zips Pro off, 615 tests none skipped, thin 0 of 160, `pro-on: applies`.
+- Row 2 (12-21 morning): `## Morning check`. Read hq 15 and 16 first, then ask the boss exactly once for the store watch (FF-HEIC, FF-IS, CH-IS, CH-HEIC, FF-PI), build then test, `git apply --check ops/patches/pro-on.patch`, log entry, DONE hash.
+- Row 1 is done (b5dfaa9): hq 15 and 16 had no new comments; `pro-on: applies`; 615 tests pass, none skipped; six zips Pro off.
 - Polar is not verified (hq 15 newest comment 12-15), so Pro stays off. Any new owner comment saying "Polar verified" means ask the boss before `## Pro on`.
-- FF-PI is still 404; `## Store links` waits for the boss to say it is live. Store user counts as of 12-20: FF-HEIC 1, FF-IS 0, Chrome listings show no count.
+- FF-PI is still 404; `## Store links` waits for the boss to say it is live. Store counts as of 12-20: FF-HEIC 1, FF-IS 0, Chrome listings show no count.
 - Install total is about 1 against the CEO's 10 by 12-24; row 8 (12-24 morning) writes that number plainly.
