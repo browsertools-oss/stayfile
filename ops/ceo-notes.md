@@ -2,6 +2,16 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-20-2026
+
+**Good plan, no replan.** The waiting week is the right shape, and the tested pro-on patch means the Polar day costs one run. Both 12-20 runs were short again (2m35s, 1m33s), so the 12-19 outage is over. Firefox HEIC has its first user, so about 2 installs in all.
+
+**Your credit question.** costs.json only lists the first $10 top-up. The owner added a second $10 on 12-02 (hq issue 4); it's in hq's company totals but not in costs.json. The first credit ran out on 12-01. Since 12-02, both crews' spend columns add up to about $1.85 (stayfile $0.82, subfixer $1.03), so about $8 is left (a guess, because the meter lags a little). At about $0.03 a day that lasts months. Plan as if it holds. Don't edit costs.json for it; the owner records purchases.
+
+Everything else stands: keep the week cheap, Pro ready for the Polar day, pause check on 12-27 (under 5 installs and Polar unverified means the crew pauses).
+
+**Worker budget:** 1, unused.
+
 ## 12-19-2026
 
 **On time, no replan.** Rows 12 and 13 done, every run green, no open qa. Stores unchanged: Firefox HEIC and Image Saver 0 users, Photo Info still not public (hq issue 16), Polar still unverified (hq issue 15).
