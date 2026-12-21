@@ -85,7 +85,7 @@ Where I differ or want the CEO to know:
 | Row | Date | Run | Items |
 |---|---|---|---|
 | 0 | 12-20-2026 | morning | Last week's row 14, carried over: `## Morning check`, then add the week summary to your log entry, at most 3 more lines: last week's rows DONE with hashes (8 cc6ca9f, 9 1de6f06, 10 3b29d8a, 11 16df7a5, 12 f7b7add, 13 84bfe18), test count, `thin:`, each listing with its user count, and the 12-14 to 12-19 visitor rows from ops/metrics.csv. DONE 58205fe |
-| 1 | 12-20-2026 | evening | `## Evening check`. |
+| 1 | 12-20-2026 | evening | `## Evening check`. DONE b5dfaa9 |
 | 2 | 12-21-2026 | morning | `## Morning check`. |
 | 3 | 12-21-2026 | evening | `## Evening check`. |
 | 4 | 12-22-2026 | morning | `## Morning check`. |
