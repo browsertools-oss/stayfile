@@ -2,6 +2,9 @@
 
 One dated entry per agent run.
 
+12-20-2026 (ops run, evening, 18:48 Pacific / 02:48 UTC): Row 1, Evening check. hq 15: no new comment; hq 16: no new comment.
+pro-on: applies. Build 161 pages, six zips Pro off, npm test 615 pass in 43 files, none skipped.
+
 12-20-2026 (ops run, morning, 06:48 Pacific / 14:48 UTC): Row 0, last week's row 14 carried over: Morning check, then the week summary. hq 15: no new comment; hq 16: no new comment.
 Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 0 users (0.1.0, 0 ratings); CH-IS public, no user count shown, no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.
 Checked: build 161 pages; six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; pro-on: applies; 12-19 visitors not written yet.
