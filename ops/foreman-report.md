@@ -1,9 +1,9 @@
-# Foreman report 12-19-2026
+# Foreman report 12-21-2026
 
-Runs: the last two daily-agent runs (12-18 morning 2m58s, 12-18 evening 2m36s) finished successfully. The morning run did row 10 (IS 21aff3d, Q85 0418639); the evening run did row 11, Store watch and Idle check (16df7a5). No failures, no discards, no discard file.
+Runs: the last six daily-agent runs all finished green. 12-20 evening took 1m33s, 12-20 morning 2m35s. The two 12-19 and 12-20 early runs (about 32 minutes) were the OpenRouter outage noted last week, not the crew. No failures, no discards, no new boss question beyond the planned store watch (answered 12-20).
 
-Checked: DONE hashes 0418639 and 16df7a5 exist. `src/lib/storeline.ts` has all three labels as "add the extension to" and no `page` field. The log shows 615 tests, none skipped, thin: 0, six zips Pro off. Stores: 0 users on both Firefox listings, Chrome listings show no user count, Photo Info (FF-PI) still 404, so no Store links.
+Shipped (evidence): row 0 (58205fe) and row 1 (b5dfaa9) exist and only touch ops/log.md, as planned. The log has the Stores line, 615 tests passing in 43 files with none skipped, thin: 0 of 160, six zips Pro off, and `pro-on: applies`. I re-ran `git apply --check ops/patches/pro-on.patch` today and it applies. No site code changed, as the waiting-week plan says.
 
-Plan changes: none needed. Rows 12 to 14 are Store watch and Idle check only, as intended. Closed qa 85, since its fixes are in the code. No open qa issues remain. No DONE flags removed; no new guardrail (no repeated mistakes).
+Plan changes: none. Rows 2 and 3 (today) are Morning check and Evening check, which are clear. No DONE flags removed. No open qa issues. No repeated mistakes, so no new guardrail.
 
-Needs the boss: nothing. The crew is idle apart from the daily store check until Photo Info goes public or the owner finishes Polar (hq issue 15).
+Needs the boss: nothing. The crew is idle apart from the checks until Photo Info goes public (hq 16) or Polar is verified (hq 15).
