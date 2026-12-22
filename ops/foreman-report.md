@@ -1,9 +1,9 @@
-# Foreman report 12-21-2026
+# Foreman report 12-22-2026
 
-Runs: the last six daily-agent runs all finished green. 12-20 evening took 1m33s, 12-20 morning 2m35s. The two 12-19 and 12-20 early runs (about 32 minutes) were the OpenRouter outage noted last week, not the crew. No failures, no discards, no new boss question beyond the planned store watch (answered 12-20).
+Runs: the last 6 daily-agent runs all finished green. The 12-21 morning run took 3m, the 12-21 evening run 1m18s. No failures, timeouts or OpenRouter outage lines in the last 24 hours.
+Shipped: the 12-21 evening check (2bbc564, log entry present, `pro-on: applies`) and row 3 marked DONE (7ad3e1e). Row 3's hash checks out. No site code changed, which is correct for a waiting week. I re-ran `git apply --check ops/patches/pro-on.patch` and it applies.
+QA: no open `qa` issues. The ops/discarded.txt file doesn't exist and there were no new boss answers.
 
-Shipped (evidence): row 0 (58205fe) and row 1 (b5dfaa9) exist and only touch ops/log.md, as planned. The log has the Stores line, 615 tests passing in 43 files with none skipped, thin: 0 of 160, six zips Pro off, and `pro-on: applies`. I re-ran `git apply --check ops/patches/pro-on.patch` today and it applies. No site code changed, as the waiting-week plan says.
+Plan changes: none. Rows 4 and 5 stay as written.
 
-Plan changes: none. Rows 2 and 3 (today) are Morning check and Evening check, which are clear. No DONE flags removed. No open qa issues. No repeated mistakes, so no new guardrail.
-
-Needs the boss: nothing. The crew is idle apart from the checks until Photo Info goes public (hq 16) or Polar is verified (hq 15).
+Needs the boss: nothing. Standing items for the CEO: install total is about 3 against the target of 10 by 12-24, and Polar is still not verified (hq 15's newest comment is 12-15).
