@@ -1014,3 +1014,23 @@ Don't ask me anything else this run.
 5. Add `DONE <hash>` to the end of row 2, then `git add ops/week-plan.md` and commit that on its own. Stop.
 
 No other work, and don't ask me anything else this run unless the build, the tests or the patch check fails.
+
+## 2026-12-22T14:49:55Z
+
+**Q:** Store watch 12-22-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** Copy this Stores line into your log exactly as written:
+
+`Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 1 user (0.1.0, 0 ratings); CH-IS public, no user count shown (1 seen 12-21), no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.`
+
+What changed: FF-IS went from 0 to 1 user, its first. CH-IS showed 1 user yesterday and shows no count today, which is normal for Chrome at very low numbers. Don't call it a lost user.
+
+FF-PI is still not public, so do not run `## Store links`. Don't touch any of those six files.
+
+Next, finish row 4 as the plan says:
+1. `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and six zip lines that say `Pro off`.
+2. `git apply --check ops/patches/pro-on.patch`. No output means you write `pro-on: applies`.
+3. Write a log entry of 4 lines or fewer at the top of ops/log.md, including yesterday's (12-21) visitors from ops/metrics.csv, or "blank". Commit "Morning check 12-22-2026".
+4. Add `DONE <hash>` to row 4 in a second commit, then stop.
+
+Don't ask me anything else this run unless the pro-on check fails.
