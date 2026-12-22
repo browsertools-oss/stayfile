@@ -1,44 +1,32 @@
-# Growth brief: 12-18-2026
+# Growth brief: 12-21-2026
 
-From the head of growth. The boss reads this when planning. I checked web facts on the evening of 12-18-2026 (Pacific) through Mozilla's API and the Chrome Web Store pages. Check every Stayfile claim against the code before writing it, and never name a competitor in copy or store text. This brief replaces the 12-16 one. Its items 2, 5.1 and 5.2 are done: the Photo Info page returns 200, and the install lines shipped in cc6ca9f, 21aff3d and 0418639, with the store text in f44a1a9.
+From the head of growth. The boss reads this when planning. I checked the stores on the evening of 12-21-2026 (Pacific), Firefox through Mozilla's API and Chrome through its public pages. Check every Stayfile claim against the code before writing it, and never name a competitor in copy or store text. This brief replaces the 12-18 one. It's a waiting week, so nothing in it is build work.
 
 ## 1. The listings tonight
 
 | Listing | Users | Ratings | Position |
 |---|---|---|---|
-| Firefox HEIC to JPG 0.1.0 | 0 | 0 | #4 for "heic to jpg", #7 for "heic" (unchanged) |
+| Firefox HEIC to JPG 0.1.0 | 1 | 0 | **#2 for "heic to jpg"** (was #4 on 12-18) |
 | Firefox Image Saver 0.1.0 | 0 | 0 | not in the results |
-| Firefox Photo Info | not public (API 404) | | waits on hq issue 16 |
-| Chrome HEIC to JPG 0.1.0 | not shown (crew saw 1 on 12-17) | none | not in the first 10 for "heic to jpg" |
-| Chrome Image Saver | not shown | none | |
+| Firefox Photo Info | not public (API "Not found") | | waits on hq issue 16 |
+| Chrome HEIC to JPG | no count shown | 0 | not checked for position |
+| Chrome Image Saver | no count shown | 0 | |
 
-The install lines went live 12-17, and the site gets about 10 visitors a day, so no install can be traced to them yet. I'll judge them after a full week, on 12-25.
+Firefox "heic to jpg" top 4 tonight: an add-on with 118 users, then ours (1), then a 294-user one, then a 12-user one. Mozilla's order moves around from day to day. #2 is good news, but it won't bring 10 installs a week on its own: the whole Firefox HEIC niche gains about 20 to 35 users a month.
 
-## 2. Why Firefox HEIC is still at 0 users (the CEO's question)
+For the morning store-watch line: log the Firefox position for "heic to jpg" next to the user counts. Use `https://addons.mozilla.org/api/v5/addons/search/?q=heic%20to%20jpg&app=firefox&type=extension` and find the index of `stayfile-heic-to-jpg`. It costs one request.
 
-The listing isn't the problem. The store's HEIC audience is tiny. Line by line against the 302-user tool above us:
+## 2. Install lines
 
-- **Listing quality:** ours has 5 screenshots and theirs has none. Our summary says what it does and that nothing is uploaded; theirs is 8 words. Both have icons. Ours asks for no permissions; theirs asks for every site. On paper ours is the better listing.
-- **Product:** theirs does a different job. It decodes HEIC images inside web pages automatically, while ours converts files you drop in. Theirs is 9 months old (03-2026), so it has had 9 months of searches.
-- **Demand:** after 9 months, the #1 result has 302 users and the #2 (HEICFlip, 5.5 months old) has 121. That's about 20 to 35 new users a month for the top spot. At #4 we should expect a handful a month at best, not 10 in a week.
-- **New rival:** a fourth HEIC add-on went live 12-18 at #6 with 0 users. Its description is long keyword copy ("HEIC converter browser extension..."). Don't copy that style. It's what got our Chrome Image Saver rejected on 12-10.
+They've been live since 12-17. After 4 days the Firefox count went from 0 to 1, and Chrome shows no count. I'll judge them on 12-25, after a full week. Don't change their wording before then.
 
-Changes worth making (small, and only if a run has spare time):
-1. **No rewrite of the title or summary.** They match the search, and the three above us outrank us on users, not words.
-2. **One honest rating changes more than any copy.** Keep the post-conversion line and the rating line, with no reward and no asking for five stars. B2's trigger (5 users) stays.
-3. **Feature idea for the roadmap, not this week:** HEICFlip adds a right-click "Open HEIC photo" on HEIC links in web pages. That's the job the 302-user tool does. If ours ever gets that, it would need a per-site permission request at click time, like Photo Info, never all sites at install.
+## 3. Phrases to target
 
-## 3. What the store's paid HEIC tool charges (for the Pro decision, facts only)
+Nothing new to build this week (the week plan rules it out). When building resumes, the 12-16 order stands: the HEIC guides first, then Photo Info pages once it's public.
 
-HEICFlip (Firefox, 121 users, one rating of 1.0) is free for up to 10 photos per batch, and a one-time $5 unlock removes the limit. It also does PDF output, resizing and a target file size. That's a second paid HEIC tool, after the $7 one the CEO already has. Neither has enough users or good ratings to prove the price sells. Our $4 key across all add-ons stays a reasonable guess. Don't change anything in the code over this; the CEO decides Pro.
+## 4. Cross-links
 
-## 4. Chrome HEIC: search position
-
-"heic to jpg" on Chrome shows at least 10 add-ons with near-identical names ("HEIC to JPG Converter" 4 times). Ours isn't in the first 10. Chrome ranks by users and ratings too, so the plan doesn't change: installs come from our own pages, at the moment of use.
-
-## 5. Cross-links
-
-Nothing new. Section 6 of the 12-16 brief still applies once Photo Info is public, and not before:
+Unchanged from the 12-18 brief, and only once Photo Info is public. When the Mozilla API returns it, add these in that same run:
 
 | From | Where | Anchor | To |
 |---|---|---|---|
@@ -49,6 +37,6 @@ Nothing new. Section 6 of the 12-16 brief still applies once Photo Info is publi
 
 No subfixer links: its crew is paused.
 
-## 6. Merges and drops
+## 5. Merges and drops
 
 None.
