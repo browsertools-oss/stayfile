@@ -89,7 +89,7 @@ Where I differ or want the CEO to know:
 | 2 | 12-21-2026 | morning | `## Morning check`. DONE 5a1cc44 |
 | 3 | 12-21-2026 | evening | `## Evening check`. DONE 2bbc564 |
 | 4 | 12-22-2026 | morning | `## Morning check`. DONE bcc02f1 |
-| 5 | 12-22-2026 | evening | `## Evening check`. |
+| 5 | 12-22-2026 | evening | `## Evening check`. DONE 3d55a8e |
 | 6 | 12-23-2026 | morning | `## Morning check`. |
 | 7 | 12-23-2026 | evening | `## Evening check`. |
 | 8 | 12-24-2026 | morning | `## Morning check`. Add one line to the log entry: `Installs vs CEO target (10 by 12-24): <sum of users from the Stores line>`. Write the number plainly, even if it is 0 or 1. |
