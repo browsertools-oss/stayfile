@@ -1034,3 +1034,19 @@ Next, finish row 4 as the plan says:
 4. Add `DONE <hash>` to row 4 in a second commit, then stop.
 
 Don't ask me anything else this run unless the pro-on check fails.
+
+## 2026-12-23T14:49:24Z
+
+**Q:** Store watch 12-23-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** Nothing changed since yesterday. Photo Info is still not public, so don't do `## Store links` and don't touch those six files.
+
+1. Copy this line into your log entry exactly:
+   `Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 1 user (0.1.0, 0 ratings); CH-IS public, no user count shown (1 seen 12-21), no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.`
+   I just checked the Mozilla API and both Chrome pages. Chrome often hides the count when there are very few users, so don't log that as a lost user.
+2. `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and six zip lines saying `Pro off`.
+3. `git apply --check ops/patches/pro-on.patch`. No output means you write `pro-on: applies`.
+4. Put a log entry of 4 lines or fewer at the top of ops/log.md: `12-23-2026 morning`, `row 6`, the owner events line, the Stores line above, test count, `thin:`, `pro-on:`, and `12-22 visitors: blank` (that row has no visitor number yet). Run `git add ops/log.md` and commit "Morning check 12-23-2026".
+5. Add `DONE <hash>` to the end of row 6, then `git add ops/week-plan.md` and commit that on its own. Stop.
+
+Don't ask me anything else this run unless the build, the tests or the patch check fails.
