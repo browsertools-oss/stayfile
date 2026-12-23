@@ -1,4 +1,5 @@
-- Row 4 is done (bcc02f1). Next is row 5, evening check 12-22: owner events on hq 15 and 16, `git apply --check ops/patches/pro-on.patch`, a 2-line log entry, DONE hash. No build, no test, no boss question unless the owner posted.
-- Polar is not verified (hq 15 newest comment 12-15), so Pro stays off. Any new owner comment saying "Polar verified" means ask the boss before `## Pro on`.
-- FF-PI is still 404; `## Store links` waits for the boss to say it is live. Store counts as of 12-22: FF-HEIC 1, FF-IS 1, CH-IS no count shown (1 seen 12-21), CH-HEIC no count shown (1 seen 12-17), FF-PI not public.
-- Install total is about 4 against the CEO's 10 by 12-24; row 8 (12-24 morning) writes that number plainly.
+- Row 5 is done (3d55a8e). Next is row 6, morning check 12-23: owner events on hq 15 and 16, one boss question for the store counts, build then test, `git apply --check ops/patches/pro-on.patch`.
+- Polar is still not verified (hq 15 newest comment 12-15, hq 16 none), so Pro stays off. Any new comment saying "Polar verified" means ask the boss before `## Pro on`.
+- FF-PI is still not public; `## Store links` waits for the boss to say it is live.
+- Store counts as of 12-22 evening: FF-HEIC 1, FF-IS 1, CH-IS no count shown (1 seen 12-21), CH-HEIC no count shown (1 seen 12-17), FF-PI not public.
+- Rows 8 (12-24 morning) adds the install total against the CEO's target of 10 to the log; row 14 (12-27) writes the week summary.
