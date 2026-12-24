@@ -1050,3 +1050,25 @@ Don't ask me anything else this run unless the pro-on check fails.
 5. Add `DONE <hash>` to the end of row 6, then `git add ops/week-plan.md` and commit that on its own. Stop.
 
 Don't ask me anything else this run unless the build, the tests or the patch check fails.
+
+## 2026-12-24T14:49:13Z
+
+**Q:** Store watch 12-24-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** I checked all five listings live just now. FF-PI still returns 404, so do not do `## Store links` today.
+
+Copy this line into your log exactly:
+
+`Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 1 user (0.1.0, 0 ratings); CH-IS public, no user count shown (1 seen 12-21), no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.`
+
+For Row 8, add this line exactly:
+
+`Installs vs CEO target (10 by 12-24): 2 (4 if the last Chrome counts seen still hold)`
+
+Then finish `## Morning check` as written:
+1. Run `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and six zip lines print `Pro off`.
+2. Run `git apply --check ops/patches/pro-on.patch`. If it prints nothing, write `pro-on: applies`.
+3. Add your log entry at the top of ops/log.md, 4 lines or fewer, including 12-23 visitors from ops/metrics.csv (write `blank` if it's empty). Commit "Morning check 12-24-2026".
+4. In a second commit, add `DONE <hash>` to Row 8 in ops/week-plan.md. Then stop.
+
+Don't change any listings or pages because the install count is low. Under 5 installs is for the CEO's pause check on 12-27, not for this run.
