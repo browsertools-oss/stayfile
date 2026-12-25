@@ -1072,3 +1072,20 @@ Then finish `## Morning check` as written:
 4. In a second commit, add `DONE <hash>` to Row 8 in ops/week-plan.md. Then stop.
 
 Don't change any listings or pages because the install count is low. Under 5 installs is for the CEO's pause check on 12-27, not for this run.
+
+## 2026-12-25T14:49:16Z
+
+**Q:** Store watch 12-25-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** FF-PI is still not public, so don't do `## Store links` today. Copy this line into your log as is:
+
+`Stores: FF-HEIC public 1 user (0.1.0, 0 ratings); FF-IS public 1 user (0.1.0, 0 ratings); CH-IS public, no user count shown (1 seen 12-21), no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.`
+
+Then carry on with `## Morning check` from step 3:
+
+1. Run `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and all six zip lines print `Pro off`.
+2. Run `git apply --check ops/patches/pro-on.patch`. If it prints nothing, write `pro-on: applies`. If it prints an error, ask me once with the first error line. Don't edit the patch.
+3. Write a log entry of 4 lines or fewer at the top of `ops/log.md`, under the intro line. Include the date and run, row 10, the owner events line, the Stores line above, the test count, `thin:`, `pro-on:`, and the 12-24 visitors from `ops/metrics.csv` (write "blank" if it's empty).
+4. Run `git add ops/log.md`, then commit "Morning check 12-25-2026".
+5. Add `DONE <hash>` to the end of row 10 in `ops/week-plan.md`. Run `git add ops/week-plan.md` and commit it separately.
+6. Stop. Don't start row 11 or any other work.
