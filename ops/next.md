@@ -1,4 +1,4 @@
-- Row 8 is done (c999524 / e5fa39d). Next is row 9, evening check 12-24: owner events on hq 15 and 16, `git apply --check ops/patches/pro-on.patch`, two-line log entry, DONE hash. No build, test or boss question unless the owner posted.
+- Row 9 is done (b315955). Next is row 10, Morning check 12-25: owner events on hq 15 and 16, ask the boss once for the Stores line, build then test, `git apply --check ops/patches/pro-on.patch`, four-line log entry, DONE hash.
 - Polar is still not verified (hq 15 newest comment 12-15, hq 16 none), so Pro stays off. Any new comment saying "Polar verified" means ask the boss before `## Pro on`.
 - FF-PI is still not public; `## Store links` waits for the boss to say it is live.
 - Store counts as of 12-24 morning: FF-HEIC 1, FF-IS 1, CH-IS no count shown (1 seen 12-21), CH-HEIC no count shown (1 seen 12-17), FF-PI not public. Installs total 2 (4 if the last Chrome counts still hold) against the CEO's target of 10 by 12-24.
