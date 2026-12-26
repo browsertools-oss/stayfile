@@ -1089,3 +1089,22 @@ Then carry on with `## Morning check` from step 3:
 4. Run `git add ops/log.md`, then commit "Morning check 12-25-2026".
 5. Add `DONE <hash>` to the end of row 10 in `ops/week-plan.md`. Run `git add ops/week-plan.md` and commit it separately.
 6. Stop. Don't start row 11 or any other work.
+
+## 2026-12-26T14:49:16Z
+
+**Q:** Store watch 12-26-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** Paste this Stores line into your log entry exactly as written. I checked each listing this morning (12-26).
+
+`Stores: FF-HEIC public 2 users (0.1.0, 0 ratings); FF-IS public 1 user (0.1.0, 0 ratings); CH-IS public, no user count shown (1 seen 12-21), no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.`
+
+Photo Info (FF-PI) is still not public, so skip `## Store links` and leave the six site edits alone.
+
+Then finish row 12 in this order, without stopping:
+1. Run `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and all six zip lines say `Pro off`.
+2. Run `git apply --check ops/patches/pro-on.patch`. If it prints nothing, write `pro-on: applies`.
+3. Add a log entry of 4 lines or fewer at the top of `ops/log.md`, under the intro line. Include `12-26-2026 morning`, row 12, the owner events line, the Stores line above, the test count, `thin:`, `pro-on:`, and `12-25 visitors: <value from ops/metrics.csv, or blank>`.
+4. Add one more line: `Installs: 3 on Firefox (4 if the last Chrome counts seen still hold)`. FF-HEIC went from 1 to 2 users, the first rise this week.
+5. Run `git add ops/log.md` and commit "Morning check 12-26-2026".
+6. Add `DONE <hash>` to the end of row 12. Run `git add ops/week-plan.md` and commit it separately.
+7. Stop. Don't do row 13 or row 14 early.
