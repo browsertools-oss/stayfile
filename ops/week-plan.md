@@ -96,7 +96,7 @@ Where I differ or want the CEO to know:
 | 9 | 12-24-2026 | evening | `## Evening check`. DONE b315955 |
 | 10 | 12-25-2026 | morning | `## Morning check`. NOT DONE (foreman 12-26-2026): the run asked the boss but wrote no log entry and no commit. Folded into row 12; do not redo it. |
 | 11 | 12-25-2026 | evening | `## Evening check`. SKIPPED (foreman 12-26-2026): that run labeled itself row 13 by mistake. Folded into row 13; do not redo it. |
-| 12 | 12-26-2026 | morning | `## Morning check`. Also write a Stores line and a 12-25 visitors note as normal; ask the boss for the Stores answer as usual and do not stop after asking. |
+| 12 | 12-26-2026 | morning | `## Morning check`. Also write a Stores line and a 12-25 visitors note as normal; ask the boss for the Stores answer as usual and do not stop after asking. DONE 5ad052e |
 | 13 | 12-26-2026 | evening | `## Evening check`. (foreman 12-26-2026: DONE removed. bf70874 ran on the evening of 12-25 Pacific with a wrong date, so tonight's run does this row.) |
 | 14 | 12-27-2026 | morning | `## Morning check`, then the week summary for the CEO's pause check, at most 4 more lines: rows DONE with hashes, each listing's user count, total installs, whether Polar is verified (hq 15) and Photo Info public, `pro-on:` result, 12-20 to 12-26 visitor rows from ops/metrics.csv, and how many runs logged an OpenRouter outage. |
 
