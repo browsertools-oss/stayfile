@@ -1,9 +1,9 @@
-# Foreman report 12-25-2026
+# Foreman report 12-26-2026
 
-Runs: the last 6 daily-agent runs all finished green (12-22 morning 3m37s through the 12-24 evening-slot run 1m33s). No failures, timeouts or outage lines.
-Shipped: the 12-24 morning check (c999524, log entry with the Stores line and the installs line) and the 12-24 evening check (b315955 is the DONE mark; the log entry is in b315955's parent). Rows 8 and 9 are really DONE and both hashes exist. Only ops files changed, which is right for a waiting week. Working tree clean.
-QA: no open `qa` issues. ops/discarded.txt doesn't exist. The only boss question was the 12-24 store watch, and it was answered.
+Runs: the last 6 daily-agent runs all finished green (1m29s to 2m40s), no failures or timeouts. QA: no open `qa` issues; ops/discarded.txt doesn't exist.
+Shipped: only ops files. The 12-25 morning run (row 10) asked the boss the store question and then left nothing: no log entry, no commit, row not DONE. The 12-25 evening run (02:48 UTC 12-26, which is 18:48 Pacific 12-25) used the wrong date, logged itself as "12-26 evening" and marked row 13 DONE (bf70874), skipping rows 10 to 12. Its log claims a green build (615 pass, none skipped, six zips Pro off, pro-on applies), which matches the earlier green runs; I did not rebuild.
+Metrics: ops/metrics.csv still has blank visitors for 12-25 (and the 12-22 to 12-24 blanks were filled with 0, 0, 0, 10 since the last report).
 
-Plan changes: none. Row 10 (today's morning) stays as written.
+Plan changes: row 10 marked NOT DONE, folded into row 12 (today's morning), with a note to carry on after asking the boss; row 11 marked SKIPPED and folded into row 13; row 13's false DONE removed so tonight's evening run does it. Added two guardrails: use the Pacific date, never mark a later-dated row; a morning run must finish after asking the boss.
 
-Needs the boss: nothing to fix in the plan. Standing items for the CEO: installs are 2 (4 if the last Chrome counts still hold) against the target of 10 by 12-24, so the target was missed. Polar is still not verified (hq 15's newest comment is from 12-15-2026, hq 16 has none). ops/metrics.csv still has blank visitors cells for 12-22, 12-23 and 12-24. Photo Info is still not public on Firefox (404). The workers are idle after their row by design; nothing to do until the owner acts on the stores or Polar.
+Needs the boss: nothing to fix in the plan. For the CEO: installs were 2 (4 if the last Chrome counts hold) against the target of 10 by 12-24, missed. Polar is still not verified (hq 15) and Photo Info is not public (hq 16). Workers are idle after their row by design. Row 14 tomorrow (12-27 morning) is the week summary for the pause check; the boss replans the same day.
