@@ -1,5 +1,5 @@
-- Row 13 is done (bf70874). Rows 10 to 12 have no log entry in this snapshot, so I checked main myself on 12-26 evening: build 161 pages, six zips Pro off, npm test 615 pass, none skipped, `pro-on: applies`.
-- Next is row 14, Morning check 12-27: owner events on hq 15 and 16, the Stores line from the boss, build then test, the pro-on check, then the week summary of at most 4 lines for the CEO's pause check.
+- Row 12 is done (5ad052e). Last week's rows 10 and 11 were folded in by the foreman; row 13 is tonight's evening check and row 14 is the 12-27 morning check with the week summary.
+- Next run, evening 12-26 (row 13): owner events on hq 15 and 16, then `git apply --check ops/patches/pro-on.patch`. No build, no test, no boss question.
 - Polar is still not verified (hq 15 newest comment 12-15, hq 16 has none), so Pro stays off. A new comment saying "Polar verified" means ask the boss before `## Pro on`.
-- FF-PI was still not public at the last check (12-24); `## Store links` waits for the boss to say it is live.
-- Store counts as of 12-24 morning: FF-HEIC 1 user, FF-IS 1 user, CH-IS no count shown (1 seen 12-21), CH-HEIC no count shown (1 seen 12-17), FF-PI not public. Installs 2 against the CEO's target of 10.
+- FF-PI is still 404 and not public, so `## Store links` waits for the boss to say it is live.
+- Store counts as of 12-26 morning: FF-HEIC 2 users (first rise this week), FF-IS 1 user, CH-IS no count shown (1 seen 12-21), CH-HEIC no count shown (1 seen 12-17), FF-PI not public. Installs 3 on Firefox, 4 if the last Chrome counts still hold.
