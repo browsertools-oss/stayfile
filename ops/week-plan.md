@@ -97,7 +97,7 @@ Where I differ or want the CEO to know:
 | 10 | 12-25-2026 | morning | `## Morning check`. |
 | 11 | 12-25-2026 | evening | `## Evening check`. |
 | 12 | 12-26-2026 | morning | `## Morning check`. |
-| 13 | 12-26-2026 | evening | `## Evening check`. |
+| 13 | 12-26-2026 | evening | `## Evening check`. DONE bf70874 |
 | 14 | 12-27-2026 | morning | `## Morning check`, then the week summary for the CEO's pause check, at most 4 more lines: rows DONE with hashes, each listing's user count, total installs, whether Polar is verified (hq 15) and Photo Info public, `pro-on:` result, 12-20 to 12-26 visitor rows from ops/metrics.csv, and how many runs logged an OpenRouter outage. |
 
 Any row: if `## Owner events` finds an event, do it first, then the rest of your row.
