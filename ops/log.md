@@ -2,6 +2,11 @@
 
 One dated entry per agent run.
 
+12-26-2026 (ops run, morning, 06:49 Pacific / 14:49 UTC): Row 12, Morning check. hq 15: no new comment; hq 16: no new comment.
+Stores: FF-HEIC public 2 users (0.1.0, 0 ratings); FF-IS public 1 user (0.1.0, 0 ratings); CH-IS public, no user count shown (1 seen 12-21), no ratings; CH-HEIC public, no user count shown (1 seen 12-17), no ratings; FF-PI 404, not public.
+Checked: build 161 pages; six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; pro-on: applies; 12-25 visitors: blank.
+Installs: 3 on Firefox (4 if the last Chrome counts seen still hold). FF-HEIC rose from 1 to 2 users since yesterday.
+
 12-26-2026 (ops run, evening, 18:48 Pacific / 12-27 02:48 UTC): Row 13, Evening check. hq 15: no new comment; hq 16: no new comment.
 pro-on: applies; working tree clean; rows 10 to 12 have no log entry in this snapshot and no green build on record since 12-24, so I checked main: build 161 pages, six zips Pro off, npm test 615 pass in 43 files, none skipped.
 
