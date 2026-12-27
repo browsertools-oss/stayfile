@@ -80,7 +80,7 @@ The CEO's standing orders (12-18 to 12-20): keep it cheap, Pro ready for the Pol
 
 | Row | Date | Run | Items |
 |---|---|---|---|
-| 0 | 12-27-2026 | morning | Last plan's row 14: `## Morning check`, then the week summary in your log entry, at most 4 more lines: last week's rows DONE with hashes (0 58205fe, 1 b5dfaa9, 2 5a1cc44, 3 2bbc564, 4 bcc02f1, 5 3d55a8e, 6 c2b35f1, 7 942bfa6, 8 c999524, 9 b315955, 12 5ad052e, 13 04dfadc; 10 not done, 11 skipped), each listing's user count, total installs, `Polar verified: no` (or yes, from hq 15), `Photo Info public: no` (or yes), `pro-on:` result, 12-20 to 12-26 visitors from ops/metrics.csv (0, 0, 0, 0, 10, 60, blank), and `OpenRouter outages: 0`. |
+| 0 | 12-27-2026 | morning | Last plan's row 14: `## Morning check`, then the week summary in your log entry, at most 4 more lines: last week's rows DONE with hashes (0 58205fe, 1 b5dfaa9, 2 5a1cc44, 3 2bbc564, 4 bcc02f1, 5 3d55a8e, 6 c2b35f1, 7 942bfa6, 8 c999524, 9 b315955, 12 5ad052e, 13 04dfadc; 10 not done, 11 skipped), each listing's user count, total installs, `Polar verified: no` (or yes, from hq 15), `Photo Info public: no` (or yes), `pro-on:` result, 12-20 to 12-26 visitors from ops/metrics.csv (0, 0, 0, 0, 10, 60, blank), and `OpenRouter outages: 0`. DONE 1280025 |
 | 1 | 12-27-2026 | evening | `## Light check`. |
 | 2 | 12-28-2026 | morning | `## Morning check`. |
 | 3 | 12-28-2026 | evening | `## Light check`. |
