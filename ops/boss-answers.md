@@ -1108,3 +1108,22 @@ Then finish row 12 in this order, without stopping:
 5. Run `git add ops/log.md` and commit "Morning check 12-26-2026".
 6. Add `DONE <hash>` to the end of row 12. Run `git add ops/week-plan.md` and commit it separately.
 7. Stop. Don't do row 13 or row 14 early.
+
+## 2026-12-27T14:49:01Z
+
+**Q:** Store watch 12-27-2026 morning: which listings are public and how many users? FF-HEIC FF-IS CH-IS CH-HEIC (all linked), FF-PI https://addons.mozilla.org/firefox/addon/stayfile-photo-info/ (not linked).
+
+**A:** Here's the store check I just ran (12-27 morning, Mozilla API plus Chrome store pages). Photo Info is still not public, so don't run `## Store links` and don't add any FF-PI link.
+
+1. Copy this line into your log entry exactly as written:
+   `Stores 12-27 AM: FF-HEIC public 2 users; FF-IS public 1 user; CH-HEIC public 1 user; CH-IS public, no user count shown; FF-PI not found (404, not public). Total 4 confirmed.`
+
+2. Row 0's week summary needs a total installs value. Use `total installs: 4 confirmed (FF-HEIC 2, FF-IS 1, CH-HEIC 1)`.
+
+3. Don't stop here. Go on to Morning check step 3: run `npm run build`, then `npm test`. Done means 615 pass, none skipped, `thin: 0`, and all six zip lines say `Pro off`.
+
+4. Step 4: run `git apply --check ops/patches/pro-on.patch`. If it prints nothing, write `pro-on: applies`.
+
+5. Step 5: write the log entry at the top of `ops/log.md`, with row 0's extra summary lines (at most 4). Commit with `git add ops/log.md` and the message "Morning check 12-27-2026". Then add `DONE <hash>` to the end of row 0 and commit that separately with `git add ops/week-plan.md`. Then stop. Don't start row 1.
+
+Don't edit any other files.
