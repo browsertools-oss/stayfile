@@ -2,6 +2,13 @@
 
 One dated entry per agent run.
 
+12-27-2026 (ops run, morning, 06:49 Pacific / 14:49 UTC): Row 0, Morning check and last plan's week summary. hq 15: no new comment; hq 16: no new comment.
+Stores 12-27 AM: FF-HEIC public 2 users; FF-IS public 1 user; CH-HEIC public 1 user; CH-IS public, no user count shown; FF-PI not found (404, not public). Total 4 confirmed.
+Checked: build 161 pages, six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; pro-on: applies; 12-26 visitors: blank.
+Week summary 12-20 to 12-26: rows DONE 0 58205fe, 1 b5dfaa9, 2 5a1cc44, 3 2bbc564, 4 bcc02f1, 5 3d55a8e, 6 c2b35f1, 7 942bfa6, 8 c999524, 9 b315955, 12 5ad052e, 13 04dfadc; 10 not done, 11 skipped.
+Total installs: 4 confirmed (FF-HEIC 2, FF-IS 1, CH-HEIC 1). Polar verified: no. Photo Info public: no. pro-on: applies.
+Visitors 12-20 to 12-26: 0, 0, 0, 0, 10, 60, blank (12-26). OpenRouter outages: 0.
+
 12-27-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-27-2026 morning to 01-03-2027 morning (row 0 is last plan's row 14, then rows 1 to 14). Evidence: 14 of 14 runs green; rows 10 and 11 slipped on a date mix-up; FF-HEIC 2 users (#2 for "heic to jpg"), FF-IS 1, Photo Info not found, Chrome no counts (Mozilla API and Chrome pages, 12-27 05:00 Pacific); $0 made; 30-day visitors 160; Polar unverified 12 days (hq 15). Both pause conditions hold for the CEO's check.
 Targets: pro-on patch applies on 14 of 14 runs; Pro on within one run of "Polar verified"; Photo Info linked the day it is public; Stores line on 4 mornings plus the 01-03 total.
 Top three: (1) row 0 week summary for the pause check; (2) `## Pro on` the day Polar verifies; (3) cheaper checks, a full Morning check only every other day. Roadmap: old site subscription tier marked replaced; "While paused" section added.
