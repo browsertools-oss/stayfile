@@ -2,6 +2,10 @@
 
 One dated entry per agent run.
 
+12-27-2026 (Weekly plan): The boss (Opus) wrote ops/week-plan.md for 12-27-2026 morning to 01-03-2027 morning (row 0 is last plan's row 14, then rows 1 to 14). Evidence: 14 of 14 runs green; rows 10 and 11 slipped on a date mix-up; FF-HEIC 2 users (#2 for "heic to jpg"), FF-IS 1, Photo Info not found, Chrome no counts (Mozilla API and Chrome pages, 12-27 05:00 Pacific); $0 made; 30-day visitors 160; Polar unverified 12 days (hq 15). Both pause conditions hold for the CEO's check.
+Targets: pro-on patch applies on 14 of 14 runs; Pro on within one run of "Polar verified"; Photo Info linked the day it is public; Stores line on 4 mornings plus the 01-03 total.
+Top three: (1) row 0 week summary for the pause check; (2) `## Pro on` the day Polar verifies; (3) cheaper checks, a full Morning check only every other day. Roadmap: old site subscription tier marked replaced; "While paused" section added.
+
 12-26-2026 (ops run, evening, 18:49 Pacific / 12-27 02:49 UTC): Row 13, Evening check. hq 15: no new comment; hq 16: no new comment.
 pro-on: applies; npm test 615 pass in 43 files, none skipped; build 161 pages, six zips Pro off.
 

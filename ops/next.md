@@ -1,5 +1,5 @@
-- Row 13 is done (04dfadc). Row 14, the last row of this plan, is the 12-27 morning check: Morning check plus the week summary for the CEO's pause check that day.
-- Polar is still not verified (hq 15 newest comment 12-15, hq 16 has none), so Pro stays off. A new comment saying "Polar verified" means ask the boss before `## Pro on`.
-- FF-PI is still 404 and not public, so `## Store links` waits for the boss to say it is live.
-- Store counts as of 12-26 morning: FF-HEIC 2 users, FF-IS 1 user, CH-IS no count shown (1 seen 12-21), CH-HEIC no count shown (1 seen 12-17), FF-PI not public. Installs 3 on Firefox, 4 if the last Chrome counts still hold.
-- The week summary needs: rows DONE with hashes, each listing's user count, total installs, whether Polar is verified and Photo Info is public, the `pro-on:` result, 12-20 to 12-26 visitor rows from ops/metrics.csv, and how many runs logged an OpenRouter outage.
+- Today 12-27 morning is row 0: `## Morning check` plus the week summary for the CEO's pause check (the exact hashes and visitor numbers are in row 0).
+- Boss check 12-27 05:00 Pacific: FF-HEIC 2 users (#2 for "heic to jpg"), FF-IS 1 user, FF-PI still not found, Chrome counts not shown. Polar still unverified (hq 15 newest comment 12-15, hq 16 none). pro-on patch applies.
+- From tonight most rows are `## Light check` (owner events and the patch check, 2-line log, no build). Full `## Morning check` only on 12-28, 12-30, 01-01 and 01-03.
+- The CEO may pause the crew tonight. If Polar is verified or Photo Info goes public, one run does `## Pro on` or `## Store links`.
+- Use the Pacific date. 12-31 evening is row 9; 01-01-2027 morning is row 10.

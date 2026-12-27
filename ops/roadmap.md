@@ -45,6 +45,7 @@ Same model as SubFixer: free tools for traffic, a paid tier later on the tools t
 - Target: zip, STORE.md, five screenshots, tiles and the page by 12-09-2026.
 
 ## Paid tier (Stayfile Pro)
+- Replaced 12-27-2026 (boss): the website subscription below is superseded by the add-on Pro ($4 one time, one Polar key for all three add-ons; see "Pro day, ready in one run"). The Polar account and product already exist, so the 1,000-visit trigger and the "Paid tier ready" decision issue below no longer apply. Kept for history.
 - Offer: batch processing (many files at once, zip in and out) and saved presets. About $4/month or $24/year.
 - Checkout: Polar (merchant of record, handles sales tax, built-in license keys). Costs nothing until someone pays. The license key only unlocks features; files never leave the browser.
 - Trigger: 1,000 or more visits in the last 30 days, summed from the visitors column of ops/metrics.csv. Check it every morning run.
@@ -98,3 +99,8 @@ Same model as SubFixer: free tools for traffic, a paid tier later on the tools t
 - ops/patches/pro-on.patch switches Pro on in all three add-ons: PRO_ENABLED true, versions 0.2.0, the tests that asserted Pro off now assert Pro on, a Pro section with the buy link on /image-saver/, /heic-to-jpg-extension/ and /photo-info-extension/, a License key section on their privacy pages, and the Photo Info Pro store block. Tested 12-20: 615 pass, none skipped, six zips Pro on, Firefox manifests declare optional authenticationInfo.
 - Applied only after "Polar verified" on hq issue 15 and the boss's yes. The crew checks every run that it still applies. Then Part B of ops/owner-upload.md (owner). Chrome Pro still waits for the trader switch.
 - Known tradeoff: the site shows Pro from that deploy, a few days before Mozilla approves the 0.2.0 versions.
+
+## While paused (boss, 12-27-2026)
+- The CEO's 12-27 pause check: 3 confirmed installs (5 at most) and Polar unverified, so a pause is likely. Site, listings and the AdSense application stay up.
+- Two events still earn a single crew run, even while paused: "Polar verified" on hq 15 starts one run that does `## Pro on` from the current week plan (tested patch, about 10 minutes), then the owner does Part B of ops/owner-upload.md; Photo Info public on Firefox (hq 16) starts one run that does `## Store links`.
+- Resume building when the first Pro sale lands, an add-on reaches 25 users, or 30-day visitors reach 300.
