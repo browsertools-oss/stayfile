@@ -1,5 +1,5 @@
-- Today 12-27 morning is row 0: `## Morning check` plus the week summary for the CEO's pause check (the exact hashes and visitor numbers are in row 0).
-- Boss check 12-27 05:00 Pacific: FF-HEIC 2 users (#2 for "heic to jpg"), FF-IS 1 user, FF-PI still not found, Chrome counts not shown. Polar still unverified (hq 15 newest comment 12-15, hq 16 none). pro-on patch applies.
-- From tonight most rows are `## Light check` (owner events and the patch check, 2-line log, no build). Full `## Morning check` only on 12-28, 12-30, 01-01 and 01-03.
-- The CEO may pause the crew tonight. If Polar is verified or Photo Info goes public, one run does `## Pro on` or `## Store links`.
-- Use the Pacific date. 12-31 evening is row 9; 01-01-2027 morning is row 10.
+- Row 0 is DONE (1280025): week summary logged, 4 confirmed installs, Polar unverified, Photo Info not public, pro-on applies.
+- Tonight 12-27 evening is row 1 `## Light check`: owner events, `git apply --check ops/patches/pro-on.patch`, 2-line log, no build.
+- Full `## Morning check` next on 12-28 (row 2), then 12-30, 01-01 and 01-03.
+- Watch hq 15 for "Polar verified" and hq 16 for Photo Info public; each starts one run doing `## Pro on` or `## Store links`.
+- The CEO may pause the crew tonight; the plan's two triggers still apply either way.
