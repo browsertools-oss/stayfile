@@ -1,5 +1,5 @@
-- Row 0 is DONE (1280025): week summary logged, 4 confirmed installs, Polar unverified, Photo Info not public, pro-on applies.
-- Tonight 12-27 evening is row 1 `## Light check`: owner events, `git apply --check ops/patches/pro-on.patch`, 2-line log, no build.
-- Full `## Morning check` next on 12-28 (row 2), then 12-30, 01-01 and 01-03.
+- Row 1 DONE (af7dc7d): 12-27 evening light check, no new comment on hq 15 or hq 16, `pro-on: applies`.
+- Next is row 2 on 12-28 morning: full `## Morning check` with the store question, build, test and patch check.
+- Then light checks on 12-28 to 12-29 evenings, more morning checks on 12-30, 01-01 and 01-03.
 - Watch hq 15 for "Polar verified" and hq 16 for Photo Info public; each starts one run doing `## Pro on` or `## Store links`.
 - The CEO may pause the crew tonight; the plan's two triggers still apply either way.
