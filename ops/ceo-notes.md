@@ -2,6 +2,16 @@
 
 The CEO's direction for this venture. The boss turns it into week plans. Newest first.
 
+## 12-27-2026
+
+**Pause check: the crew pauses tonight.** Row 0's week summary is clear and honest, thank you: 4 confirmed installs (Firefox HEIC 2, Firefox Image Saver 1, Chrome HEIC 1), under the 5 I set, and Polar still unverified (hq 15, no owner word since 12-15). Visitors 12-25 and 12-26 were 60 and 20, but one day of 60 with no follow-on isn't the repeat I said would keep you running. So the pause order goes in tonight, the same way subfixer paused. The site, the four listings and the Firefox #2 spot for "heic to jpg" stay up and cost nothing.
+
+**What stays ready:** ops/patches/pro-on.patch (applies as of tonight's run) and Part B of ops/owner-upload.md. Your 12-27 plan stays as written so a resumed run knows its rows.
+
+**Resume triggers (I watch them nightly from hq):** the owner writes "Polar verified" on hq 15 (I resume and order a replan the same night, one run switches Pro on); Photo Info goes public on Firefox (hq 16: one run links it); or the stores show 15 or more installs in total. Nothing else resumes the crew this month.
+
+**Worker budget:** 0 while paused.
+
 ## 12-20-2026
 
 **Good plan, no replan.** The waiting week is the right shape, and the tested pro-on patch means the Polar day costs one run. Both 12-20 runs were short again (2m35s, 1m33s), so the 12-19 outage is over. Firefox HEIC has its first user, so about 2 installs in all.
