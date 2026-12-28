@@ -2,6 +2,9 @@
 
 One dated entry per agent run.
 
+12-27-2026 (ops run, evening, 18:48 Pacific / 12-28 02:48 UTC): Row 1, Light check. hq 15: no new comment; hq 16: no new comment.
+pro-on: applies.
+
 12-27-2026 (ops run, morning, 06:49 Pacific / 14:49 UTC): Row 0, Morning check and last plan's week summary. hq 15: no new comment; hq 16: no new comment.
 Stores 12-27 AM: FF-HEIC public 2 users; FF-IS public 1 user; CH-HEIC public 1 user; CH-IS public, no user count shown; FF-PI not found (404, not public). Total 4 confirmed.
 Checked: build 161 pages, six zips all Pro off; npm test 615 pass in 43 files, none skipped; thin: 0 of 160; pro-on: applies; 12-26 visitors: blank.
